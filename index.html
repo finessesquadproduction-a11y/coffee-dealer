@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f1d2ad">
+<meta name="theme-color" content="#d9a582">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Кофе Дилер — калькулятор</title>
@@ -12,9 +12,10 @@
 :root{--cream:#f6eee4;--ink:#1d1410;--br:#76523b;--cara:#c48a5c;--glass:rgba(255,248,240,.62);--gl:rgba(255,255,255,.55);--mute:#6d5a4c}
 :root[data-theme=dark],:root:not([data-theme=light]){color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{overscroll-behavior-y:none}html{background:#f1d2ad}body{background:#2a1a12}
+html{overscroll-behavior-y:none}html,body{background:#d9a582}
 body{margin:0;font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 .app{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 64vw) 10px 10px;max-width:480px;margin:0 auto;overflow:hidden;background:radial-gradient(120% 70% at 70% 10%,#fbe3c4 0%,#e9b98d 38%,#8a5a3c 72%,#2a1a12 100%)}
+.app::before{content:"";position:absolute;z-index:0;left:-6%;right:-6%;top:-20px;height:calc(env(safe-area-inset-top) + 70px);background:url(julia.jpg) 50% 0/112% auto;filter:blur(14px) saturate(1.1);pointer-events:none}
 .glow{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
 .g1{width:260px;height:260px;background:#ffd9a8;top:-60px;left:-80px;animation:fl 9s ease-in-out infinite}
 .g2{width:220px;height:220px;background:#ff9e6b;top:30%;right:-90px;opacity:.35;animation:fl 11s ease-in-out infinite reverse}
@@ -46,7 +47,7 @@ body{margin:0;font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);overflow
 .step{flex:0 0 100%;padding:0 2px}
 h1{font-size:24px;line-height:1.1;margin:0 0 10px;font-weight:700}
 .step:first-child h1{text-align:center;font-size:22px}
-.bars{display:flex;flex-wrap:nowrap;gap:5px;margin:-6px -16px -2px;padding:8px 16px 14px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}.bars::-webkit-scrollbar{display:none}
+.bars{--fl:0px;--fr:0px;display:flex;flex-wrap:nowrap;gap:6px;margin:-6px -16px 6px;padding:8px 16px 14px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}.bars::-webkit-scrollbar{display:none}
 .bar{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(118,82,59,.2);font:14px Jost,sans-serif;color:var(--ink);cursor:pointer;transition:all .2s}
 .bar small{color:var(--mute);font-size:11px;display:inline-block;min-width:22px;text-align:left;font-variant-numeric:tabular-nums}
 .bar.sel{background:#c48a5c;color:#fff7ee;border-color:#c48a5c}.bar.sel small{color:#fbe6d2}
@@ -60,8 +61,16 @@ h1{font-size:24px;line-height:1.1;margin:0 0 10px;font-weight:700}
 .chip input:checked+span{background:var(--ink);color:#fbefe2;border-color:var(--ink);transform:translateY(-1px);box-shadow:0 6px 14px rgba(29,20,16,.3)}
 .chip input:checked+span small{color:#d8b89b}
 .chip input:focus-visible+span{outline:2px solid var(--br);outline-offset:2px}
-.qrow{display:flex;align-items:center;gap:14px}
+.qrow{display:flex;align-items:center;gap:14px;margin-top:6px}
 .cup{flex:none;width:58px;height:70px}
+.cup{overflow:visible}.spill{opacity:0;transition:opacity .2s}.cup.over .spill{opacity:1}
+.cup.over rect[y="8"]{animation:lid 1.6s ease-in-out infinite}@keyframes lid{50%{transform:translate(1px,-5px) rotate(-6deg)}}
+.spill .drip{stroke-dasharray:40;stroke-dashoffset:40}.cup.over .drip{animation:drip 1.6s ease-in infinite}.cup.over .d2{animation-delay:.5s}.cup.over .d3{animation-delay:.9s}
+@keyframes drip{0%{stroke-dashoffset:40;opacity:1}60%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.cup.over .dome{animation:dome .8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes dome{to{transform:scaleY(1.5)}}
+.spill .dr{transform-box:fill-box}.cup.over .dr{animation:fly 1.2s cubic-bezier(.2,.6,.4,1) infinite}
+.cup.over .r1{--x:-16px;--y:-14px}.cup.over .r2{--x:2px;--y:-24px;animation-delay:.25s}.cup.over .r3{--x:16px;--y:-16px;animation-delay:.5s}.cup.over .r4{--x:-8px;--y:-22px;animation-delay:.7s}.cup.over .r5{--x:10px;--y:-20px;animation-delay:.95s}
+@keyframes fly{0%{transform:translate(0,0);opacity:0}15%{opacity:1}55%{transform:translate(var(--x),var(--y))}100%{transform:translate(calc(var(--x)*1.6),calc(var(--y)*-0.6 + 14px));opacity:0}}
 .qn{flex:1}
 .qn label{font-size:13px;color:var(--mute)}
 .qn b{display:block;font-size:30px;line-height:1;font-weight:700}
@@ -69,7 +78,7 @@ input[type=range]{width:100%;margin:12px 0 4px;-webkit-appearance:none;appearanc
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#a7714b 45%,#5a3a26);box-shadow:0 4px 12px rgba(60,30,10,.45);cursor:grab}
 input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#a7714b 45%,#5a3a26)}
 input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2px solid var(--br);outline-offset:4px}
-.total{margin-top:10px;border-radius:20px;padding:12px 14px;background:linear-gradient(135deg,#2a1b14,#120c09);color:#fbefe2;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;overflow:hidden}
+.total{margin-top:22px;border-radius:20px;padding:12px 14px;background:linear-gradient(135deg,#2a1b14,#120c09);color:#fbefe2;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;overflow:hidden}
 .total::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:sh 4s ease-in-out infinite}
 @keyframes sh{60%,100%{left:130%}}
 .total .s{font-size:26px;font-weight:700;line-height:1.1}
@@ -78,7 +87,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 .go:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .total.huge{background:linear-gradient(135deg,#9a5a2e,#5a2f14);animation:wob .45s ease 2}
 @keyframes wob{25%{transform:rotate(-1.5deg) scale(1.02)}75%{transform:rotate(1.5deg) scale(1.02)}}
-.hint{font-size:12px;color:var(--mute);margin:6px 2px 0;min-height:16px;text-align:center}
+.hint:empty{display:none}.hint{font-size:12px;color:var(--mute);margin:6px 2px 0;text-align:center}
 .f2{display:grid;gap:8px}
 .f2 h1{margin-bottom:2px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -132,7 +141,11 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 <div class="qrow">
 <svg class="cup" viewBox="0 0 58 70" aria-hidden="true"><defs><clipPath id="cc"><path d="M8 14h42l-5 50a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z"/></clipPath><linearGradient id="cf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c58a5c"/><stop offset="1" stop-color="#4a2a18"/></linearGradient></defs>
 <g clip-path="url(#cc)"><rect x="0" y="0" width="58" height="70" fill="rgba(255,255,255,.5)"/><g id="liq"><path id="wave" d="M-58 0q7-4 14.5 0t14.5 0t14.5 0t14.5 0t14.5 0t14.5 0t14.5 0t14.5 0v80h-116z" fill="url(#cf)"/></g></g>
-<path d="M8 14h42l-5 50a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill="none" stroke="#1d1410" stroke-width="2.5"/><rect x="5" y="8" width="48" height="7" rx="3" fill="#1d1410"/></svg>
+<path d="M8 14h42l-5 50a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z" fill="none" stroke="#1d1410" stroke-width="2.5"/><rect x="5" y="8" width="48" height="7" rx="3" fill="#1d1410"/><g class="spill"><path class="dome" d="M7 15 Q29 2 51 15Z" fill="#8a5a3c"/>
+<path class="drip d1" d="M8 13 q-3 10 -2 22" stroke="#7a4a2c" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path class="drip d2" d="M50 13 q3 12 1 28" stroke="#7a4a2c" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path class="drip d3" d="M30 66 v14" stroke="#7a4a2c" stroke-width="3" stroke-linecap="round" fill="none"/>
+<circle class="dr r1" cx="14" cy="8" r="2.6" fill="#8a5a3c"/><circle class="dr r2" cx="29" cy="5" r="3" fill="#a06a44"/><circle class="dr r3" cx="44" cy="8" r="2.4" fill="#8a5a3c"/><circle class="dr r4" cx="22" cy="6" r="1.8" fill="#a06a44"/><circle class="dr r5" cx="37" cy="5" r="2" fill="#7a4a2c"/></g></svg>
 <div class="qn"><label for="q" id="ql">Кофе</label><b id="qv">100</b></div>
 </div>
 <input type="range" id="q" min="100" max="1100" step="10" value="100">
@@ -187,7 +200,9 @@ const jokes=['Это уже не кофе-брейк, а фестиваль','С
 const $=s=>document.querySelector(s);
 const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
 const cnt=[100,0,0,0,0];let act=0;
-const drawBars=()=>{const B=$('#bars'),sl=B.scrollLeft;B.innerHTML=bars.map((b,i)=>`<button type="button" class="bar${cnt[i]?' sel':''}${i==act?' act':''}" data-i="${i}" aria-pressed="${i==act}">${b.t}${cnt[i]?` <small>${cnt[i]}</small>`:''}</button>`).join('');B.scrollLeft=sl};
+const drawBars=()=>{const B=$('#bars'),sl=B.scrollLeft;B.innerHTML=bars.map((b,i)=>`<button type="button" class="bar${cnt[i]?' sel':''}${i==act?' act':''}" data-i="${i}" aria-pressed="${i==act}">${b.t}</button>`).join('');B.scrollLeft=sl;fade()};
+const fade=()=>{const B=$('#bars'),m=B.scrollWidth-B.clientWidth;B.style.setProperty('--fl',Math.min(56,B.scrollLeft*1.2)+'px');B.style.setProperty('--fr',Math.min(56,(m-B.scrollLeft)*1.2)+'px')};
+$('#bars').addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);
 $('#ways').innerHTML=ways.map((w,i)=>`<label class="chip"><input type="radio" name="way" value="${w}" ${i==0?'checked':''}><span>${w}</span></label>`).join('');
 
 let shown=0,target=0,raf;
@@ -204,6 +219,7 @@ function calc(){
  const t=$('#total');
  if(n>MAX){
   $('#qv').textContent='1000+';
+  $('.cup').classList.add('over');
   if(!cur.huge){t.classList.remove('huge');void t.offsetWidth;t.classList.add('huge')}
   cancelAnimationFrame(raf);$('#sum').textContent='Ого-го!';
   $('#fine').textContent=jokes[Math.floor(Math.random()*jokes.length)]+'. Цену обсудим с дилером';
@@ -211,10 +227,10 @@ function calc(){
   $('#send').textContent='Отправить заявку';
   cur={sum:null,n,huge:true};return;
  }
- t.classList.remove('huge');
+ t.classList.remove('huge');$('.cup').classList.remove('over');
  $('#qv').textContent=n;
  $('#fine').textContent='предварительно, финал после согласования';
- if(!n){$('#hint').textContent='Нажмите на бар и задайте число напитков';target=0}
+ if(!n){$('#hint').textContent='';target=0}
  else{
   $('#hint').textContent=n<MINQ?'Минимальный заказ 100 напитков':(sum<MINSUM?'Минимальный заказ 40 000 ₽':'');
   target=Math.max(MINSUM,Math.round(sum/100)*100);
