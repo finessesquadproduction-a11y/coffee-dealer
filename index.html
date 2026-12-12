@@ -43,7 +43,7 @@ body{margin:0;font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);overflow
 .pill img{height:28px;width:auto}.logo{height:34px;width:auto;margin-right:4px;filter:drop-shadow(0 1px 6px rgba(255,240,225,.6))}
 .card{position:relative;z-index:2;border-radius:28px;padding:16px 16px 14px;background:linear-gradient(180deg,rgba(255,250,244,.24) 0,rgba(255,248,240,.48) 22%,rgba(252,240,226,.66) 50%,rgba(250,232,212,.72));backdrop-filter:blur(7px) saturate(1.35);-webkit-backdrop-filter:blur(7px) saturate(1.35);border:1px solid rgba(255,244,232,.28);box-shadow:0 20px 50px rgba(40,18,6,.3),inset 0 1px 0 rgba(255,246,236,.22);overflow:hidden;transition:transform .25s ease-out}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px 180px at var(--mx,30%) var(--my,35%),rgba(255,248,240,.3),transparent 70%);pointer-events:none;mix-blend-mode:soft-light}
-.vp{overflow:hidden;margin:-8px -14px;padding:8px 14px;box-sizing:content-box;transition:height .35s ease}
+.vp{overflow:hidden;margin:-8px -14px;padding:8px 14px;box-sizing:content-box;transition:height .45s cubic-bezier(.4,0,.2,1)}
 .steps{display:flex;gap:30px;align-items:flex-start;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .step{flex:0 0 100%;padding:0 2px;display:flex;flex-direction:column}.step>.f2{flex:1}.f2 .rowb{margin-top:auto}.step .total{margin-top:auto}
 h1{font-size:24px;line-height:1.1;margin:0 0 10px;font-weight:700}
@@ -106,7 +106,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 @keyframes wob{25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg)}}
 .go.dim{opacity:.45}.total.nudge .s{animation:nudge .4s ease}@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .total{flex-wrap:wrap;row-gap:0}.more{border:0;background:none;padding:2px 0 0;margin:0;font:10px/1.25 Jost,sans-serif;color:#c9a888;display:flex;align-items:center;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}.more[hidden]{display:none}.more svg{width:10px;height:10px;transition:transform .3s ease}.total.open .more svg{transform:rotate(180deg)}
-.bd{flex:0 0 100%;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .3s ease}.total.open .bd{max-height:220px;opacity:1}
+.bd{flex:0 0 100%;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1),opacity .35s ease}.total.open .bd{opacity:1;transition:max-height .45s cubic-bezier(.4,0,.2,1),opacity .4s ease .08s}
 .bdi{margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:8px;font-size:12px;color:#d8c2ad;line-height:1.75}.bdi p{margin:0;display:flex;justify-content:space-between;gap:10px}.bdi b{color:#fbefe2;font-weight:600}.bdi i{display:block;font-style:normal;color:#a8917e;font-size:11px;margin-top:4px;line-height:1.4}
 .hint:empty{display:none}.hint{font-size:12px;color:var(--mute);margin:6px 2px 0;text-align:center}
 .f2{display:grid;gap:8px}
@@ -284,10 +284,10 @@ $('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)r
  act=i;if(!conf[i])cnt[i]=minFor(i);
  $('#q').min=0;$('#q').value=act<0?0:cnt[act];okUp();calc()});
 
-const fitVp=()=>{const s0=document.querySelectorAll('.step')[0];$('#vp').style.height=s0.offsetHeight+'px'};
-const setMore=open=>{const t=$('#total'),bd=$('#bd');bd.style.transition='none';t.classList.toggle('open',open);const h=document.querySelectorAll('.step')[0].offsetHeight;t.classList.toggle('open',!open);bd.offsetHeight;bd.style.transition='';t.classList.toggle('open',open);$('#more span').textContent=open?'свернуть':'подробнее';$('#more').setAttribute('aria-expanded',open);$('#vp').style.height=h+'px'};
+const fitVp=()=>{const s0=document.querySelectorAll('.step')[0];$('#bd').style.transition='none';$('#bd').style.maxHeight=$('#bdi').scrollHeight+'px';$('#bd').offsetHeight;$('#bd').style.transition='';$('#vp').style.height=s0.offsetHeight+'px'};
+const setMore=open=>{const t=$('#total'),bd=$('#bd'),full=$('#bdi').scrollHeight,s0=document.querySelectorAll('.step')[0],cur=bd.offsetHeight;bd.style.transition='none';bd.style.maxHeight=(open?full:0)+'px';const h=s0.offsetHeight;bd.style.maxHeight=cur+'px';bd.offsetHeight;bd.style.transition='';t.classList.toggle('open',open);bd.style.maxHeight=(open?full:0)+'px';$('#more span').textContent=open?'свернуть':'подробнее';$('#more').setAttribute('aria-expanded',open);$('#vp').style.height=h+'px'};
 $('#more').addEventListener('click',()=>setMore(!$('#total').classList.contains('open')));
-let curStep=0;const go=i=>{if(i&&$('#total').classList.contains('open')){$('#bd').style.transition='none';$('#total').classList.remove('open');$('#more span').textContent='подробнее';$('#bd').offsetHeight;$('#bd').style.transition=''}curStep=i;$('#steps').style.transform=`translateX(calc(${-100*i}% - ${30*i}px))`;const ss=document.querySelectorAll('.step');ss[0].style.minHeight=ss[1].style.minHeight='';const H=Math.max(ss[0].offsetHeight,ss[1].offsetHeight);ss[0].style.minHeight=ss[1].style.minHeight=H+'px';$('#vp').style.height=(i<2?H:ss[i].offsetHeight)+'px';ss.forEach((s,k)=>{s.inert=k!=i;s.style.visibility='visible'});clearTimeout(go.t);go.t=setTimeout(()=>ss.forEach((s,k)=>{if(k!=curStep)s.style.visibility='hidden'}),480)};
+let curStep=0;const go=i=>{if(i&&$('#total').classList.contains('open')){$('#bd').style.transition='none';$('#bd').style.maxHeight='0px';$('#total').classList.remove('open');$('#more span').textContent='подробнее';$('#bd').offsetHeight;$('#bd').style.transition=''}curStep=i;$('#steps').style.transform=`translateX(calc(${-100*i}% - ${30*i}px))`;const ss=document.querySelectorAll('.step');ss[0].style.minHeight=ss[1].style.minHeight='';const H=Math.max(ss[0].offsetHeight,ss[1].offsetHeight);ss[0].style.minHeight=ss[1].style.minHeight=H+'px';$('#vp').style.height=(i<2?H:ss[i].offsetHeight)+'px';ss.forEach((s,k)=>{s.inert=k!=i;s.style.visibility='visible'});clearTimeout(go.t);go.t=setTimeout(()=>ss.forEach((s,k)=>{if(k!=curStep)s.style.visibility='hidden'}),480)};
 $('#next').addEventListener('click',()=>{if(!cur.n&&!cur.huge){const t=$('#total');t.classList.remove('nudge');void t.offsetWidth;t.classList.add('nudge');return}go(1)});
 $('#back').addEventListener('click',()=>go(0));
 $('#again').addEventListener('click',()=>go(0));
