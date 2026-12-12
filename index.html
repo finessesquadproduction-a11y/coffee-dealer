@@ -191,7 +191,7 @@ html,body{background:#2a1a12!important}
 .gal,.rev{max-width:1200px}
 .top{top:30px;left:36px;right:36px}
 }
-#again{font:500 15px Jost,sans-serif}</style>
+#again{font:500 15px Jost,sans-serif}.bdi p.it{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)}.bdi p.it span,.bdi p.it b{font-weight:700;font-size:13px}.bd .bdi p.it{border-top-color:rgba(90,58,38,.18)}</style>
 </head>
 <body>
 
@@ -330,7 +330,7 @@ function calc(){
  {
   $('#hint').textContent=sum<MINSUM?'Минимальный заказ 40 000 ₽':'';
   $('#more').hidden=false;
-  $('#bdi').innerHTML=cnt.map((c,i)=>c?`<p><span>${bars[i].t} · ${c} × ${bars[i].p} ₽</span><b>${rub(c*bars[i].p)}</b></p>`:'').join('')+(sum<MINSUM?`<p><span>Минимальный заказ</span><b>${rub(MINSUM)}</b></p>`:'')+'<i>Бармен, стойка, посуда, расходники и выезд включены</i>';
+  $('#bdi').innerHTML=cnt.map((c,i)=>c?`<p><span>${bars[i].t} · ${c} × ${bars[i].p} ₽</span><b>${rub(c*bars[i].p)}</b></p>`:'').join('')+(sum<MINSUM?`<p><span>Минимальный заказ</span><b>${rub(MINSUM)}</b></p>`:'')+'<i>Бармен, стойка, посуда, расходники и выезд включены</i>'+`<p class="it"><span>Итого</span><b>${rub(Math.max(MINSUM,Math.round(sum/100)*100))}</b></p>`;
   if($('#total').classList.contains('open'))fitVp();
   target=Math.max(MINSUM,Math.round(sum/100)*100);
  }
