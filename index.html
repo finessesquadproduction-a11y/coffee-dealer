@@ -221,8 +221,8 @@ const MINSUM=40000,MAX=1000,MINQ=100;
 const jokes=['Это уже не кофе-брейк, а фестиваль','Столько кофе не пьёт даже наш дилер','Тут нужен не бар, а кофейный завод','Такое обсуждаем лично, за чашкой кофе'];
 const $=s=>document.querySelector(s);
 const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
-const cnt=[100,0,0,0,0];let act=0;
-const drawBars=()=>{const B=$('#bars'),sl=B.scrollLeft;B.innerHTML=bars.map((b,i)=>`<button type="button" class="bar${cnt[i]?' sel':''}${i==act?' act':''}" data-i="${i}" aria-pressed="${i==act}">${b.t}</button>`).join('');B.scrollLeft=sl;fade()};
+const cnt=[100,0,0,0,0],conf=[0,0,0,0,0];let act=0;
+const drawBars=()=>{const B=$('#bars'),sl=B.scrollLeft;B.innerHTML=bars.map((b,i)=>`<button type="button" class="bar${conf[i]?' sel':''}${i==act?' act':''}" data-i="${i}" aria-pressed="${i==act}">${b.t}</button>`).join('');B.scrollLeft=sl;fade()};
 const fade=()=>{const B=$('#bars'),m=B.scrollWidth-B.clientWidth;B.style.setProperty('--fl',Math.min(56,B.scrollLeft*1.2)+'px');B.style.setProperty('--fr',Math.min(56,(m-B.scrollLeft)*1.2)+'px')};
 $('#bars').addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);
 const setWay=()=>{const w=document.querySelector('[name=way]:checked').value,c=wph[w],i=$('#phone');i.placeholder=c[0];i.type=c[2];i.inputMode=c[2]=='tel'?'tel':'text';$('.cbox').classList.toggle('nick',!!c[1])};
@@ -264,9 +264,9 @@ function calc(){
 
  cur={sum:target,n,huge:false};
 }
-const conf=[0,0,0,0,0],okUp=()=>{const o=$('#ok');o.classList.toggle('sh',act>=0);o.classList.toggle('on',act>=0&&!!conf[act]);$('#okb').disabled=act<0};
+const okUp=()=>{const o=$('#ok');o.classList.toggle('sh',act>=0);o.classList.toggle('on',act>=0&&!!conf[act]);$('#okb').disabled=act<0};
 $('#q').addEventListener('input',()=>{if(act>=0)conf[act]=0;okUp();calc()});
-$('#okb').addEventListener('click',()=>{if(act<0)return;conf[act]=conf[act]?0:1;okUp()});okUp();
+$('#okb').addEventListener('click',()=>{if(act<0)return;conf[act]=conf[act]?0:1;okUp();drawBars()});okUp();
 $('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;const i=+b.dataset.i;
  if(i==act){cnt[i]=0;conf[i]=0;act=-1}else{act=i;if(!cnt[i])cnt[i]=100}
  $('#q').value=act<0?100:cnt[act];okUp();calc()});
