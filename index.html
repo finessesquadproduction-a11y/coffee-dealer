@@ -246,7 +246,7 @@ function calc(){
  q.style.setProperty('--p',(q.value-q.min)/(1100-q.min)*100+'%');
  q.setAttribute('aria-label',act<0?'Выберите бар':'Напитков: '+bars[act].t);
  $('#ql').textContent=act<0?(n?'Всего':'Выберите бар'):bars[act].t;
- $('#liq').setAttribute('transform',`translate(0 ${v?64-Math.min(1,v/1000)*48:74})`);
+ $('#liq').setAttribute('transform',`translate(0 ${v?64-Math.min(1,v/1000)*43:74})`);
  const t=$('#total');
  $('#more').hidden=true;
  if(v>MAX){
