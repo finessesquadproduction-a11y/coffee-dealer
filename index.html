@@ -15,13 +15,13 @@
 html{overscroll-behavior-y:none}html,body{background:#d9a582}
 body{margin:0;font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 .app{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 64vw) 10px 10px;max-width:480px;margin:0 auto;overflow:hidden;background:radial-gradient(120% 70% at 70% 10%,#fbe3c4 0%,#e9b98d 38%,#8a5a3c 72%,#2a1a12 100%)}
-.app::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 90px);background:linear-gradient(#d9a582 40%,rgba(217,165,130,0));pointer-events:none}
+.app::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 130px);background:linear-gradient(#d9a582,rgba(217,165,130,.9) 15%,rgba(217,165,130,.55) 45%,rgba(217,165,130,.18) 75%,rgba(217,165,130,0));pointer-events:none}
 .glow{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
 .g1{width:260px;height:260px;background:#ffd9a8;top:-60px;left:-80px;animation:fl 9s ease-in-out infinite}
 .g2{width:220px;height:220px;background:#ff9e6b;top:30%;right:-90px;opacity:.35;animation:fl 11s ease-in-out infinite reverse}
 @keyframes fl{50%{transform:translate(30px,25px)}}
 .hero{position:absolute;top:env(safe-area-inset-top);left:-4%;width:108%;margin-top:-17%;will-change:transform;transition:transform .25s ease-out}
-.hero img,.hero video{display:block;aspect-ratio:620/1110;object-fit:cover;pointer-events:none;width:100%;height:auto;-webkit-mask:linear-gradient(transparent 8%,rgba(0,0,0,.25) 13%,rgba(0,0,0,.7) 19%,#000 25%,#000 58%,rgba(0,0,0,.6) 72%,transparent 90%);mask:linear-gradient(transparent 8%,rgba(0,0,0,.25) 13%,rgba(0,0,0,.7) 19%,#000 25%,#000 58%,rgba(0,0,0,.6) 72%,transparent 90%)}
+.hero img,.hero video{display:block;aspect-ratio:620/1110;object-fit:cover;pointer-events:none;width:100%;height:auto;-webkit-mask:linear-gradient(#000 58%,rgba(0,0,0,.6) 72%,transparent 90%);mask:linear-gradient(#000 58%,rgba(0,0,0,.6) 72%,transparent 90%)}
 .steam{position:absolute;left:16%;top:calc(67% - 58px);width:40px;height:60px;pointer-events:none}
 .steam i{position:absolute;bottom:0;width:8px;height:30px;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(4px);animation:st 2.6s ease-in infinite;opacity:0}
 .steam i:nth-child(2){left:14px;animation-delay:.9s}.steam i:nth-child(3){left:26px;animation-delay:1.7s}
