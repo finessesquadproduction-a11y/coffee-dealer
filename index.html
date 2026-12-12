@@ -93,7 +93,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radiu
 .okb{flex:none;border:0;background:none;padding:6px;margin:-6px;cursor:pointer;-webkit-tap-highlight-color:transparent}.okb:disabled{cursor:default}.okb:active .ck.sh{transform:scale(.88)}
 .ck{display:block;width:30px;height:30px;filter:drop-shadow(0 3px 5px rgba(60,30,10,.25));opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s ease}
 .ck.sh{opacity:1;transform:none}.ck g{transform-origin:17px 17px;transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}
-.ck .ok4{opacity:0;transform:scale(.5)}.ck.on .ok4{opacity:1;transform:none}.ck.on .ok5{opacity:0;transform:scale(1.15)}
+.ck .ok4{opacity:0}.ck g{transform:none!important;transition:opacity .4s cubic-bezier(.4,0,.2,1)!important}.ck.on .ok4{opacity:1;transform:none}.ck.on .ok5{opacity:0}
 .ck .okp{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease .15s}.ck.on .okp{stroke-dashoffset:0}
 input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2px solid var(--br);outline-offset:4px}
 .total{margin-top:18px;border-radius:20px;padding:12px 14px;background:linear-gradient(135deg,#2a1b14,#120c09);color:#fbefe2;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;overflow:hidden}
@@ -194,7 +194,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 <circle class="dr d1" cx="15" cy="7" r="2.4" fill="url(#dr2)"/><circle class="dr d2" cx="29" cy="4" r="2.8" fill="url(#dr2)"/><circle class="dr d3" cx="43" cy="7" r="2.2" fill="url(#dr2)"/></g></svg>
 <div class="qn"><label for="q" id="ql">Кофе</label><b id="qv">100</b></div>
 </div>
-<div class="qline"><input type="range" id="q" min="0" max="1100" step="10" value="0"><button type="button" class="okb" id="okb" aria-label="Подтвердить количество"><svg class="ck" id="ok" viewBox="0 0 34 34" aria-hidden="true"><g class="ok5"><circle cx="17" cy="17" r="15" fill="#fffaf3" stroke="#c48a5c" stroke-width="1.4"/><path d="M10.5 17 C12 18.5 13.5 20.5 15 22.5 C17.5 17.5 20.5 13.5 24.5 10.5" fill="none" stroke="#c9ab93" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="ok4"><circle cx="17" cy="17" r="15.5" fill="#f4e6d6" stroke="#5a3a26" stroke-width="1.6"/><circle cx="17" cy="17" r="12" fill="#8a5a3a"/><circle cx="17" cy="17" r="12" fill="none" stroke="#c48a5c" stroke-width="1.2" opacity=".7"/><path class="okp" pathLength="1" d="M11.5 17.5 L15.5 21.5 L22.5 13.5" fill="none" stroke="#fff6ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button></div>
+<div class="qline"><input type="range" id="q" min="0" max="1100" step="10" value="0"><button type="button" class="okb" id="okb" aria-label="Подтвердить количество"><svg class="ck" id="ok" viewBox="0 0 34 34" aria-hidden="true"><g class="ok5"><circle cx="17" cy="17" r="15" fill="#fffaf3" stroke="#c48a5c" stroke-width="1.4"/><path d="M10.5 17 C12 18.5 13.5 20.5 15 22.5 C17.5 17.5 20.5 13.5 24.5 10.5" fill="none" stroke="#c9ab93" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="ok4"><circle cx="17" cy="17" r="15" fill="#8a5a3a" stroke="#5a3a26" stroke-width="1.4"/><path d="M10.5 17 C12 18.5 13.5 20.5 15 22.5 C17.5 17.5 20.5 13.5 24.5 10.5" fill="none" stroke="#fff6ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button></div>
 <div class="total" id="total" aria-live="polite"><div><div class="s" id="sum">40 000 ₽</div><div class="f" id="fine"></div><button type="button" class="more" id="more" aria-expanded="false"><span>подробнее</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button class="go" type="button" id="next">Дальше</button><div class="bd" id="bd"><div class="bdi" id="bdi"></div></div></div>
 <p class="hint" id="hint"></p>
 </section>
@@ -312,7 +312,8 @@ function calc(){
  cur={sum:target,n,huge:false};
 }
 const okUp=()=>{const o=$('#ok');o.classList.toggle('sh',act>=0);o.classList.toggle('on',act>=0&&!!conf[act]);$('#okb').disabled=act<0};
-const buzz=(k)=>{try{if(navigator.vibrate){navigator.vibrate(k==2?[14,60,22]:k==1?10:5);return}}catch(e){}};
+const tapH=()=>{try{const l=document.createElement('label'),i=document.createElement('input');l.setAttribute('aria-hidden','true');l.style.display='none';i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();l.remove()}catch(e){}};
+const buzz=(k)=>{try{if(navigator.vibrate){navigator.vibrate(k==2?[14,60,22]:k==1?10:5);return}}catch(e){}tapH();if(k==2)setTimeout(tapH,120)};
 let lastB=-1;const tickQ=()=>{const v=+$('#q').value,b=v>=1100?99:Math.floor(v/50);if(b!=lastB){if(lastB>=0)buzz(b==99?2:0);lastB=b}};
 let gl;const glide=to=>{cancelAnimationFrame(gl);const q=$('#q'),fr=+q.value,t0=performance.now(),D=520;lastB=-1;
  const ez=t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
