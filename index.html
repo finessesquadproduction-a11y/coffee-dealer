@@ -230,7 +230,7 @@ function calc(){
   $('.cup').classList.add('over');
   if(!cur.huge){t.classList.remove('huge');void t.offsetWidth;t.classList.add('huge')}
   cancelAnimationFrame(raf);$('#sum').textContent='Ого-го!';
-  $('#fine').textContent=jokes[Math.floor(Math.random()*jokes.length)]+'. Цену обсудим с дилером';
+  $('#fine').textContent=jokes[Math.floor(Math.random()*jokes.length)];
   $('#hint').textContent='';
 
   cur={sum:null,n,huge:true};return;
