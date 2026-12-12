@@ -304,7 +304,7 @@ const anim=()=>{shown+=(target-shown)*.18;if(Math.abs(target-shown)<5)shown=targ
 let cur={sum:MINSUM,n:100,huge:false};
 function calc(){
  const q=$('#q');if(act>=0){q.min=minFor(act);cnt[act]=window.__glTo!=null?window.__glTo:+q.value}else{q.min=0;q.value=0}q.disabled=act<0;
- const n=cnt.reduce((x,y)=>x+y,0),sum=cnt.reduce((x,c,i)=>x+c*bars[i].p,0);
+ const ce=cnt.map((c,i)=>conf[i]?c:0),n=ce.reduce((x,y)=>x+y,0),sum=ce.reduce((x,c,i)=>x+c*bars[i].p,0);
  const v=act>=0?cnt[act]:n;
  drawBars();
  q.style.setProperty('--p',(q.value-q.min)/(1100-q.min)*100+'%');
@@ -313,7 +313,7 @@ function calc(){
  $('#liq').setAttribute('transform',`translate(0 ${v>MAX?11:v?64-Math.min(1,v/1000)*43:74})`);
  const t=$('#total');
  $('#more').hidden=true;
- if((v>MAX||cnt.reduce((x,y)=>x+y,0)<MINQ)&&$('#total').classList.contains('open'))collapse();
+ if((v>MAX||n<MINQ)&&$('#total').classList.contains('open'))collapse();
  if(v>MAX){
   $('#qv').innerHTML='1000<i class="pl">+</i>';
   $('.cup').classList.add('over');
@@ -332,7 +332,7 @@ function calc(){
  {
   $('#hint').textContent=sum<MINSUM?'Минимальный заказ 40 000 ₽':'';
   $('#more').hidden=false;
-  $('#bdi').innerHTML=cnt.map((c,i)=>c?`<p><span>${bars[i].t} · ${c} × ${bars[i].p} ₽</span><b>${rub(c*bars[i].p)}</b></p>`:'').join('')+(sum<MINSUM?`<p><span>Минимальный заказ</span><b>${rub(MINSUM)}</b></p>`:'')+'<i>Бармен, стойка, посуда, расходники и выезд включены</i>'+`<p class="it"><span>Итого · ${(n=>{const t=cnt.reduce((x,y)=>x+(+y||0),0),m=t%100,k=t%10;return t.toLocaleString('ru-RU')+' '+(m>10&&m<20?'напитков':k==1?'напиток':k>1&&k<5?'напитка':'напитков')})()}</span><b>${rub(Math.max(MINSUM,Math.round(sum/100)*100))}</b></p>`;
+  $('#bdi').innerHTML=ce.map((c,i)=>c?`<p><span>${bars[i].t} · ${c} × ${bars[i].p} ₽</span><b>${rub(c*bars[i].p)}</b></p>`:'').join('')+(sum<MINSUM?`<p><span>Минимальный заказ</span><b>${rub(MINSUM)}</b></p>`:'')+'<i>Бармен, стойка, посуда, расходники и выезд включены</i>'+`<p class="it"><span>Итого · ${(()=>{const t=n,m=t%100,k=t%10;return t.toLocaleString('ru-RU')+' '+(m>10&&m<20?'напитков':k==1?'напиток':k>1&&k<5?'напитка':'напитков')})()}</span><b>${rub(Math.max(MINSUM,Math.round(sum/100)*100))}</b></p>`;
   if($('#total').classList.contains('open'))fitVp();
   target=Math.max(MINSUM,Math.round(sum/100)*100);
  }
@@ -350,7 +350,7 @@ let gl;const glide=to=>{cancelAnimationFrame(gl);window.__glTo=to;const q=$('#q'
  if(fr==to){window.__glTo=null;calc();return}gl=requestAnimationFrame(st)};
 $('#q').addEventListener('pointerdown',()=>{cancelAnimationFrame(gl);window.__glTo=null});window.__qManual=()=>{cancelAnimationFrame(gl);window.__glTo=null;if(act>=0)conf[act]=0;okUp();calc()};
 $('#q').addEventListener('input',()=>{cancelAnimationFrame(gl);window.__glTo=null;{const q=$('#q');q.value=Math.round(q.value/10)*10}if(act>=0)conf[act]=0;okUp();calc();tickQ()});
-$('#okb').addEventListener('click',()=>{if(act<0||!cnt[act])return;conf[act]=conf[act]?0:1;buzz(conf[act]?1:0);okUp();drawBars()});okUp();
+$('#okb').addEventListener('click',()=>{if(act<0||!cnt[act])return;conf[act]=conf[act]?0:1;buzz(conf[act]?1:0);okUp();calc()});okUp();
 $('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;const i=+b.dataset.i;
  if(act>=0&&i!=act&&!conf[act])cnt[act]=0;
  if(i==act)return;
