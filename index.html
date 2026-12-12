@@ -89,11 +89,11 @@ input[type=range]{width:100%;margin:20px 0 18px;-webkit-appearance:none;appearan
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#a7714b 45%,#5a3a26);box-shadow:0 4px 12px rgba(60,30,10,.45);cursor:grab}
 input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#a7714b 45%,#5a3a26)}
 .qline{display:flex;align-items:center;gap:10px}.qline input{flex:1;min-width:0}
-.okb{flex:none;border:0;background:none;padding:6px;margin:-6px;cursor:pointer;-webkit-tap-highlight-color:transparent}.okb:disabled{cursor:default}.okb:active .ok.sh{transform:scale(.88)}
-.ok{display:block;width:30px;height:30px;filter:drop-shadow(0 3px 5px rgba(60,30,10,.25));opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s ease}
-.ok.sh{opacity:1;transform:none}.ok g{transform-origin:17px 17px;transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}
-.ok .ok4{opacity:0;transform:scale(.5)}.ok.on .ok4{opacity:1;transform:none}.ok.on .ok5{opacity:0;transform:scale(1.15)}
-.ok .okp{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease .15s}.ok.on .okp{stroke-dashoffset:0}
+.okb{flex:none;border:0;background:none;padding:6px;margin:-6px;cursor:pointer;-webkit-tap-highlight-color:transparent}.okb:disabled{cursor:default}.okb:active .ck.sh{transform:scale(.88)}
+.ck{display:block;width:30px;height:30px;filter:drop-shadow(0 3px 5px rgba(60,30,10,.25));opacity:0;transform:scale(.6);transition:opacity .25s,transform .3s ease}
+.ck.sh{opacity:1;transform:none}.ck g{transform-origin:17px 17px;transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.ck .ok4{opacity:0;transform:scale(.5)}.ck.on .ok4{opacity:1;transform:none}.ck.on .ok5{opacity:0;transform:scale(1.15)}
+.ck .okp{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease .15s}.ck.on .okp{stroke-dashoffset:0}
 input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2px solid var(--br);outline-offset:4px}
 .total{margin-top:18px;border-radius:20px;padding:12px 14px;background:linear-gradient(135deg,#2a1b14,#120c09);color:#fbefe2;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;overflow:hidden}
 .total::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:sh 4s ease-in-out infinite}
@@ -171,7 +171,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 <circle class="dr d1" cx="15" cy="7" r="2.4" fill="url(#dr2)"/><circle class="dr d2" cx="29" cy="4" r="2.8" fill="url(#dr2)"/><circle class="dr d3" cx="43" cy="7" r="2.2" fill="url(#dr2)"/></g></svg>
 <div class="qn"><label for="q" id="ql">Кофе</label><b id="qv">100</b></div>
 </div>
-<div class="qline"><input type="range" id="q" min="0" max="1100" step="10" value="0"><button type="button" class="okb" id="okb" aria-label="Подтвердить количество"><svg class="ok" id="ok" viewBox="0 0 34 34" aria-hidden="true"><g class="ok5"><circle cx="17" cy="17" r="15" fill="#fffaf3" stroke="#c48a5c" stroke-width="1.4"/><path d="M10.5 17 C12 18.5 13.5 20.5 15 22.5 C17.5 17.5 20.5 13.5 24.5 10.5" fill="none" stroke="#c9ab93" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="ok4"><circle cx="17" cy="17" r="15.5" fill="#f4e6d6" stroke="#5a3a26" stroke-width="1.6"/><circle cx="17" cy="17" r="12" fill="#8a5a3a"/><circle cx="17" cy="17" r="12" fill="none" stroke="#c48a5c" stroke-width="1.2" opacity=".7"/><path class="okp" pathLength="1" d="M11.5 17.5 L15.5 21.5 L22.5 13.5" fill="none" stroke="#fff6ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button></div>
+<div class="qline"><input type="range" id="q" min="0" max="1100" step="10" value="0"><button type="button" class="okb" id="okb" aria-label="Подтвердить количество"><svg class="ck" id="ok" viewBox="0 0 34 34" aria-hidden="true"><g class="ok5"><circle cx="17" cy="17" r="15" fill="#fffaf3" stroke="#c48a5c" stroke-width="1.4"/><path d="M10.5 17 C12 18.5 13.5 20.5 15 22.5 C17.5 17.5 20.5 13.5 24.5 10.5" fill="none" stroke="#c9ab93" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="ok4"><circle cx="17" cy="17" r="15.5" fill="#f4e6d6" stroke="#5a3a26" stroke-width="1.6"/><circle cx="17" cy="17" r="12" fill="#8a5a3a"/><circle cx="17" cy="17" r="12" fill="none" stroke="#c48a5c" stroke-width="1.2" opacity=".7"/><path class="okp" pathLength="1" d="M11.5 17.5 L15.5 21.5 L22.5 13.5" fill="none" stroke="#fff6ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button></div>
 <div class="total" id="total" aria-live="polite"><div><div class="s" id="sum">40 000 ₽</div><div class="f" id="fine"></div></div><button class="go" type="button" id="next">Дальше</button></div>
 <p class="hint" id="hint"></p>
 </section>
