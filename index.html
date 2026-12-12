@@ -254,7 +254,11 @@ const bars=[{t:'Кофе',p:400},{t:'Коктейли',p:700},{t:'Лимонад
 const ways=['Instagram','Telegram','WhatsApp','Max'];
 const wph={Instagram:['Никнейм в Instagram',1,'text'],Telegram:['Никнейм или телефон',0,'text'],WhatsApp:['Телефон в WhatsApp',0,'tel'],Max:['Телефон в Max',0,'tel']};
 const MINSUM=40000,MAX=1000,MINQ=100;
-const jokes=['Это уже не кофе-брейк, а фестиваль','Столько кофе не пьёт даже наш дилер','Тут нужен не бар, а кофейный завод','Такое обсуждаем лично, за чашкой кофе'];
+const JK=[['Это уже не кофе-брейк, а фестиваль','Столько кофе не пьёт даже наш дилер','Тут нужен не бар, а кофейный завод','Такое обсуждаем лично, за чашкой кофе'],
+['Это уже не вечеринка, а фестиваль','Столько не смешает даже наш дилер','Тут нужен не бар, а целый клуб','Такое обсуждаем лично, за коктейлем'],
+['Столько лимонада хватит на всё лето','Столько лимонов нет во всём городе','Тут нужен не бар, а лимонадный завод','Такое обсуждаем лично, за лимонадом'],
+['Ноль градусов, сто процентов размаха','Трезвый взгляд: это уже фестиваль','Тут нужен не бар, а целый завод','Обсудим лично, на трезвую голову'],
+['Коровы уже нервно пересчитывают молоко','Это уже не праздник, а молочная река','Тут нужна не стойка, а молочная ферма','Такое обсуждаем лично, за милкшейком']],jk=[-1,-1,-1,-1,-1];
 const $=s=>document.querySelector(s);
 const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
 const cnt=[0,0,0,0,0],conf=[0,0,0,0,0];let act=0;
@@ -290,10 +294,10 @@ function calc(){
   $('.cup').classList.add('over');
   if(!cur.huge){t.classList.remove('huge');void t.offsetWidth;t.classList.add('huge')}
   cancelAnimationFrame(raf);$('#sum').textContent='Ого-го!';
-  if(!cur.huge){jokes.k=((jokes.k??-1)+1)%jokes.length;$('#fine').textContent=jokes[jokes.k]}
+  if(!cur.huge||cur.ja!=act){const J=JK[Math.max(0,act)];jk[Math.max(0,act)]=(jk[Math.max(0,act)]+1)%J.length;$('#fine').textContent=J[jk[Math.max(0,act)]]}
   $('#hint').textContent='';
 
-  cur={sum:null,n,huge:true};return;
+  cur={sum:null,n,huge:true,ja:act};return;
  }
  t.classList.remove('huge');$('.cup').classList.remove('over');
  $('#qv').textContent=v;
