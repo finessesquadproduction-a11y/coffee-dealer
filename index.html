@@ -140,8 +140,8 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 .strip img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .strip button:focus-visible{outline:2px solid #f0c9a2;outline-offset:2px}
 .rev{background:#2a1a12;max-width:480px;margin:0 auto;padding:18px 0 calc(28px + env(safe-area-inset-bottom));color:#fbefe2}
-.rev h2{font-size:24px;margin:0 16px 4px;font-weight:700}.rev .sub{margin:0 16px 14px;font-size:13px;opacity:.6}
-.rvs{display:flex;gap:14px;overflow-x:auto;padding:6px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.rvs::-webkit-scrollbar{display:none}
+.rev h2{font-size:24px;line-height:1.15;margin:0 16px 14px;font-weight:700}.rev .sub{margin:0 16px 14px;font-size:13px;opacity:.6}
+.rvs{display:flex;gap:14px;overflow-x:auto;padding:6px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-inline:16px}.rvs::-webkit-scrollbar{display:none}
 .rvs button{flex:none;width:88px;border:0;padding:0;background:none;color:inherit;font:12px/1 Jost,system-ui,sans-serif;cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent;transition:transform .4s cubic-bezier(.4,0,.2,1)}
 .rvs button:active{transform:scale(.94)}
 .rvs .rc{display:block;width:88px;height:88px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#c48a5c,#f0c9a2,#8a5a3a,#c48a5c);box-shadow:0 8px 22px rgba(0,0,0,.35);transition:opacity .5s}
@@ -230,8 +230,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 </section>
 
 <section class="rev" aria-label="Отзывы">
-<h2>Отзывы</h2>
-<p class="sub">Живые кружочки от наших гостей</p>
+<h2>Живые отзывы от наших гостей</h2>
 <div class="rvs" id="rvs"></div>
 </section>
 
