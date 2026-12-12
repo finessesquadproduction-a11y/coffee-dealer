@@ -195,7 +195,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 <div class="qn"><label for="q" id="ql">Кофе</label><div class="qe" id="qe"><b id="qv">0</b><svg class="pen" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8a6448" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><input id="qi" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Ввести количество напитков"><i class="cur"></i></div></div>
 </div>
 <div class="qline"><input type="range" id="q" min="0" max="1100" step="1" value="0"><button type="button" class="okb" id="okb" aria-label="Подтвердить количество"><svg class="ck" id="ok" viewBox="0 0 34 34" aria-hidden="true"><g class="ok5"><circle cx="17" cy="17" r="15" fill="#fffaf3" stroke="#c48a5c" stroke-width="1.4"/><path d="M10.5 17 C12 18.5 13.5 20.5 15 22.5 C17.5 17.5 20.5 13.5 24.5 10.5" fill="none" stroke="#c9ab93" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g class="ok4"><circle cx="17" cy="17" r="15" fill="#8a5a3a" stroke="#5a3a26" stroke-width="1.4"/><path d="M10.5 17 C12 18.5 13.5 20.5 15 22.5 C17.5 17.5 20.5 13.5 24.5 10.5" fill="none" stroke="#fff6ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button></div>
-<div class="total" id="total" aria-live="polite"><div><div class="s" id="sum">40 000 ₽</div><div class="f" id="fine"></div><button type="button" class="more" id="more" aria-expanded="false"><span>подробнее</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button class="go" type="button" id="next">Дальше</button><div class="bd" id="bd"><div class="bdi" id="bdi"></div></div></div>
+<div class="total" id="total" aria-live="polite"><div><div class="s" id="sum">40 000 ₽</div><div class="f" id="fine"></div><button type="button" class="more" id="more" aria-expanded="false"><span>подробнее</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button class="go" type="button" id="next">Далее</button><div class="bd" id="bd"><div class="bdi" id="bdi"></div></div></div>
 <p class="hint" id="hint"></p>
 </section>
 
@@ -337,7 +337,7 @@ const fitVp=()=>{const s0=document.querySelectorAll('.step')[0];$('#bd').style.t
 function collapse(){setMore(false)}
 const setMore=open=>{const t=$('#total'),bd=$('#bd'),full=($('#bdi').scrollHeight+12),s0=document.querySelectorAll('.step')[0],cur=bd.offsetHeight;bd.style.transition='none';bd.style.maxHeight=(open?full:0)+'px';const h=s0.offsetHeight;bd.style.maxHeight=cur+'px';bd.offsetHeight;bd.style.transition='';t.classList.toggle('open',open);bd.style.maxHeight=(open?full:0)+'px';$('#more span').textContent=open?'свернуть':'подробнее';$('#more').setAttribute('aria-expanded',open);$('#vp').style.height=h+'px'};
 $('#more').addEventListener('click',()=>setMore(!$('#total').classList.contains('open')));
-let curStep=0;const go=i=>{if(i&&$('#total').classList.contains('open')){$('#bd').style.transition='none';$('#bd').style.maxHeight='0px';$('#total').classList.remove('open');$('#more span').textContent='подробнее';$('#bd').offsetHeight;$('#bd').style.transition=''}curStep=i;$('#steps').style.transform=`translateX(calc(${-100*i}% - ${30*i}px))`;const ss=document.querySelectorAll('.step');ss[0].style.minHeight=ss[1].style.minHeight='';const H=Math.max(ss[0].offsetHeight,ss[1].offsetHeight);ss[0].style.minHeight=ss[1].style.minHeight=H+'px';$('#vp').style.height=(i<2?H:ss[i].offsetHeight)+'px';ss.forEach((s,k)=>{s.inert=k!=i;s.style.visibility='visible'});clearTimeout(go.t);go.t=setTimeout(()=>ss.forEach((s,k)=>{if(k!=curStep)s.style.visibility='hidden'}),480)};
+let curStep=0;window.__cs=()=>curStep;const go=window.__go=i=>{if(i&&$('#total').classList.contains('open')){$('#bd').style.transition='none';$('#bd').style.maxHeight='0px';$('#total').classList.remove('open');$('#more span').textContent='подробнее';$('#bd').offsetHeight;$('#bd').style.transition=''}curStep=i;if(i==1)go.seen=1;$('#steps').style.transform=`translateX(calc(${-100*i}% - ${30*i}px))`;const ss=document.querySelectorAll('.step');ss[0].style.minHeight=ss[1].style.minHeight='';const H=Math.max(ss[0].offsetHeight,ss[1].offsetHeight);ss[0].style.minHeight=ss[1].style.minHeight=H+'px';$('#vp').style.height=(i<2?H:ss[i].offsetHeight)+'px';ss.forEach((s,k)=>{s.inert=k!=i;s.style.visibility='visible'});clearTimeout(go.t);go.t=setTimeout(()=>ss.forEach((s,k)=>{if(k!=curStep)s.style.visibility='hidden'}),480)};
 $('#next').addEventListener('click',()=>{if(!cur.n&&!cur.huge){const t=$('#total');t.classList.remove('nudge');void t.offsetWidth;t.classList.add('nudge');return}go(1)});
 $('#back').addEventListener('click',()=>go(0));
 $('#again').addEventListener('click',()=>go(0));
@@ -490,6 +490,14 @@ qi.addEventListener('input',()=>{let t=qi.value.replace(/\D/g,'').replace(/^0+(?
 q.addEventListener('manual',()=>{window.__qManual&&window.__qManual()});
 const done=()=>{qe.classList.remove('ed')};qi.addEventListener('blur',done);qi.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();qi.blur()}});
 }
+
+{const vp=document.getElementById('vp'),st=document.getElementById('steps');let x0=0,y0=0,dx=0,on=0,lock=0;
+const ok=()=>!document.getElementById('next').classList.contains('dim');
+vp.addEventListener('touchstart',e=>{const t=e.target;if(t.closest('input,textarea,#bars,.ways,select')||__cs()>1){on=0;return}on=1;lock=0;dx=0;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+vp.addEventListener('touchmove',e=>{if(!on)return;const mx=e.touches[0].clientX-x0,my=e.touches[0].clientY-y0;if(!lock){if(Math.abs(mx)<8&&Math.abs(my)<8)return;lock=Math.abs(mx)>Math.abs(my)*1.3?1:2}if(lock!=1)return;
+const can=mx>0?__cs()==1:(__cs()==0&&__go.seen&&ok());dx=can?mx*.85:mx*.18;st.style.transition='none';st.style.transform=`translateX(calc(${-100*__cs()}% - ${30*__cs()}px + ${dx}px))`},{passive:true});
+vp.addEventListener('touchend',()=>{if(!on||lock!=1){on=0;return}on=0;st.style.transition='';
+if(dx>60&&__cs()==1)__go(0);else if(dx<-60&&__cs()==0&&__go.seen&&ok())__go(1);else st.style.transform=`translateX(calc(${-100*__cs()}% - ${30*__cs()}px))`});}
 </script>
 </body>
 </html>
