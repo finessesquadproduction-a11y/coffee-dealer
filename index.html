@@ -92,6 +92,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 .f2{display:grid;gap:8px}
 .f2 h1{margin-bottom:2px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.two .chip span{min-height:46px;border-radius:14px}
+.cbox{position:relative;display:block}.cbox .at{position:absolute;left:13px;top:50%;transform:translateY(-50%);font:16px Jost,sans-serif;color:var(--ink);display:none}.cbox.nick .at{display:block}.cbox.nick input{padding-left:28px!important}
 .f2 input[type=text],.f2 input[type=tel],.f2 input[type=date]{width:100%;height:46px;border:1px solid rgba(118,82,59,.25);border-radius:14px;padding:0 12px;background:rgba(255,255,255,.7);font:16px Jost,sans-serif;color:var(--ink)}
 .datebox{position:relative;display:flex;align-items:center;min-width:0;height:46px;border:1px solid rgba(118,82,59,.25);border-radius:14px;padding:0 12px;background:rgba(255,255,255,.7);font:16px Jost,sans-serif;color:var(--mute);overflow:hidden}.datebox.has{color:var(--ink)}.datebox.off{opacity:.5}
 .datebox input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;-webkit-appearance:none;appearance:none;border:0;padding:0;margin:0}
@@ -159,11 +160,11 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 <section class="step" aria-label="Контакты">
 <form class="f2" id="f" novalidate>
 <h1>Когда и как связаться</h1>
-<div class="two"><label class="datebox"><span id="dtxt">Дата мероприятия</span><input type="date" id="date" aria-label="Дата мероприятия"></label><label class="chip"><input type="checkbox" id="nodate"><span>Пока неизвестна</span></label></div>
+<div class="two"><label class="datebox"><span id="dtxt">Выберите дату</span><input type="date" id="date" aria-label="Дата мероприятия"></label><label class="chip"><input type="checkbox" id="nodate"><span>Пока неизвестна</span></label></div>
 <input type="text" id="name" placeholder="Как к вам обращаться" autocomplete="name">
-<input type="tel" id="phone" placeholder="Телефон" autocomplete="tel">
 <div class="lbl">Где удобнее общаться</div>
 <div class="ways" id="ways"></div>
+<label class="cbox"><span class="at" id="at">@</span><input type="text" id="phone" placeholder="Никнейм в Instagram" autocomplete="off" autocapitalize="off"></label>
 <div class="err" id="err"></div>
 <div class="rowb"><button class="back" type="button" id="back" aria-label="Назад">←</button><button class="go" type="submit" id="send">Отправить · 40 000 ₽</button></div>
 </form>
@@ -197,7 +198,8 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 <script>
 {
 const bars=[{t:'Кофе',p:400},{t:'Лимонады',p:400},{t:'Коктейли',p:700},{t:'Zero proof',p:700},{t:'Милкшейки',p:700}];
-const ways=['Telegram','WhatsApp','Max','ВКонтакте','Звонок','SMS'];
+const ways=['Instagram','Telegram','WhatsApp','Max'];
+const wph={Instagram:['Никнейм в Instagram',1,'text'],Telegram:['Никнейм или телефон',0,'text'],WhatsApp:['Телефон в WhatsApp',0,'tel'],Max:['Телефон в Max',0,'tel']};
 const MINSUM=40000,MAX=1000,MINQ=100;
 const jokes=['Это уже не кофе-брейк, а фестиваль','Столько кофе не пьёт даже наш дилер','Тут нужен не бар, а кофейный завод','Такое обсуждаем лично, за чашкой кофе'];
 const $=s=>document.querySelector(s);
@@ -206,7 +208,10 @@ const cnt=[100,0,0,0,0];let act=0;
 const drawBars=()=>{const B=$('#bars'),sl=B.scrollLeft;B.innerHTML=bars.map((b,i)=>`<button type="button" class="bar${cnt[i]?' sel':''}${i==act?' act':''}" data-i="${i}" aria-pressed="${i==act}">${b.t}</button>`).join('');B.scrollLeft=sl;fade()};
 const fade=()=>{const B=$('#bars'),m=B.scrollWidth-B.clientWidth;B.style.setProperty('--fl',Math.min(56,B.scrollLeft*1.2)+'px');B.style.setProperty('--fr',Math.min(56,(m-B.scrollLeft)*1.2)+'px')};
 $('#bars').addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);
+const setWay=()=>{const w=document.querySelector('[name=way]:checked').value,c=wph[w],i=$('#phone');i.placeholder=c[0];i.type=c[2];i.inputMode=c[2]=='tel'?'tel':'text';$('.cbox').classList.toggle('nick',!!c[1])};
+$('#ways').addEventListener('change',()=>{setWay();if($('#err').textContent){$('#err').textContent='';$('#vp').style.height=document.querySelectorAll('.step')[1].offsetHeight+'px'}});
 $('#ways').innerHTML=ways.map((w,i)=>`<label class="chip"><input type="radio" name="way" value="${w}" ${i==0?'checked':''}><span>${w}</span></label>`).join('');
+setWay();
 
 let shown=0,target=0,raf;
 const anim=()=>{shown+=(target-shown)*.18;if(Math.abs(target-shown)<5)shown=target;$('#sum').textContent=rub(shown);if(shown!=target)raf=requestAnimationFrame(anim)};
@@ -254,7 +259,7 @@ $('#again').addEventListener('click',()=>go(0));
 
 const d=new Date();d.setDate(d.getDate()+1);
 $('#date').min=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const dt=()=>{const v=$('#date').value,b=$('.datebox');b.classList.toggle('has',!!v);b.classList.toggle('off',$('#nodate').checked);$('#dtxt').textContent=v?new Date(v+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'Дата мероприятия'};
+const dt=()=>{const v=$('#date').value,b=$('.datebox');b.classList.toggle('has',!!v);b.classList.toggle('off',$('#nodate').checked);$('#dtxt').textContent=v?new Date(v+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'Выберите дату'};
 $('#date').addEventListener('input',()=>{if($('#date').value)$('#nodate').checked=false;dt()});$('#date').addEventListener('change',dt);
 $('#nodate').addEventListener('change',e=>{$('#date').disabled=e.target.checked;if(e.target.checked)$('#date').value='';dt()});
 $('#f').addEventListener('submit',e=>{
@@ -262,8 +267,8 @@ $('#f').addEventListener('submit',e=>{
  const er=[];
  if(!$('#date').value&&!$('#nodate').checked)er.push('дату');
  if(!$('#name').value.trim())er.push('имя');
- if($('#phone').value.replace(/\D/g,'').length<10)er.push('телефон');
- $('#err').textContent=er.length?'Заполните: '+er.join(', '):'';
+ {const w=document.querySelector('[name=way]:checked').value,v=$('#phone').value.trim();if(w=='Instagram'?v.replace('@','').length<2:(w=='Telegram'?(v.replace(/\D/g,'').length<10&&v.replace('@','').length<3):v.replace(/\D/g,'').length<10))er.push(w=='Instagram'?'никнейм':(w=='Telegram'?'никнейм или телефон':'телефон'))}
+ $('#err').textContent=er.length?'Заполните: '+er.join(', '):'';$('#vp').style.height=document.querySelectorAll('.step')[1].offsetHeight+'px';
  if(!er.length)go(2);
 });
 
@@ -324,6 +329,8 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 }
 
 {const v=document.querySelector('.hero video');if(v){v.muted=true;v.playsInline=true;v.addEventListener('playing',()=>requestAnimationFrame(()=>v.classList.add('on')),{once:true});const pl=()=>{const r=v.play();r&&r.catch(()=>{})};pl();['touchstart','pointerdown','scroll','visibilitychange'].forEach(e=>addEventListener(e,()=>{if(v.paused&&!document.hidden)pl()},{passive:true}))}}
+
+{const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='';const tint=()=>{const c=scrollY>document.getElementById('app').offsetHeight-innerHeight*.5?D:L;if(c!=cur){cur=c;document.documentElement.style.background=document.body.style.background=c;m&&m.setAttribute('content',c)}};addEventListener('scroll',tint,{passive:true});tint()}
 </script>
 </body>
 </html>
