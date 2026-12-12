@@ -273,7 +273,8 @@ $('#q').addEventListener('input',()=>{if(act>=0)conf[act]=0;okUp();calc()});
 $('#okb').addEventListener('click',()=>{if(act<0||!cnt[act])return;conf[act]=conf[act]?0:1;okUp();drawBars()});okUp();
 $('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;const i=+b.dataset.i;
  if(act>=0&&i!=act&&!conf[act])cnt[act]=0;
- if(i==act){cnt[i]=0;conf[i]=0;act=-1}else{act=i;if(!conf[i])cnt[i]=minFor(i)}
+ if(i==act)return;
+ act=i;if(!conf[i])cnt[i]=minFor(i);
  $('#q').min=0;$('#q').value=act<0?0:cnt[act];okUp();calc()});
 
 let curStep=0;const go=i=>{curStep=i;$('#steps').style.transform=`translateX(calc(${-100*i}% - ${30*i}px))`;const ss=document.querySelectorAll('.step');ss[0].style.minHeight=ss[1].style.minHeight='';const H=Math.max(ss[0].offsetHeight,ss[1].offsetHeight);ss[0].style.minHeight=ss[1].style.minHeight=H+'px';$('#vp').style.height=(i<2?H:ss[i].offsetHeight)+'px';ss.forEach((s,k)=>{s.inert=k!=i;s.style.visibility='visible'});clearTimeout(go.t);go.t=setTimeout(()=>ss.forEach((s,k)=>{if(k!=curStep)s.style.visibility='hidden'}),480)};
