@@ -430,9 +430,9 @@ document.getElementById('card').addEventListener('focusin',e=>{if(e.target.match
 document.getElementById('card').addEventListener('focusout',()=>{foc=0});
 vv.addEventListener('resize',later)}}
 
-{const R=[59,54,35,46,60,20,48,56,58,38,60,21],$=s=>document.querySelector(s),o=$('#rvo'),c=$('#rvc'),v=$('#rvv'),ring=$('#rvr'),S=$('#rvs');
+{const F=[7,8,9,1,2,3,4,5,6,10,11,12],R0=[59,54,35,46,60,20,48,56,58,38,60,21],R=F.map(n=>R0[n-1]),$=s=>document.querySelector(s),o=$('#rvo'),c=$('#rvc'),v=$('#rvv'),ring=$('#rvr'),S=$('#rvs');
 const mm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
-S.innerHTML=R.map((d,i)=>`<button type="button" data-i="${i}" aria-label="Отзыв ${i+1}"><span class="rc"><img src="rv/r${i+1}.jpg" alt=""><video src="rv/p${i+1}.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></span><small>${mm(d)}</small></button>`).join('');
+S.innerHTML=R.map((d,i)=>`<button type="button" data-i="${i}" aria-label="Отзыв ${i+1}"><span class="rc"><img src="rv/r${F[i]}.jpg" alt=""><video src="rv/p${F[i]}.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video></span><small>${mm(d)}</small></button>`).join('');
 let k=-1,raf,busy=0,sx,sy,dx=0,dy=0,ax='',down=0;
 const thumb=i=>S.children[i];
 const OP=[1,.55,.3,.12,0];let dp=0,dr=0;const D=[...$('#rvd').children];
@@ -440,7 +440,7 @@ const dP=p=>{dp=p;D.forEach((d,j)=>{const o=j-4-p,a=Math.abs(o),w=6+12*Math.max(
 const aD=(to,ms)=>{cancelAnimationFrame(dr);const from=dp,t0=performance.now();const st=t=>{const x=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-x,4);dP(from+(to-from)*e);if(x<1)dr=requestAnimationFrame(st)};dr=requestAnimationFrame(st)};
 const fromThumb=i=>{const a=thumb(i).querySelector('.rc').getBoundingClientRect(),b=c.getBoundingClientRect();if(!b.width||a.bottom<0||a.top>innerHeight)return 'translateY(30px) scale(.9)';return `translate(${a.left+a.width/2-(b.left+b.width/2)}px,${a.top+a.height/2-(b.top+b.height/2)}px) scale(${a.width/b.width})`};
 const prog=()=>{if(v.duration)ring.style.strokeDashoffset=1-v.currentTime/v.duration;raf=requestAnimationFrame(prog)};
-const load=i=>{k=i;$('#rvi').src=`rv/r${i+1}.jpg`;v.style.transition='none';v.style.opacity=0;v.offsetWidth;v.style.transition='';v.src=`rv/r${i+1}.mp4`;v.poster=`rv/r${i+1}.jpg`;ring.style.strokeDashoffset=1;cancelAnimationFrame(dr);dP(0);thumb(i).classList.add('seen');const p=v.play();p&&p.catch(()=>c.classList.add('paused'));c.classList.remove('paused')};
+const load=i=>{k=i;$('#rvi').src=`rv/r${F[i]}.jpg`;v.style.transition='none';v.style.opacity=0;v.offsetWidth;v.style.transition='';v.src=`rv/r${F[i]}.mp4`;v.poster=`rv/r${F[i]}.jpg`;ring.style.strokeDashoffset=1;cancelAnimationFrame(dr);dP(0);thumb(i).classList.add('seen');const p=v.play();p&&p.catch(()=>c.classList.add('paused'));c.classList.remove('paused')};
 const open=i=>{if(busy)return;PV.forEach(x=>x.pause());o.classList.add('on');document.documentElement.style.overflow='hidden';window.tint&&tint();load(i);
  c.style.transition='none';c.style.opacity='1';c.style.transform=fromThumb(i);c.offsetWidth;o.classList.add('vis');
  c.style.transition='transform .6s cubic-bezier(.22,1,.36,1)';c.style.transform='none';cancelAnimationFrame(raf);prog()};
