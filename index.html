@@ -330,7 +330,8 @@ $('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)r
  if(act>=0&&i!=act&&!conf[act])cnt[act]=0;
  if(i==act)return;
  act=i;if(!conf[i])cnt[i]=minFor(i);
- $('#q').min=0;buzz(0);okUp();glide(cnt[act]);drawBars()});
+ $('#q').min=0;buzz(0);okUp();glide(cnt[act]);drawBars();
+ {const B=$('#bars'),sl=B.scrollLeft,vw=B.clientWidth,pad=18,l=b.offsetLeft,r=l+b.offsetWidth;let to=sl;if(l-pad<sl)to=l-pad;else if(r+pad>sl+vw)to=r+pad-vw;if(to!=sl)B.scrollTo({left:Math.max(0,to),behavior:'smooth'})}});
 
 const fitVp=()=>{const s0=document.querySelectorAll('.step')[0];$('#bd').style.transition='none';$('#bd').style.maxHeight=($('#bdi').scrollHeight+12)+'px';$('#bd').offsetHeight;$('#bd').style.transition='';$('#vp').style.height=s0.offsetHeight+'px'};
 function collapse(){setMore(false)}
