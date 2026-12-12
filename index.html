@@ -317,6 +317,8 @@ $('#lbx').addEventListener('click',close);
 lb.addEventListener('click',e=>{if(e.target==lb)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')slide(1);if(e.key=='ArrowLeft')slide(-1)});
 }
+
+{const v=document.querySelector('.hero video');if(v){v.muted=true;v.playsInline=true;const pl=()=>{const r=v.play();r&&r.catch(()=>{})};pl();['touchstart','pointerdown','scroll','visibilitychange'].forEach(e=>addEventListener(e,()=>{if(v.paused&&!document.hidden)pl()},{passive:true}))}}
 </script>
 </body>
 </html>
