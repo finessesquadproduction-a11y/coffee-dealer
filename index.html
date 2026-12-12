@@ -348,6 +348,7 @@ let gl;const glide=to=>{cancelAnimationFrame(gl);window.__glTo=to;const q=$('#q'
  const ez=t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
  const st=n=>{const t=Math.min(1,(n-t0)/D);let v=fr+(to-fr)*ez(t);v=Math.max(0,Math.min(1100,v));q.value=t<1?v:to;if(t>=1)window.__glTo=null;calc();if(t<1)gl=requestAnimationFrame(st)};
  if(fr==to){window.__glTo=null;calc();return}gl=requestAnimationFrame(st)};
+{let qMoved=0;$('#q').addEventListener('input',()=>{qMoved=1});const autoOk=()=>{if(!qMoved)return;qMoved=0;setTimeout(()=>{if(act>=0&&cnt[act]>0&&!conf[act])$('#okb').click()},120)};$('#q').addEventListener('change',autoOk);$('#q').addEventListener('pointerup',autoOk);$('#q').addEventListener('touchend',autoOk)}
 $('#q').addEventListener('pointerdown',()=>{cancelAnimationFrame(gl);window.__glTo=null});window.__qManual=()=>{cancelAnimationFrame(gl);window.__glTo=null;if(act>=0)conf[act]=0;okUp();calc()};
 $('#q').addEventListener('input',()=>{cancelAnimationFrame(gl);window.__glTo=null;{const q=$('#q');q.value=Math.round(q.value/10)*10}if(act>=0)conf[act]=0;okUp();calc();tickQ()});
 $('#okb').addEventListener('click',()=>{if(act<0||!cnt[act])return;conf[act]=conf[act]?0:1;buzz(conf[act]?1:0);okUp();calc()});okUp();
