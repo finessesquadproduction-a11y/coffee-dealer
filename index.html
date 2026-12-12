@@ -52,7 +52,7 @@ h1{font-size:24px;line-height:1.1;margin:0 0 10px;font-weight:700}
 .bar{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(118,82,59,.2);font:14px Jost,sans-serif;color:var(--ink);cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1)}
 .bar small{color:var(--mute);font-size:11px;display:inline-block;min-width:22px;text-align:left;font-variant-numeric:tabular-nums}
 .bar.sel{background:#e9d3bd;color:#5a3a26;border-color:#d9b897}.bar.sel small{color:#8a6448}
-.bars{position:relative}.bar{position:relative;z-index:1}.pill{position:absolute;left:0;top:0;border-radius:999px;background:var(--ink);box-shadow:0 3px 8px rgba(29,20,16,.22);transition:transform .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1);will-change:transform;pointer-events:none}
+.bars{position:relative}.bar{position:relative;z-index:1}.bpill{position:absolute;left:0;top:0;border-radius:999px;background:var(--ink);box-shadow:0 3px 8px rgba(29,20,16,.22);transition:transform .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1);will-change:transform;pointer-events:none}
 .bar.act{background:transparent;color:#fbefe2;border-color:transparent;transition:color .35s ease .08s,background .3s,border-color .3s}
 .bar.act small{color:#d8b89b}
 .bar:focus-visible{outline:2px solid var(--br);outline-offset:2px}
@@ -175,7 +175,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 <div class="app" id="app">
 <div class="glow g1"></div><div class="glow g2"></div>
 <div class="hero" id="hero"><img class="ph" src="julia.jpg" alt=""><video src="julia.mp4" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
-<div class="top"><a class="pill" href="https://instagram.com/coffeedealer.bar">@coffeedealer.bar</a><img class="logo" src="logo.png" alt="Кофе Дилер"></div>
+<div class="top"><a class="pill" href="https://instagram.com/coffeedealer.bar">@coffeedealer.bar</a></div>
 
 <div class="card" id="card">
 <div class="vp" id="vp"><div class="steps" id="steps">
@@ -260,7 +260,7 @@ const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
 const cnt=[0,0,0,0,0],conf=[0,0,0,0,0];let act=0;
 const minFor=i=>0;
 const movePill=now=>{const B=$('#bars'),a=B.querySelector('.bar.act'),P=$('#pill');if(!a||!P)return;if(now){P.style.transition='none'}P.style.width=a.offsetWidth+'px';P.style.height=a.offsetHeight+'px';P.style.transform=`translate3d(${a.offsetLeft}px,${a.offsetTop}px,0)`;if(now){P.offsetWidth;P.style.transition=''}};
-const drawBars=()=>{const B=$('#bars');let first=0;if(!B.querySelector('.bar')){first=1;B.innerHTML='<span class="pill" id="pill" aria-hidden="true"></span>'+bars.map((b,i)=>`<button type="button" class="bar" data-i="${i}">${b.t}</button>`).join('')}
+const drawBars=()=>{const B=$('#bars');let first=0;if(!B.querySelector('.bar')){first=1;B.innerHTML='<span class="bpill" id="pill" aria-hidden="true"></span>'+bars.map((b,i)=>`<button type="button" class="bar" data-i="${i}">${b.t}</button>`).join('')}
  B.querySelectorAll('.bar').forEach((b,i)=>{b.classList.toggle('sel',!!conf[i]);b.classList.toggle('act',i==act);b.setAttribute('aria-pressed',i==act)});movePill(first);fade()};
 addEventListener('resize',()=>movePill(1));document.fonts&&document.fonts.ready.then(()=>movePill(1));
 const fade=()=>{const B=$('#bars'),m=B.scrollWidth-B.clientWidth;B.style.setProperty('--fl',Math.min(56,B.scrollLeft*1.2)+'px');B.style.setProperty('--fr',Math.min(56,(m-B.scrollLeft)*1.2)+'px')};
