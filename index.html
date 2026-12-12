@@ -510,7 +510,7 @@ const cur=qe.querySelector('.cur'),cx=document.createElement('canvas').getContex
 qi.addEventListener('focus',()=>{qe.classList.add('ed');qi.placeholder=q.value>1000?'1000+':q.value;qi.value='';mv()});qi.addEventListener('input',mv);
 qi.addEventListener('input',()=>{let t=qi.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,4);qi.value=t;const v=+t||0;q.value=v>1000?1100:v;q.dispatchEvent(new CustomEvent('manual'));});
 q.addEventListener('manual',()=>{window.__qManual&&window.__qManual()});
-const done=()=>{qe.classList.remove('ed')};qi.addEventListener('blur',done);qi.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();qi.blur()}});
+const done=()=>{qe.classList.remove('ed');if(qi.value!==''&&+q.value>0){const o=document.getElementById('ok');if(!o.classList.contains('on'))document.getElementById('okb').click()}};qi.addEventListener('blur',done);qi.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();qi.blur()}});
 }
 
 {const vp=document.getElementById('vp'),st=document.getElementById('steps');let x0=0,y0=0,dx=0,on=0,lock=0;
