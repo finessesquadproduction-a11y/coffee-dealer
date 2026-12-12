@@ -335,7 +335,7 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 
 {const v=document.querySelector('.hero video');if(v){v.muted=true;v.playsInline=true;v.addEventListener('playing',()=>requestAnimationFrame(()=>v.classList.add('on')),{once:true});const pl=()=>{const r=v.play();r&&r.catch(()=>{})};pl();['touchstart','pointerdown','scroll','visibilitychange'].forEach(e=>addEventListener(e,()=>{if(v.paused&&!document.hidden)pl()},{passive:true}))}}
 
-{const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='';const tint=window.tint=()=>{const c=document.getElementById('lb').classList.contains('on')?'#1e120c':scrollY>document.getElementById('app').offsetHeight-innerHeight*.5?D:L;if(c!=cur){cur=c;document.documentElement.style.background=document.body.style.background=c;m&&m.setAttribute('content',c)}};addEventListener('scroll',tint,{passive:true});tint()}
+{const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='';const tint=window.tint=()=>{const c=document.getElementById('lb').classList.contains('on')?'#1e120c':scrollY>24?D:L;if(c!=cur){cur=c;document.documentElement.style.background=document.body.style.background=c;m&&m.setAttribute('content',c)}};addEventListener('scroll',tint,{passive:true});tint()}
 
 {const vv=window.visualViewport;if(vv){let t=0,foc=0;const fit=()=>{if(!foc)return;const c=document.getElementById('card').getBoundingClientRect();const kb=innerHeight-vv.height>120;if(!kb)return;const d=c.bottom-(vv.offsetTop+vv.height)+50;if(Math.abs(d)>4)scrollBy({top:d,behavior:'smooth'})};
 const later=()=>{clearTimeout(t);t=setTimeout(fit,120)};
