@@ -301,7 +301,7 @@ let shown=0,target=0,raf;
 const anim=()=>{shown+=(target-shown)*.18;if(Math.abs(target-shown)<5)shown=target;$('#sum').textContent=rub(shown);if(shown!=target)raf=requestAnimationFrame(anim)};
 let cur={sum:MINSUM,n:100,huge:false};
 function calc(){
- const q=$('#q');if(act>=0){q.min=minFor(act);cnt[act]=+q.value}else{q.min=0;q.value=0}q.disabled=act<0;
+ const q=$('#q');if(act>=0){q.min=minFor(act);cnt[act]=window.__glTo!=null?window.__glTo:+q.value}else{q.min=0;q.value=0}q.disabled=act<0;
  const n=cnt.reduce((x,y)=>x+y,0),sum=cnt.reduce((x,c,i)=>x+c*bars[i].p,0);
  const v=act>=0?cnt[act]:n;
  drawBars();
@@ -342,12 +342,12 @@ const okUp=()=>{const o=$('#ok');o.classList.toggle('sh',act>=0);o.classList.tog
 const tapH=()=>{try{const l=document.createElement('label'),i=document.createElement('input');l.setAttribute('aria-hidden','true');l.style.display='none';i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();l.remove()}catch(e){}};
 const buzz=(k)=>{try{if(navigator.vibrate){navigator.vibrate(k==2?[14,60,22]:k==1?10:5);return}}catch(e){}tapH();if(k==2)setTimeout(tapH,120)};
 let lastB=-1;const tickQ=()=>{const v=+$('#q').value,b=v>=1100?99:Math.floor(v/50);if(b!=lastB){if(lastB>=0)buzz(b==99?2:0);lastB=b}};
-let gl;const glide=to=>{cancelAnimationFrame(gl);const q=$('#q'),fr=+q.value,t0=performance.now(),D=520;lastB=-1;
+let gl;const glide=to=>{cancelAnimationFrame(gl);window.__glTo=to;const q=$('#q'),fr=+q.value,t0=performance.now(),D=520;lastB=-1;
  const ez=t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
- const st=n=>{const t=Math.min(1,(n-t0)/D);let v=fr+(to-fr)*ez(t);v=Math.max(0,Math.min(1100,v));q.value=t<1?v:to;calc();if(t<1)gl=requestAnimationFrame(st)};
- if(fr==to){calc();return}gl=requestAnimationFrame(st)};
-$('#q').addEventListener('pointerdown',()=>{cancelAnimationFrame(gl)});window.__qManual=()=>{cancelAnimationFrame(gl);if(act>=0)conf[act]=0;okUp();calc()};
-$('#q').addEventListener('input',()=>{cancelAnimationFrame(gl);{const q=$('#q');q.value=Math.round(q.value/10)*10}if(act>=0)conf[act]=0;okUp();calc();tickQ()});
+ const st=n=>{const t=Math.min(1,(n-t0)/D);let v=fr+(to-fr)*ez(t);v=Math.max(0,Math.min(1100,v));q.value=t<1?v:to;if(t>=1)window.__glTo=null;calc();if(t<1)gl=requestAnimationFrame(st)};
+ if(fr==to){window.__glTo=null;calc();return}gl=requestAnimationFrame(st)};
+$('#q').addEventListener('pointerdown',()=>{cancelAnimationFrame(gl);window.__glTo=null});window.__qManual=()=>{cancelAnimationFrame(gl);window.__glTo=null;if(act>=0)conf[act]=0;okUp();calc()};
+$('#q').addEventListener('input',()=>{cancelAnimationFrame(gl);window.__glTo=null;{const q=$('#q');q.value=Math.round(q.value/10)*10}if(act>=0)conf[act]=0;okUp();calc();tickQ()});
 $('#okb').addEventListener('click',()=>{if(act<0||!cnt[act])return;conf[act]=conf[act]?0:1;buzz(conf[act]?1:0);okUp();drawBars()});okUp();
 $('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;const i=+b.dataset.i;
  if(act>=0&&i!=act&&!conf[act])cnt[act]=0;
