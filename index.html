@@ -52,7 +52,7 @@ h1{font-size:24px;line-height:1.1;margin:0 0 10px;font-weight:700}
 .bar{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(118,82,59,.2);font:14px Jost,sans-serif;color:var(--ink);cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1)}
 .bar small{color:var(--mute);font-size:11px;display:inline-block;min-width:22px;text-align:left;font-variant-numeric:tabular-nums}
 .bar.sel{background:#e9d3bd;color:#5a3a26;border-color:#d9b897}.bar.sel small{color:#8a6448}
-.bars{position:relative}.bar{position:relative;z-index:1}.bar.act{z-index:3}.bpill{z-index:2;position:absolute;left:0;top:0;border-radius:999px;background:var(--ink);box-shadow:0 3px 8px rgba(29,20,16,.22);will-change:transform;pointer-events:none}
+.bars{position:relative}.bar{position:relative;z-index:1}.bpill{position:absolute;left:0;top:0;border-radius:999px;background:var(--ink);box-shadow:0 3px 8px rgba(29,20,16,.22);transition:transform .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1);will-change:transform;pointer-events:none}
 .bar.act{background:transparent;color:#fbefe2;border-color:transparent;transition:color .35s ease .08s,background .3s,border-color .3s}
 .bar.act small{color:#d8b89b}
 .bar:focus-visible{outline:2px solid var(--br);outline-offset:2px}
@@ -240,7 +240,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 <div class="rvc nb" id="rnb" aria-hidden="true"><img class="rvi" id="rnbi" alt=""></div><div class="rvc" id="rvc"><img class="rvi" id="rvi" alt=""><video id="rvv" playsinline preload="auto"></video><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.6" fill="none" stroke="rgba(251,239,226,.14)" stroke-width="1.6"/><circle id="rvr" cx="50" cy="50" r="48.6" fill="none" stroke="#f0c9a2" stroke-width="1.6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><div class="pp"><svg viewBox="0 0 24 24" width="26" height="26" style="position:static;transform:none"><path d="M8 5.5v13l11-6.5z" fill="#fbefe2"/></svg></div></div>
 <div class="dots rvd" id="rvd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
-<label class="hx" id="hx" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
+
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото">
 <button class="lbx" id="lbx" aria-label="Закрыть">×</button>
@@ -259,16 +259,7 @@ const $=s=>document.querySelector(s);
 const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
 const cnt=[0,0,0,0,0],conf=[0,0,0,0,0];let act=0;
 const minFor=i=>0;
-let PL=null,plr=0,pli=-1;
-const movePill=now=>{const B=$('#bars'),a=B.querySelector('.bar.act'),P=$('#pill');if(!a||!P)return;const T={l:a.offsetLeft,r:a.offsetLeft+a.offsetWidth,t:a.offsetTop,h:a.offsetHeight},ai=+a.dataset.i;
- const put=(l,r)=>{P.style.width=(r-l)+'px';P.style.transform=`translate3d(${l}px,${T.t}px,0)`};P.style.height=T.h+'px';
- if(now||!PL){cancelAnimationFrame(plr);PL={l:T.l,r:T.r};put(T.l,T.r);pli=ai;return}
- if(Math.abs(PL.l-T.l)<.5&&Math.abs(PL.r-T.r)<.5){pli=ai;return}
- cancelAnimationFrame(plr);const F={...PL},dir=T.l>F.l?1:-1,dist=Math.max(1,Math.abs(ai-pli)),D=Math.min(820,440+110*(dist-1)),t0=performance.now();pli=ai;
- const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
- a.style.transitionDelay=(D*.45/1000)+'s';{const sl=B.scrollLeft,vw=B.clientWidth,pad=24;let to=sl;if(T.l-pad<sl)to=T.l-pad;else if(T.r+pad>sl+vw)to=T.r+pad-vw;if(to!=sl)B.scrollTo({left:to,behavior:'smooth'})}setTimeout(()=>{a.style.transitionDelay=''},D);
- const st=n=>{const x=Math.min(1,(n-t0)/D),lead=eo(Math.min(1,x/.72)),trail=eio(Math.max(0,(x-.1)/.9));
-  const l=dir>0?F.l+(T.l-F.l)*trail:F.l+(T.l-F.l)*lead,r=dir>0?F.r+(T.r-F.r)*lead:F.r+(T.r-F.r)*trail;PL={l,r};put(l,r);if(x<1)plr=requestAnimationFrame(st)};plr=requestAnimationFrame(st)};
+const movePill=now=>{const B=$('#bars'),a=B.querySelector('.bar.act'),P=$('#pill');if(!a||!P)return;if(now){P.style.transition='none'}P.style.width=a.offsetWidth+'px';P.style.height=a.offsetHeight+'px';P.style.transform=`translate3d(${a.offsetLeft}px,${a.offsetTop}px,0)`;if(now){P.offsetWidth;P.style.transition=''}};
 const drawBars=()=>{const B=$('#bars');let first=0;if(!B.querySelector('.bar')){first=1;B.innerHTML='<span class="bpill" id="pill" aria-hidden="true"></span>'+bars.map((b,i)=>`<button type="button" class="bar" data-i="${i}">${b.t}</button>`).join('')}
  B.querySelectorAll('.bar').forEach((b,i)=>{b.classList.toggle('sel',!!conf[i]);b.classList.toggle('act',i==act);b.setAttribute('aria-pressed',i==act)});movePill(first);fade()};
 addEventListener('resize',()=>movePill(1));document.fonts&&document.fonts.ready.then(()=>movePill(1));
@@ -321,7 +312,7 @@ function calc(){
  cur={sum:target,n,huge:false};
 }
 const okUp=()=>{const o=$('#ok');o.classList.toggle('sh',act>=0);o.classList.toggle('on',act>=0&&!!conf[act]);$('#okb').disabled=act<0};
-const hx=$('#hx');const buzz=(k)=>{try{if(navigator.vibrate){navigator.vibrate(k==2?[14,60,22]:k==1?10:5);return}}catch(e){}hx.click();if(k==2)setTimeout(()=>hx.click(),110)};
+const buzz=(k)=>{try{if(navigator.vibrate){navigator.vibrate(k==2?[14,60,22]:k==1?10:5);return}}catch(e){}};
 let lastB=-1;const tickQ=()=>{const v=+$('#q').value,b=v>=1100?99:Math.floor(v/50);if(b!=lastB){if(lastB>=0)buzz(b==99?2:0);lastB=b}};
 let gl;const glide=to=>{cancelAnimationFrame(gl);const q=$('#q'),fr=+q.value,t0=performance.now(),D=520;lastB=-1;
  const ez=t=>{const c=1.4;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
