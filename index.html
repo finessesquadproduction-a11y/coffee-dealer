@@ -21,7 +21,7 @@ body{margin:0;font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);overflow
 .g2{width:220px;height:220px;background:#ff9e6b;top:30%;right:-90px;opacity:.35;animation:fl 11s ease-in-out infinite reverse}
 @keyframes fl{50%{transform:translate(30px,25px)}}
 .hero{position:absolute;top:env(safe-area-inset-top);left:-4%;width:108%;margin-top:-3%;will-change:transform;transition:transform .25s ease-out}
-.hero video{position:absolute;inset:0;opacity:0;transition:opacity .6s}.hero video.on{opacity:1}
+.hero video{position:absolute;inset:0;opacity:0;transition:opacity .6s}.hero video.on{opacity:1}.hero img.ph{transition:opacity .6s}.hero.vid img.ph{opacity:0}
 .hero img,.hero video{display:block;aspect-ratio:720/960;object-fit:cover;pointer-events:none;width:100%;height:auto;-webkit-mask:linear-gradient(#000 58%,rgba(0,0,0,.6) 72%,transparent 90%);mask:linear-gradient(#000 58%,rgba(0,0,0,.6) 72%,transparent 90%)}
 .steam{position:absolute;left:16%;top:calc(67% - 58px);width:40px;height:60px;pointer-events:none}
 .steam i{position:absolute;bottom:0;width:8px;height:30px;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(4px);animation:st 2.6s ease-in infinite;opacity:0}
@@ -426,7 +426,7 @@ lb.addEventListener('click',e=>{if(mv<8&&!e.target.closest('.ph,.lbx'))close()})
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')slide(1);if(e.key=='ArrowLeft')slide(-1)});
 }
 
-{const v=document.querySelector('.hero video');if(v){v.muted=true;v.playsInline=true;v.addEventListener('playing',()=>requestAnimationFrame(()=>v.classList.add('on')),{once:true});const pl=()=>{const r=v.play();r&&r.catch(()=>{})};pl();['touchstart','pointerdown','scroll','visibilitychange'].forEach(e=>addEventListener(e,()=>{if(v.paused&&!document.hidden)pl()},{passive:true}))}}
+{const v=document.querySelector('.hero video');if(v){v.muted=true;v.playsInline=true;v.addEventListener('playing',()=>requestAnimationFrame(()=>{v.classList.add('on');v.parentNode.classList.add('vid')}),{once:true});const pl=()=>{const r=v.play();r&&r.catch(()=>{})};pl();['touchstart','pointerdown','scroll','visibilitychange'].forEach(e=>addEventListener(e,()=>{if(v.paused&&!document.hidden)pl()},{passive:true}))}}
 
 {const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='';const tint=window.tint=()=>{const c=(document.getElementById('lb').classList.contains('on')||document.getElementById('rvo').classList.contains('on'))?'#1e120c':scrollY>24?D:L;if(c!=cur){cur=c;document.documentElement.style.background=document.body.style.background=c;m&&m.setAttribute('content',c)}};addEventListener('scroll',tint,{passive:true});tint()}
 
