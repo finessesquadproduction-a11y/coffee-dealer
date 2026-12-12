@@ -88,6 +88,10 @@ h1{font-size:24px;line-height:1.1;margin:0 0 10px;font-weight:700}
 input[type=range]{width:100%;margin:20px 0 18px;-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--br) var(--p,0%),rgba(118,82,59,.18) var(--p,0%));outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#a7714b 45%,#5a3a26);box-shadow:0 4px 12px rgba(60,30,10,.45);cursor:grab}
 input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#a7714b 45%,#5a3a26)}
+.qline{display:flex;align-items:center;gap:10px}.qline input{flex:1;min-width:0}
+.ok{flex:none;width:30px;height:30px;filter:drop-shadow(0 3px 5px rgba(60,30,10,.3));opacity:0;transform:scale(.4) rotate(-30deg);transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.ok .okp{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease .15s}
+.ok.on{opacity:1;transform:none}.ok.on .okp{stroke-dashoffset:0}
 input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2px solid var(--br);outline-offset:4px}
 .total{margin-top:18px;border-radius:20px;padding:12px 14px;background:linear-gradient(135deg,#2a1b14,#120c09);color:#fbefe2;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;overflow:hidden}
 .total::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:sh 4s ease-in-out infinite}
@@ -164,7 +168,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 <circle class="dr d1" cx="15" cy="7" r="2.4" fill="url(#dr2)"/><circle class="dr d2" cx="29" cy="4" r="2.8" fill="url(#dr2)"/><circle class="dr d3" cx="43" cy="7" r="2.2" fill="url(#dr2)"/></g></svg>
 <div class="qn"><label for="q" id="ql">Кофе</label><b id="qv">100</b></div>
 </div>
-<input type="range" id="q" min="100" max="1100" step="10" value="100">
+<div class="qline"><input type="range" id="q" min="100" max="1100" step="10" value="100"><svg class="ok" id="ok" viewBox="0 0 34 34" aria-hidden="true"><defs><radialGradient id="okb" cx=".35" cy=".3"><stop offset="0" stop-color="#b07a52"/><stop offset=".6" stop-color="#76523b"/><stop offset="1" stop-color="#4a2f1f"/></radialGradient></defs><ellipse cx="17" cy="17" rx="11" ry="14" transform="rotate(28 17 17)" fill="url(#okb)"/><path d="M11 17.5 L15.5 22 L23.5 12.5" fill="none" stroke="#fbefe2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="okp"/></svg></div>
 <div class="total" id="total" aria-live="polite"><div><div class="s" id="sum">40 000 ₽</div><div class="f" id="fine"></div></div><button class="go" type="button" id="next">Дальше</button></div>
 <p class="hint" id="hint"></p>
 </section>
@@ -258,10 +262,11 @@ function calc(){
 
  cur={sum:target,n,huge:false};
 }
-$('#q').addEventListener('input',calc);
+$('#q').addEventListener('input',()=>{$('#ok').classList.remove('on');calc()});
+$('#q').addEventListener('change',()=>{if(act>=0)$('#ok').classList.add('on')});
 $('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;const i=+b.dataset.i;
  if(i==act){cnt[i]=0;act=-1}else{act=i;if(!cnt[i])cnt[i]=100}
- $('#q').value=act<0?100:cnt[act];calc()});
+ $('#q').value=act<0?100:cnt[act];$('#ok').classList.remove('on');calc()});
 
 let curStep=0;const go=i=>{curStep=i;$('#steps').style.transform=`translateX(calc(${-100*i}% - ${30*i}px))`;const ss=document.querySelectorAll('.step');ss[0].style.minHeight=ss[1].style.minHeight='';const H=Math.max(ss[0].offsetHeight,ss[1].offsetHeight);ss[0].style.minHeight=ss[1].style.minHeight=H+'px';$('#vp').style.height=(i<2?H:ss[i].offsetHeight)+'px';ss.forEach((s,k)=>{s.inert=k!=i;s.style.visibility='visible'});clearTimeout(go.t);go.t=setTimeout(()=>ss.forEach((s,k)=>{if(k!=curStep)s.style.visibility='hidden'}),480)};
 $('#next').addEventListener('click',()=>{if(!cur.n){$('#hint').textContent='Нажмите на бар и задайте число напитков';return}go(1)});
