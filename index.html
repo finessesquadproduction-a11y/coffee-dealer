@@ -12,9 +12,9 @@
 :root{--cream:#f6eee4;--ink:#1d1410;--br:#76523b;--cara:#c48a5c;--glass:rgba(255,248,240,.62);--gl:rgba(255,255,255,.55);--mute:#6d5a4c}
 :root[data-theme=dark],:root:not([data-theme=light]){color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}.page{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}html,body{background:linear-gradient(#f1d2ad 50%,#2a1a12 50%) fixed}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}.page{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}html{background:#f1d2ad}body{background:linear-gradient(#f1d2ad 50%,#2a1a12 50%)}
 body{margin:0;font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
-.app{position:relative;height:calc(100dvh - clamp(0px,15dvh,140px));max-width:480px;margin:0 auto;overflow:hidden;background:radial-gradient(120% 70% at 70% 10%,#fbe3c4 0%,#e9b98d 38%,#8a5a3c 72%,#2a1a12 100%)}
+.app{position:relative;padding:calc(env(safe-area-inset-top) + min(85vw,408px)) 10px 10px;max-width:480px;margin:0 auto;overflow:hidden;background:radial-gradient(120% 70% at 70% 10%,#fbe3c4 0%,#e9b98d 38%,#8a5a3c 72%,#2a1a12 100%)}
 .glow{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
 .g1{width:260px;height:260px;background:#ffd9a8;top:-60px;left:-80px;animation:fl 9s ease-in-out infinite}
 .g2{width:220px;height:220px;background:#ff9e6b;top:30%;right:-90px;opacity:.35;animation:fl 11s ease-in-out infinite reverse}
@@ -28,7 +28,7 @@ body{margin:0;font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);overflow
 .top{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:3}
 .pill{background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--gl);border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);text-decoration:none;box-shadow:0 6px 20px rgba(60,30,10,.18)}
 .pill img{height:28px;width:auto}
-.card{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;border-radius:28px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(255,250,244,.82),rgba(250,232,212,.66));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.7);box-shadow:0 20px 50px rgba(40,18,6,.35),inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden;transition:transform .25s ease-out}
+.card{position:relative;z-index:2;border-radius:28px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(255,250,244,.82),rgba(250,232,212,.66));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.7);box-shadow:0 20px 50px rgba(40,18,6,.35),inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden;transition:transform .25s ease-out}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 160px at var(--mx,30%) var(--my,0%),rgba(255,255,255,.65),transparent 70%);pointer-events:none;mix-blend-mode:soft-light}
 .vp{overflow:hidden;margin:0 -2px;transition:height .35s ease}
 .steps{display:flex;align-items:flex-start;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -86,7 +86,7 @@ input[type=range]:focus-visible{outline:2px solid var(--br);outline-offset:4px}
 .done .go{width:100%;margin-bottom:8px}
 .note{position:absolute;top:56px;right:12px;z-index:3;font-size:11px;color:rgba(29,20,16,.7);background:rgba(255,248,240,.5);padding:2px 8px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(min-width:520px){.app{height:min(860px,100dvh);border-radius:36px;margin-top:20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
+@media(min-width:520px){html,body{background:#2a1a12}.app{border-radius:36px;margin-top:20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
 .gal{max-width:480px;margin:0 auto;padding:28px 0 calc(110px + env(safe-area-inset-bottom));color:#fbefe2}
 .gal h2{font-size:24px;margin:0 16px 12px;font-weight:700}
 .strip{overflow:hidden;padding:4px 0 16px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.track{display:flex;gap:10px;width:max-content;padding-left:16px;will-change:transform;transform:translate3d(0,0,0)}
