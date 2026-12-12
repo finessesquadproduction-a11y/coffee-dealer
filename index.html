@@ -105,7 +105,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 .total.huge{background:linear-gradient(135deg,#9a5a2e,#5a2f14);animation:wob .45s ease 2}
 @keyframes wob{25%{transform:rotate(-1.5deg) scale(1.02)}75%{transform:rotate(1.5deg) scale(1.02)}}
 .go.dim{opacity:.45}.total.nudge .s{animation:nudge .4s ease}@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.total{flex-wrap:wrap}.more{border:0;background:none;padding:5px 0 0;margin:0;font:12px Jost,sans-serif;color:#c9a888;display:flex;align-items:center;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}.more[hidden]{display:none}.more svg{width:10px;height:10px;transition:transform .3s ease}.total.open .more svg{transform:rotate(180deg)}
+.total{flex-wrap:wrap;row-gap:0}.more{border:0;background:none;padding:2px 0 0;margin:0;font:10px/1.25 Jost,sans-serif;color:#c9a888;display:flex;align-items:center;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}.more[hidden]{display:none}.more svg{width:10px;height:10px;transition:transform .3s ease}.total.open .more svg{transform:rotate(180deg)}
 .bd{flex:0 0 100%;max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .3s ease}.total.open .bd{max-height:220px;opacity:1}
 .bdi{margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:8px;font-size:12px;color:#d8c2ad;line-height:1.75}.bdi p{margin:0;display:flex;justify-content:space-between;gap:10px}.bdi b{color:#fbefe2;font-weight:600}.bdi i{display:block;font-style:normal;color:#a8917e;font-size:11px;margin-top:4px;line-height:1.4}
 .hint:empty{display:none}.hint{font-size:12px;color:var(--mute);margin:6px 2px 0;text-align:center}
@@ -246,7 +246,7 @@ function calc(){
  q.style.setProperty('--p',(q.value-q.min)/(1100-q.min)*100+'%');
  q.setAttribute('aria-label',act<0?'Выберите бар':'Напитков: '+bars[act].t);
  $('#ql').textContent=act<0?(n?'Всего':'Выберите бар'):bars[act].t;
- $('#liq').setAttribute('transform',`translate(0 ${64-Math.min(1,v/1000)*48})`);
+ $('#liq').setAttribute('transform',`translate(0 ${v?64-Math.min(1,v/1000)*48:74})`);
  const t=$('#total');
  $('#more').hidden=true;
  if(v>MAX){
