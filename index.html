@@ -332,7 +332,7 @@ function calc(){
  {
   $('#hint').textContent=sum<MINSUM?'Минимальный заказ 40 000 ₽':'';
   $('#more').hidden=false;
-  $('#bdi').innerHTML=cnt.map((c,i)=>c?`<p><span>${bars[i].t} · ${c} × ${bars[i].p} ₽</span><b>${rub(c*bars[i].p)}</b></p>`:'').join('')+(sum<MINSUM?`<p><span>Минимальный заказ</span><b>${rub(MINSUM)}</b></p>`:'')+'<i>Бармен, стойка, посуда, расходники и выезд включены</i>'+`<p class="it"><span>Итого</span><b>${rub(Math.max(MINSUM,Math.round(sum/100)*100))}</b></p>`;
+  $('#bdi').innerHTML=cnt.map((c,i)=>c?`<p><span>${bars[i].t} · ${c} × ${bars[i].p} ₽</span><b>${rub(c*bars[i].p)}</b></p>`:'').join('')+(sum<MINSUM?`<p><span>Минимальный заказ</span><b>${rub(MINSUM)}</b></p>`:'')+'<i>Бармен, стойка, посуда, расходники и выезд включены</i>'+`<p class="it"><span>Итого · ${(n=>{const t=cnt.reduce((x,y)=>x+(+y||0),0),m=t%100,k=t%10;return t.toLocaleString('ru-RU')+' '+(m>10&&m<20?'напитков':k==1?'напиток':k>1&&k<5?'напитка':'напитков')})()}</span><b>${rub(Math.max(MINSUM,Math.round(sum/100)*100))}</b></p>`;
   if($('#total').classList.contains('open'))fitVp();
   target=Math.max(MINSUM,Math.round(sum/100)*100);
  }
