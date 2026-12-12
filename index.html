@@ -24,6 +24,17 @@ body{margin:0;font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);overflow
 .steam{position:absolute;left:16%;top:calc(67% - 58px);width:40px;height:60px;pointer-events:none}
 .steam i{position:absolute;bottom:0;width:8px;height:30px;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(4px);animation:st 2.6s ease-in infinite;opacity:0}
 .steam i:nth-child(2){left:14px;animation-delay:.9s}.steam i:nth-child(3){left:26px;animation-delay:1.7s}
+.anim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.anim .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.6s infinite}
+@keyframes blink{0%,91%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}97%{transform:scaleY(0)}}
+.anim .flow{stroke-dasharray:3 9;animation:flow .5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.anim .beam{animation:beam 5s ease-in-out infinite alternate}
+@keyframes beam{from{opacity:.05}to{opacity:.32}}
+.anim .cs{animation:st2 3s ease-in infinite;opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.anim .cs:nth-of-type(2){animation-delay:1.5s}
+@keyframes st2{0%{transform:translateY(0) scaleX(1);opacity:0}30%{opacity:.55}100%{transform:translateY(-38px) scaleX(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.anim *{animation:none!important}}
 @keyframes st{0%{transform:translateY(0) scaleX(1);opacity:0}30%{opacity:.8}100%{transform:translateY(-55px) scaleX(2);opacity:0}}
 .top{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:3}
 .pill{background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--gl);border-radius:999px;padding:6px 12px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);text-decoration:none;box-shadow:0 6px 20px rgba(60,30,10,.18)}
@@ -109,7 +120,13 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 
 <div class="app" id="app">
 <div class="glow g1"></div><div class="glow g2"></div>
-<div class="hero" id="hero"><img src="julia.jpg" alt="Юля за стойкой кофе-бара"><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
+<div class="hero" id="hero"><img src="julia.jpg" alt="Юля за стойкой кофе-бара"><svg class="anim" viewBox="0 0 620 1110" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="bl"><feGaussianBlur stdDeviation="3"/></filter><radialGradient id="bg1" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>
+<polygon class="beam" points="150,0 470,0 560,560 60,560" fill="url(#bg1)"/>
+<path class="flow" d="M311 551 Q320 560 321 590" stroke="#c9946c" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+<ellipse class="cs" cx="333" cy="578" rx="4" ry="11" fill="#fff" filter="url(#bl)"/><ellipse class="cs" cx="344" cy="578" rx="4" ry="11" fill="#fff" filter="url(#bl)"/>
+<g class="lid"><path d="M268 300 Q290 294 312 302 L312 320 Q290 324 268 316Z" fill="#e3a585"/><path d="M268 316 Q290 324 312 319" stroke="#3a2418" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g class="lid"><path d="M338 302 Q360 294 383 300 L383 316 Q360 324 338 320Z" fill="#e3a585"/><path d="M338 319 Q360 324 383 316" stroke="#3a2418" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+</svg><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
 <div class="top"><span class="pill"><img src="logo.png" alt="Кофе Дилер"></span><a class="pill" href="https://instagram.com/coffeedealer.bar">@coffeedealer.bar</a></div>
 
 <div class="card" id="card">
