@@ -391,7 +391,7 @@ $('#again').addEventListener('click',()=>go(0));
 const d=new Date();d.setDate(d.getDate()+1);
 $('#date').min=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dt=()=>{const v=$('#date').value,b=$('.datebox');b.classList.toggle('has',!!v);b.classList.toggle('off',$('#nodate').checked);$('#dtxt').textContent=v?new Date(v+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'Выберите дату'};
-$('#date').addEventListener('input',()=>{if($('#date').value)$('#nodate').checked=false;dt()});$('#date').addEventListener('change',e=>{dt(e);if($('#date').value)setTimeout(()=>$('#date').blur(),60)});
+$('#date').addEventListener('input',()=>{if($('#date').value)$('#nodate').checked=false;dt()});$('#date').addEventListener('change',e=>{dt(e);if($('#date').value)$('#date').blur()});$('#date').addEventListener('input',e=>{if($('#date').value){dt(e);$('#date').blur()}});
 $('#nodate').addEventListener('change',e=>{$('#date').disabled=e.target.checked;if(e.target.checked)$('#date').value='';dt()});
 $('#f').addEventListener('submit',e=>{
  e.preventDefault();
