@@ -52,7 +52,8 @@ h1{font-size:24px;line-height:1.1;margin:0 0 10px;font-weight:700}
 .bar{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(118,82,59,.2);font:14px Jost,sans-serif;color:var(--ink);cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1)}
 .bar small{color:var(--mute);font-size:11px;display:inline-block;min-width:22px;text-align:left;font-variant-numeric:tabular-nums}
 .bar.sel{background:#c9d3b4;color:#3f4a2c;border-color:#a9b78e}.bar.sel small{color:#5c6a44}
-.bars{position:relative}.bar{position:relative;z-index:1}.bpill{position:absolute;left:0;top:0;border-radius:999px;background:#6b4a36;box-shadow:0 3px 8px rgba(29,20,16,.22);transition:transform .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1),background-color .4s ease,box-shadow .4s ease;will-change:transform;pointer-events:none}.bpill.sg{background:#5f6b45;box-shadow:0 3px 8px rgba(40,48,26,.25)}.bar.act.sel{color:#f4efe2}.bar.act.sel small{color:#dfe3cc}
+.bars{position:relative}.bar{position:relative;z-index:1}.okb{display:none!important}.bar.sel{background:rgba(255,255,255,.55)!important;color:var(--ink)!important;border-color:rgba(118,82,59,.2)!important}.bar.sel small{color:inherit!important}.bar.act.sel{background:transparent!important;color:#fbefe2!important;border-color:transparent!important}.bpill.sg{background:#6b4a36!important;box-shadow:0 3px 8px rgba(29,20,16,.22)!important}.bar .bn{position:absolute;top:-7px;right:-5px;min-width:18px;height:16px;padding:0 5px;box-sizing:border-box;border-radius:8px;background:#5f6b45;color:#f4efe2;font:600 10px/16px Jost,sans-serif;text-align:center;opacity:0;transform:scale(.5);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1);z-index:2;pointer-events:none;box-shadow:0 2px 5px rgba(40,48,26,.25)}.bar .bn.on{opacity:1;transform:none}
+.bpill{position:absolute;left:0;top:0;border-radius:999px;background:#6b4a36;box-shadow:0 3px 8px rgba(29,20,16,.22);transition:transform .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1),background-color .4s ease,box-shadow .4s ease;will-change:transform;pointer-events:none}.bpill.sg{background:#5f6b45;box-shadow:0 3px 8px rgba(40,48,26,.25)}.bar.act.sel{color:#f4efe2}.bar.act.sel small{color:#dfe3cc}
 .bar.act{background:transparent;color:#fbefe2;border-color:transparent;transition:color .35s ease .08s,background .3s,border-color .3s}
 .bar.act small{color:#d8b89b}
 .bar:focus-visible{outline:2px solid var(--br);outline-offset:2px}
@@ -297,7 +298,7 @@ const cnt=[0,0,0,0,0],conf=[0,0,0,0,0];let act=0;
 const minFor=i=>0;
 const movePill=now=>{const B=$('#bars'),a=B.querySelector('.bar.act'),P=$('#pill');if(!a||!P)return;if(now){P.style.transition='none'}P.style.width=a.offsetWidth+'px';P.style.height=a.offsetHeight+'px';P.style.transform=`translate3d(${a.offsetLeft}px,${a.offsetTop}px,0)`;if(now){P.offsetWidth;P.style.transition=''}};
 const drawBars=()=>{const B=$('#bars');let first=0;if(!B.querySelector('.bar')){first=1;B.innerHTML='<span class="bpill" id="pill" aria-hidden="true"></span>'+bars.map((b,i)=>`<button type="button" class="bar" data-i="${i}">${b.t}</button>`).join('')}
- B.querySelectorAll('.bar').forEach((b,i)=>{b.classList.toggle('sel',!!conf[i]);b.classList.toggle('act',i==act);b.setAttribute('aria-pressed',i==act)});{const P=document.getElementById('pill');P&&P.classList.toggle('sg',act>=0&&!!conf[act])}movePill(first);fade()};
+ B.querySelectorAll('.bar').forEach((b,i)=>{let bn=b.querySelector('.bn');if(!bn){bn=document.createElement('i');bn.className='bn';b.appendChild(bn)}if(cnt[i]>0)bn.textContent=cnt[i]>1000?'1000+':cnt[i];bn.classList.toggle('on',cnt[i]>0);b.classList.toggle('sel',!!conf[i]);b.classList.toggle('act',i==act);b.setAttribute('aria-pressed',i==act)});{const P=document.getElementById('pill');P&&P.classList.toggle('sg',act>=0&&!!conf[act])}movePill(first);fade()};
 addEventListener('resize',()=>movePill(1));document.fonts&&document.fonts.ready.then(()=>movePill(1));
 const fade=()=>{const B=$('#bars'),m=B.scrollWidth-B.clientWidth;B.style.setProperty('--fl',Math.min(56,B.scrollLeft*1.2)+'px');B.style.setProperty('--fr',Math.min(56,(m-B.scrollLeft)*1.2)+'px')};
 $('#bars').addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);
@@ -310,7 +311,7 @@ let shown=0,target=0,raf;
 const anim=()=>{shown+=(target-shown)*.18;if(Math.abs(target-shown)<5)shown=target;$('#sum').textContent=rub(shown);if(shown!=target)raf=requestAnimationFrame(anim)};
 let cur={sum:MINSUM,n:100,huge:false};
 function calc(){
- const q=$('#q');if(act>=0){q.min=minFor(act);cnt[act]=window.__glTo!=null?window.__glTo:+q.value}else{q.min=0;q.value=0}q.disabled=act<0;
+ const q=$('#q');if(act>=0){q.min=minFor(act);cnt[act]=window.__glTo!=null?window.__glTo:+q.value}else{q.min=0;q.value=0}q.disabled=act<0;for(let i=0;i<5;i++)conf[i]=cnt[i]>0?1:0;
  const ce=cnt.map((c,i)=>conf[i]?c:0),n=ce.reduce((x,y)=>x+y,0),sum=ce.reduce((x,c,i)=>x+c*bars[i].p,0);
  const v=act>=0?cnt[act]:n;
  drawBars();
