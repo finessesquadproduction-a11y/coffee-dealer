@@ -328,7 +328,7 @@ function calc(){
  q.style.setProperty('--p',(q.value-q.min)/(1100-q.min)*100+'%');
  q.setAttribute('aria-label',act<0?'Выберите бар':'Напитков: '+bars[act].t);
  $('#ql').textContent=act<0?(n?'Всего':'Выберите бар'):bars[act].t;
- setVes(Math.max(0,act));window.__vesLevel=()=>{const V=VES[vesK],C=document.querySelector('.cup');C.classList.toggle('e',!v);C.classList.toggle('l1',v>0&&v<=300);C.classList.toggle('l2',v>300&&v<=MAX);{const L=v>MAX?V.ov:v?V.lo-Math.min(1,v/1000)*(V.lo-V.hi):V.e;$('#liq').setAttribute('transform',`translate(0 ${L})`);$('#liq').style.setProperty('--dep',Math.max(0,V.lo-L-8)+'px')}};if(!document.querySelector('.cup').classList.contains('sw'))__vesLevel();
+ setVes(Math.max(0,act));{let dc=0,dt=0,dr=0;const st=()=>{dc+=(dt-dc)*.08;const L=document.getElementById('liq');L&&L.style.setProperty('--dep',dc.toFixed(2)+'px');dr=Math.abs(dt-dc)>.05?requestAnimationFrame(st):0};window.__depTo=v=>{dt=v;if(!dr)dr=requestAnimationFrame(st)}}window.__vesLevel=()=>{const V=VES[vesK],C=document.querySelector('.cup');C.classList.toggle('e',!v);C.classList.toggle('l1',v>0&&v<=300);C.classList.toggle('l2',v>300&&v<=MAX);{const L=v>MAX?V.ov:v?V.lo-Math.min(1,v/1000)*(V.lo-V.hi):V.e;$('#liq').setAttribute('transform',`translate(0 ${L})`);window.__depTo(Math.max(0,V.lo-L-8))}};if(!document.querySelector('.cup').classList.contains('sw'))__vesLevel();
  const t=$('#total');
  $('#more').hidden=true;
  if((v>MAX||n<MINQ)&&$('#total').classList.contains('open'))collapse();
