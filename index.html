@@ -15,9 +15,11 @@
 <meta property="og:site_name" content="Кофе Дилер">
 <meta property="og:title" content="Выездной бар в Москве — Кофе Дилер">
 <meta property="og:description" content="Кофе, коктейли, лимонады, zero proof и милкшейки на ваше мероприятие. Рассчитайте бар за минуту.">
-<meta property="og:image" content="julia.jpg">
+<meta property="og:image" content="https://coffeedealer.bar/julia.jpg">
+<meta property="og:url" content="https://coffeedealer.bar/">
+<link rel="canonical" href="https://coffeedealer.bar/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Кофе Дилер","alternateName":"Coffee Dealer","description":"Выездной кофе-бар и коктейльный бар на мероприятия в Москве и Московской области","servesCuisine":["Кофе","Коктейли","Лимонады","Безалкогольные коктейли","Милкшейки"],"areaServed":[{"@type":"City","name":"Москва"},{"@type":"AdministrativeArea","name":"Московская область"}],"address":{"@type":"PostalAddress","addressLocality":"Москва","addressCountry":"RU"},"sameAs":["https://www.instagram.com/coffeedealer.bar/"],"priceRange":"₽₽"}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="fonts/jost.css">
 <style>
 :root{--cream:#f6eee4;--ink:#1d1410;--br:#76523b;--cara:#c48a5c;--glass:rgba(255,248,240,.62);--gl:rgba(255,255,255,.55);--mute:#6d5a4c}
 :root[data-theme=dark],:root:not([data-theme=light]){color-scheme:light}
@@ -262,7 +264,7 @@ html,body{background:#2a1a12!important}
 <div class="ways" id="ways"></div>
 <label class="cbox"><span class="at" id="at">@</span><input type="text" id="phone" placeholder="Никнейм в Instagram" autocomplete="off" autocapitalize="off"></label>
 
-<div class="err" id="err"></div>
+<input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><div class="err" id="err"></div>
 <div class="rwrap"><div class="cmw" id="cmw"><textarea id="cmt" maxlength="200" rows="2" placeholder="Комментарий к заказу"></textarea><span class="cmc" id="cmc">0/200</span></div><div class="rowb"><button class="back" type="button" id="back" aria-label="Назад">←</button><button class="back cmb" type="button" id="cmb" aria-label="Добавить пожелание"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button><button class="go" type="submit" id="send">Отправить</button></div><p class="agr">Отправляя заявку, вы соглашаетесь на <a href="policy.html" target="_blank" rel="noopener">обработку данных</a></p></div>
 </form>
 </section>
@@ -432,11 +434,18 @@ $('#nodate').addEventListener('change',e=>{$('#date').disabled=e.target.checked;
 $('#f').addEventListener('submit',e=>{
  e.preventDefault();
  const er=[];
+ if(cnt.reduce((x,y)=>x+y,0)<MINQ)er.push('напитки (от '+MINQ+')');
  if(!$('#date').value&&!$('#nodate').checked)er.push('дату');
  if(!$('#name').value.trim())er.push('имя');
  {const w=document.querySelector('[name=way]:checked').value,v=$('#phone').value.trim();if(w=='Instagram'?v.replace('@','').length<2:(w=='Telegram'?(v.replace(/\D/g,'').length<10&&v.replace('@','').length<3):v.replace(/\D/g,'').length<10))er.push(w=='Instagram'?'никнейм':(w=='Telegram'?'никнейм или телефон':'телефон'))}
  $('#err').textContent=er.length?'Заполните: '+er.join(', '):'';$('#vp').style.height=document.querySelectorAll('.step')[1].offsetHeight+'px';
- if(!er.length)go(2);
+ if(er.length)return;
+ const b=$('#send');if(b.disabled)return;b.disabled=true;b.textContent='Отправляем…';
+ const fd=$('#nodate').checked?'':$('#date').value;
+ fetch('send.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#name').value.trim(),way:document.querySelector('[name=way]:checked').value,contact:$('#phone').value.trim(),date:fd,comment:$('#cmt').value.trim(),counts:cnt.map(Number),website:$('#website').value})})
+ .then(r=>r.json()).then(r=>{if(!r.ok)throw 0;go(2)})
+ .catch(()=>{$('#err').innerHTML='Не отправилось. Попробуйте ещё раз или напишите в <a href="https://instagram.com/coffeedealer.bar" style="color:inherit">Instagram</a>';$('#vp').style.height=document.querySelectorAll('.step')[1].offsetHeight+'px'})
+ .finally(()=>{b.disabled=false;b.textContent='Отправить'});
 });
 
 const app=$('#app'),hero=$('#hero'),card=$('#card');{const pl=document.querySelector('.top .pill');pl&&pl.addEventListener('pointermove',e=>{const r=pl.getBoundingClientRect();pl.style.setProperty('--px',(e.clientX-r.left)+'px');pl.style.setProperty('--py',(e.clientY-r.top)+'px')})}
