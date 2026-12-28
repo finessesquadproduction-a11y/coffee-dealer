@@ -343,7 +343,9 @@ let surf=0;const float=now=>{const W=box.clientWidth,u0=now/1000;surf=lv.getBoun
  for(const p of its){p.px=p.x;p.x+=(p.hx-p.x)*.02;p.y+=(p.hy-p.y)*.03}
  for(let n=0;n<6;n++){for(let i=0;i<its.length;i++)for(let j=i+1;j<its.length;j++){const a=its[i],b=its[j],m=a.q+b.q;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;if(d>=m)continue;
    const f=(m-d)/d*.5;dx*=f;dy*=f;a.x-=dx;b.x+=dx;a.y-=dy;b.y+=dy}
-  for(const p of its){p.x=Math.min(W-p.q*.7,Math.max(p.q*.7,p.x));const top=surf+p.q*.45;if(p.y<top)p.y=top}}
+  for(const p of its){p.x=Math.min(W-p.q*.7,Math.max(p.q*.7,p.x));const top=surf+p.q*.45;if(p.y<top)p.y=top;
+   // лёд и апельсин ложатся на дно, а не уходят под край страницы
+   const low=el.clientHeight-p.q*1.02-6;if(p.y>low)p.y=low}}
  for(const p of its){p.a+=(p.x-p.px)*1.1;const u=u0+p.i*1.7;p.n.style.transform=`translate3d(${p.x-p.w/2+Math.sin(u*.9)*3}px,${p.y-p.w/2+Math.sin(u*1.7)*3}px,0) rotate(${p.r+p.a+Math.sin(u*1.2)*6}deg)`}};float(performance.now());
 const T0=2150,SPAN=850,CT=64;let clock,cv,g,ink,ig,P=null,done=0,px=1,out=0,fast=0;
 const all=()=>el.getAnimations({subtree:true});
@@ -368,8 +370,11 @@ const draw=t=>{const vs=lv.getBoundingClientRect().top-CT,w=cv.width/px,h=cv.hei
   const rr=p.r*Math.min(1.25,.5+u*1.1),x=p.x+Math.sin(p.a+u*4)*p.w*Math.min(1,u);g.globalAlpha=al;g.beginPath();g.arc(x,y,rr,0,7);g.fill();g.stroke()}
  g.globalAlpha=1};
 // под концом страницы, за кнопками Safari, виден фон сайта: красим его в цвет напитка у самого низа
-const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,al=m(4)*Math.min(1,Math.max(0,y/40));
- cap.style.background=window.inBg=y>0?'rgb('+[42,26,18].map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
+let dry=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,now=performance.now();
+ // полоса Safari внизу бывает только одного цвета: держим в ней напиток, пока он виден на странице, и плавно гасим, когда он дошёл до дна
+ if(y<=2&&!dry)dry=now;const f=dry?Math.max(0,1-(now-dry)/450):1,al=m(4)*f;box.style.opacity=f;
+
+ cap.style.background=window.inBg=f>0?'rgb('+[42,26,18].map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
 const tick=now=>{if(done)return;float(now);floor();
  // напиток ушёл за нижний край экрана: вынимаем трубочку
  if(!out&&lv.getBoundingClientRect().top>innerHeight){out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');
