@@ -305,6 +305,9 @@ html,body{background:#2a1a12!important}
 /* пузырёк растёт, чуть всплывает и лопается */
 #intro .fb{position:absolute;border-radius:50%;opacity:0;background:radial-gradient(circle at 34% 30%,#fff 0 16%,rgba(255,250,238,.75) 34%,rgba(246,222,186,.55));box-shadow:0 0 0 .8px rgba(178,122,74,.5);animation:inFb 2.6s ease-out infinite;will-change:transform,opacity}
 @keyframes inFb{0%{transform:translate3d(0,5px,0) scale(.1);opacity:0}16%{opacity:.95}80%{transform:translate3d(1px,-3px,0) scale(1);opacity:.95}90%{transform:translate3d(1px,-4px,0) scale(1.28);opacity:.5}100%{transform:translate3d(1px,-4px,0) scale(1.45);opacity:0}}
+/* пар тает, не доходя до верха страницы: выше полоса айфона ровного цвета, и пар об неё обрезался */
+#intro .stw{position:absolute;left:0;right:0;top:0;height:var(--H);overflow:hidden;-webkit-mask:linear-gradient(transparent 14px,#000 150px);mask:linear-gradient(transparent 14px,#000 150px)}
+#intro .stl{position:absolute;left:0;right:0;top:0;height:var(--H);will-change:transform;transform:translate3d(0,var(--s0),0)}
 #intro .stm{position:absolute;left:0;right:0;bottom:calc(100% + 6px);height:230px;pointer-events:none}
 #intro .stm i{position:absolute;bottom:-30px;width:120px;height:220px;margin-left:-60px;background-size:100% 100%;opacity:0;animation:inSteam 3.4s linear infinite}
 @keyframes inFoam{from{transform:translate3d(-26px,-2px,0) rotate(-.35deg) scaleY(.97)}to{transform:translate3d(26px,3px,0) rotate(.35deg) scaleY(1.05)}}
@@ -359,6 +362,7 @@ if(VAR==='cocktail'){
 </div>
 </div>
 <div id="introC" aria-hidden="true"></div>
+<div class="stw" aria-hidden="true"><div class="stl"></div></div>
 <div class="its" aria-hidden="true">
 <span class="ice" data-x="38" data-y="31" data-w="68" data-r="-16"></span>
 <span class="ice" data-x="60" data-y="47" data-w="62" data-r="22"></span>
@@ -395,7 +399,7 @@ const straw=()=>{const W=el.clientWidth,H=lv.clientHeight,D=el.clientHeight,h=bo
 // и передаём браузеру заново: переменные CSS внутри уже идущей анимации он на экране не обновляет
 let flow=null,ends=0;const level=()=>{const H=lv.clientHeight,D=Math.max(H,el.clientHeight),s0=Math.max(118,box.clientHeight*.16),
  kf=k=>[{transform:`translate3d(0,${s0*k}px,0)`,easing:'cubic-bezier(.4,.08,.68,.74)'},{transform:`translate3d(0,${(H+70)*k}px,0)`,offset:.725,easing:'cubic-bezier(.3,.24,.7,.7)'},{transform:`translate3d(0,${(D+70)*k}px,0)`}],
- n=[[lv,1],[lv.querySelector('.fix'),-1]];
+ n=[[lv,1],[lv.querySelector('.fix'),-1],[el.querySelector('.stl'),1]];
  if(flow)flow.forEach((a,i)=>a.effect.setKeyframes(kf(n[i][1])));
  else{flow=n.map(([e,k])=>e.animate(kf(k),{delay:650,duration:8800,fill:'both'}));flow[0].onfinish=()=>{ends|=2;if(ends===3)bye()}}};level();
 // пена и пар капучино: рисуем один раз на холсте, дальше их только двигает браузер
@@ -428,7 +432,7 @@ const F=window.FOAM||2,sin=(X,n,p)=>Math.sin(X/W*6.2832*n+p),wave=(y,am,p)=>X=>y
  // мелкие пузырьки на пенке: надуваются и лопаются, каждый раз на новом месте
  for(let n=innerWidth<900?34:84,i=0;i<n;i++){const b=document.createElement('b'),put=()=>{const s=3+R()**2*8;b.style.cssText+=`;left:${(R()*100).toFixed(1)}%;top:${(1+R()**1.5*44).toFixed(0)}px;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px`};b.className='fb';put();const d=1.7+R()*2.1;b.style.animationDuration=d+'s';b.style.animationDelay=-R()*d+'s';b.addEventListener('animationiteration',put);lv.append(b)}
  const st=document.createElement('div');st.className='stm';for(let n=0;n<7;n++){const[c,x]=mk(60,110),e=document.createElement('i'),a=R()*6;for(let k=0;k<70;k++){const u=k/70,X=30+Math.sin(a+u*5.2)*11*(.4+u),Y=104-u*98,r=6+u*9,g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(255,252,246,${.13*Math.sin(Math.PI*Math.min(1,u*1.05))})`);g.addColorStop(1,'rgba(255,252,246,0)');x.fillStyle=g;x.fillRect(X-r,Y-r,r*2,r*2)}
-  e.style.cssText=`left:${7+n*14}%;background-image:url(${c.toDataURL()});animation-delay:${-n*1.27%3.4}s;animation-duration:${3+n%3*.5}s`;st.append(e)}lv.append(st)}
+  e.style.cssText=`left:${7+n*14}%;background-image:url(${c.toDataURL()});animation-delay:${-n*1.27%3.4}s;animation-duration:${3+n%3*.5}s`;st.append(e)}el.querySelector('.stl').append(st)}
 // лёд и апельсин висят на своей глубине; уровень толкает верхние вниз, они упираются в нижние и дальше идут вместе
 // кофе: льда нет, на пенке плавает зерно
 if(window.VAR==='coffee'){box.querySelectorAll('.ice').forEach(n=>n.remove());box.firstElementChild.dataset.w=74}
