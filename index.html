@@ -321,7 +321,7 @@ html:not([data-bar=coffee]) #intro .in{-webkit-mask:linear-gradient(transparent,
 /* стакан после отправки заявки: стоит под карточкой */
 #intro.pour{animation:none;z-index:1}#intro.pour .veil{position:absolute;left:0;right:0;top:0;height:120px;opacity:0;-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.74) 25%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.12) 75%,transparent);mask-image:linear-gradient(#000,rgba(0,0,0,.74) 25%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.12) 75%,transparent);background:currentColor}html.held{overflow:hidden!important;overscroll-behavior:none}
 /* пена упирается в потолок: её неровный верх выше экрана, и она не пружинит */
-#intro.pour .foam{animation:none;top:-78px}#intro.pour .foam+.foam{top:-88px}
+#intro.pour .foam{animation:none;top:-46px}#intro.pour .foam+.foam{top:-54px}[data-bar=coffee] #intro.pour .veil{height:86px}
 #intro.pour .in{background:linear-gradient(rgba(255,150,52,.7),rgba(253,134,60,.86) calc(var(--H)*.32),#f27544 calc(var(--H)*.56),#d9472f var(--H))}
 [data-bar=coffee] #intro.pour .in{background:linear-gradient(#c98f5c,#a4683c calc(var(--H)*.3),#8a5230 calc(var(--H)*.62),#5a301a var(--H))}
 /* у самого верха ровный цвет, как у полосы айфона над страницей */
@@ -697,9 +697,10 @@ let pour=null,poured=0;window.__pour=on=>{on=!!on;if(on===!!poured)return;poured
  addEventListener('touchmove',hold,{passive:false});addEventListener('wheel',hold,{passive:false});addEventListener('resize',keep);
  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();{const t=see();if(Math.abs(scrollY-t)>1)scrollTo({top:t,behavior:soft?'auto':'smooth'})}
  // полоса айфона меняет цвет только тогда, когда напиток до неё дошёл, а под ней он мягко переходит в её цвет, поэтому границы не видно
- const veil=document.createElement('div');veil.className='veil';if(innerWidth<520)roll.insertBefore(veil,fl);let there=0,watching=0;
- const watch=()=>{watching=0;if(!n.isConnected)return;const y=new DOMMatrix(getComputedStyle(liquid).transform).f;veil.style.opacity=Math.max(0,Math.min(1,1-(y-10)/130));veil.style.color=window.tintC||'';
-  if(!there&&y<(window.VAR==='coffee'?46:4)){there=1;top(1,800,0)}if(pour&&there&&(window.pourUp||0)>=1&&y<.5)return;watching=1;requestAnimationFrame(watch)};
+ const veil=document.createElement('div');veil.className='veil';if(innerWidth<520)roll.insertBefore(veil,fl);let there=0,watching=0;const cof=window.VAR==='coffee';
+ const watch=()=>{watching=0;if(!n.isConnected)return;const y=new DOMMatrix(getComputedStyle(liquid).transform).f;veil.style.opacity=Math.max(0,Math.min(1,1-(y-(cof?46:10))/130));veil.style.color=window.tintC||'';
+  // в кофе полоса айфона цвет не меняет совсем: пенка сама растворяется в её цвете
+  if(!there&&y<4){there=1;if(!cof)top(1,800,0)}if(pour&&there&&(cof||(window.pourUp||0)>=1)&&y<.5)return;watching=1;requestAnimationFrame(watch)};
  if(soft){y([[s0,0],[s0,1]],{duration:1});n.animate([{opacity:0},{opacity:1}],{duration:700,easing:'ease-in-out'})}
  // наливается мягко, доходит до самого верха и замирает
  else y([[from,0,'cubic-bezier(.45,.02,.25,1)'],[s0,1]],{duration:2600,lag:90});
