@@ -621,12 +621,12 @@ if(SC){el.style.animation='none';el.style.pointerEvents='auto';el.style.touchAct
   if(y0===null){to=cap01(to+v*dt,L);v*=Math.exp(-dt/230)}
   const was=cur;// просто нажали: показываем маленький глоток и возвращаем
   const h=tip?(now-tip)/1800:1,goal=h<1?Math.max(to,(TU+L*.09)*Math.sin(Math.PI*Math.max(0,h))**2):to;let go=(goal-cur)*(1-Math.exp(-dt/65));
-  // как бы быстро ни вели пальцем, напиток поднимается по трубочке не быстрее чем за полсекунды
-  if(cur<TU){const m=TU*dt/500;go=Math.max(-m,Math.min(m,go))}cur+=go;if(to>=L&&L-cur<1.5)cur=L;
-  const H=lv.clientHeight,s0=start(),y=s0+Math.max(0,cur-TU)/(L-TU)*(skY+6-s0),tm=LD+inv((y-s0)/(H+70-s0))*.725*8800;mv.forEach(a=>{a.currentTime=tm});
+  // как бы быстро ни вели пальцем, напиток поднимается по трубочке не быстрее чем за полсекунды, дальше разгоняется плавно, без рывка
+  {const m=TU*dt/500*(1+5*Math.max(0,cur/TU-.8));go=Math.max(-m,Math.min(m,go))}cur+=go;if(to>=L&&L-cur<1.5)cur=L;
+  const H=lv.clientHeight,s0=start(),y=s0+cur/L*(skY+6-s0),tm=LD+inv((y-s0)/(H+70-s0))*.725*8800;mv.forEach(a=>{a.currentTime=tm});
   // точки в трубочке бегут туда, куда течёт напиток
-  const sp=dt?(cur-was)/dt:0,k=kd+=((Math.abs(sp)<.02?0:Math.max(-3,Math.min(3,sp*3)))-kd)*(1-Math.exp(-dt/90));soft(()=>{dots.forEach(a=>{a.playbackRate=k});if(sk){so+=(Math.min(1,Math.abs(k)*3)-so)*(1-Math.exp(-dt/220));sk.style.opacity=so*Math.max(0,Math.min(1,(skY-start()-Math.max(0,cur-TU)/(L-TU)*(skY+6-start())-14)/40))}});
-  // первая часть движения наполняет трубочку, и только потом убывает напиток. Обратно: напиток вернулся, потом из трубочки всё вытекло
+  const sp=dt?(cur-was)/dt:0,k=kd+=((Math.abs(sp)<.02?0:Math.max(-3,Math.min(3,sp*3)))-kd)*(1-Math.exp(-dt/90));soft(()=>{dots.forEach(a=>{a.playbackRate=k});if(sk){so+=(Math.min(1,Math.abs(k)*3)-so)*(1-Math.exp(-dt/220));sk.style.opacity=so*Math.max(0,Math.min(1,(skY-y-14)/40))}});
+  // уровень убывает сразу, как только трубочка начала втягивать; сама она наполняется за первую часть движения. Обратно так же
   // в непрозрачном кофе трубочку внизу почти не видно, поэтому там она начинает наполняться сразу от пенки
   const tu=cur<.5?0:Math.min(1,cur/TU);soft(()=>{fill.forEach(a=>{a.currentTime=649*tu});show.forEach(a=>{a.currentTime=tu<1?Math.max(0,tu-.86)/.14*300+550:850})});
   dbg.y=Math.round(y);dbg.to=Math.round(to);
