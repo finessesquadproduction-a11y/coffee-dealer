@@ -237,10 +237,10 @@ html,body{background:#2a1a12!important}
 #intro .w1{color:rgba(255,214,150,.75);animation:inWave 3.2s linear infinite}
 #intro .w2{color:rgba(255,150,52,.7);height:22px;animation:inWave 2.3s linear infinite reverse}
 /* надпись не прокручивается вместе со страницей */
-#intro .tx{position:fixed;pointer-events:none;transition:color .35s;left:0;right:0;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#5c2d18;text-shadow:0 0 22px rgba(255,205,130,.75);animation:inSh .4s 1.7s linear both}
-#intro .tx.lt{color:#fff3df}
+#intro .tx{position:fixed;pointer-events:none;left:0;right:0;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#5c2d18;}
 #intro p{margin:0;font:700 clamp(40px,12.4vw,92px)/1.02 Jost,system-ui,sans-serif;letter-spacing:-.02em}
-#intro p u{display:inline-block;text-decoration:none;animation:inSway 1.5s ease-in-out infinite alternate}
+/* граница цвета проходит по буквам на высоте --b от верха строки: выше кофейный, ниже светлый */
+#intro p u{display:inline-block;text-decoration:none;padding:.2em 0;margin:-.2em 0;color:transparent;background:linear-gradient(#5c2d18 calc(var(--b,9999px) + .2em - 34px),#b9713f calc(var(--b,9999px) + .2em),#eecba0 calc(var(--b,9999px) + .2em + 34px));-webkit-background-clip:text;background-clip:text;animation:inSway 1.5s ease-in-out infinite alternate}
 #intro p i{white-space:nowrap;display:block;font-style:normal;animation:inText .55s cubic-bezier(.2,.8,.2,1) both}
 #intro p i+i{animation-delay:.08s}
 #intro .sub{margin-top:.6em;font:500 clamp(20px,5.6vw,34px)/1.25 Jost,system-ui,sans-serif;letter-spacing:0}
@@ -279,7 +279,6 @@ html,body{background:#2a1a12!important}
 @keyframes inShow{from{opacity:0}}
 @keyframes inBub{to{transform:translate3d(8px,-105vh,0)}}
 @keyframes inSway{from{transform:translate(-.012em,-.045em) rotate(-1.6deg)}to{transform:translate(.012em,.045em) rotate(1.6deg)}}
-@keyframes inSh{to{text-shadow:0 0 22px rgba(255,205,130,0)}}
 @keyframes inHide{to{visibility:hidden}}
 @media (min-width:900px){#intro .tx{padding-top:36vh}#intro .or{width:150px;height:150px}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
@@ -314,8 +313,8 @@ tx.querySelectorAll('i').forEach((l,j)=>{l.innerHTML=[...l.textContent].map((c,i
 // трубочка рисуется под размер экрана и доходит до самого низа страницы
 const lv=el.querySelector('.lv'),box=el.querySelector('.its');
 const straw=()=>{const W=el.clientWidth,H=lv.clientHeight,D=el.clientHeight,h=box.clientHeight,big=W>=900,k=big?1.35:1,x1=W*(big?.74:.865),y1=Math.max(118,h*.16)-(big?6:8),d=(big?44:40)*k,
- x0=x1-W*(big?.04:.035)*(D+20-y1)/(H+20-y1),
- path=`M${x0} ${D+20}L${x1} ${y1}C${x1+4*k} ${y1-34*k} ${x1+12*k} ${y1-50*k} ${x1+d} ${y1-60*k}L${W+120} ${y1-60*k-(W+120-x1-d)*(big?.04:.12)}`,
+ x0=x1-W*(big?.04:.035)*(D-y1)/(H-y1),
+ path=`M${x0} ${D-18*k}L${x1} ${y1}C${x1+4*k} ${y1-34*k} ${x1+12*k} ${y1-50*k} ${x1+d} ${y1-60*k}L${W+120} ${y1-60*k-(W+120-x1-d)*(big?.04:.12)}`,
  p=(w,c,more='')=>`<path d="${path}" stroke-width="${w*k}" stroke="${c}" ${more}/>`;
  el.querySelectorAll('.st').forEach((n,i)=>{
   // уже нарисована: меняем только длину, чтобы анимация не началась заново
@@ -337,9 +336,10 @@ const prep=()=>{const w=el.clientWidth,h=innerHeight-CT-40,o={left:0,top:CT};px=
  const mk=()=>{const c=document.createElement('canvas');c.width=w*px;c.height=h*px;const x=c.getContext('2d');x.scale(px,px);return[c,x]};
  [cv,g]=mk();[ink,ig]=mk();cv.style.width=w+'px';cv.style.height=h+'px';P=[];
  tx.querySelectorAll('i').forEach(line=>{const cs=getComputedStyle(line),fs=parseFloat(cs.fontSize);
-  ig.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;ig.fillStyle=cs.color;ig.textBaseline='alphabetic';
+  ig.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;ig.textBaseline='alphabetic';
   line.querySelectorAll('u').forEach(u=>{const b=u.getBoundingClientRect(),m=ig.measureText(u.textContent),M=new DOMMatrix(getComputedStyle(u).transform);
    ig.save();ig.translate(b.left-o.left+b.width/2,b.top-o.top+b.height/2);ig.rotate(Math.atan2(M.b,M.a));
+   {const y=(edge||9999)-b.top-b.height/2,q=ig.createLinearGradient(0,y-34,0,y+34);q.addColorStop(0,'#5c2d18');q.addColorStop(.5,'#b9713f');q.addColorStop(1,'#eecba0');ig.fillStyle=q}
    ig.fillText(u.textContent,-u.offsetWidth/2,(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2);ig.restore()});
   const b=line.getBoundingClientRect(),x0=b.left-o.left,y0=b.top-o.top-fs*.1,W=b.width,H=b.height+fs*.35,st=Math.max(3.4,fs/9),D=ig.getImageData(x0*px,y0*px,W*px,H*px);
   for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st){const X=Math.round(x*px),Y=Math.round(y*px);if(X>=D.width||Y>=D.height||D.data[(Y*D.width+X)*4+3]<200)continue;
@@ -352,9 +352,14 @@ const draw=t=>{const vs=lv.getBoundingClientRect().top-CT,w=cv.width/px,h=cv.hei
  for(const p of P){const a=t-p.t;if(a<=0)continue;const u=a/1000,y=p.y-(26*u+150*u*u)*p.v,al=Math.min(1,a/180)*Math.max(0,1-Math.max(0,u-1.1)/.8);if(al<=0||y<vs)continue;
   const rr=p.r*Math.min(1.25,.5+u*1.1),x=p.x+Math.sin(p.a+u*4)*p.w*Math.min(1,u);g.globalAlpha=al;g.beginPath();g.arc(x,y,rr,0,7);g.fill();g.stroke()}
  g.globalAlpha=1};
-const tick=now=>{if(done)return;float(now);
- // ниже калькулятора сайт тёмный: там надпись светлая
- if(!P){const c=document.getElementById('card'),b=tx.getBoundingClientRect();if(c)tx.classList.toggle('lt',innerWidth<900&&c.getBoundingClientRect().bottom<b.top+b.height*.6)}
+// под концом страницы, за кнопками Safari, виден фон сайта: красим его в цвет напитка у самого низа
+const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,al=m(4)*Math.min(1,Math.max(0,y/40));
+ window.inBg=y>0?'rgb('+[42,26,18].map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
+// ниже калькулятора сайт тёмный: граница едет по надписи вместе с ним, под ней буквы светлые, над ней кофейные
+const lines=[...tx.querySelectorAll('i')];let edge=0;const shade=()=>{const c=document.getElementById('card');if(!c||innerWidth>=900)return;const e=c.getBoundingClientRect().bottom+8;if(e===edge&&clock&&clock.currentTime>900)return;edge=e;
+ for(const l of lines)l.style.setProperty('--b',e-l.getBoundingClientRect().top+'px')};
+const tick=now=>{if(done)return;float(now);floor();
+ if(!P)shade();
  // напиток ушёл за нижний край экрана: вынимаем трубочку
  if(!out&&lv.getBoundingClientRect().top>innerHeight){out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');rate()}
  clock=clock||all().find(a=>a.animationName==='inDown');const t=clock?+clock.currentTime||0:0;
@@ -363,7 +368,7 @@ const tick=now=>{if(done)return;float(now);
 // касание: допиваем в четыре раза быстрее
 const rate=()=>{if(fast)all().forEach(a=>{if(a.effect.getTiming().iterations!==Infinity)a.playbackRate=4})};
 el.addEventListener('click',()=>{fast=1;rate()});
-let ends=0;const bye=()=>{if(done)return;done=1;el.remove();history.scrollRestoration='auto'};
+let ends=0;const bye=()=>{if(done)return;done=1;el.remove();window.inBg='';window.tint&&tint();history.scrollRestoration='auto'};
 el.addEventListener('animationend',e=>{const n=e.animationName;if(n==='inPull'&&!e.target.closest('.fix')){el.style.pointerEvents='none';ends|=1}if(n==='inDown')ends|=2;if(ends===3||n==='inHide')bye()});
 }}
 </script>
@@ -688,7 +693,7 @@ lb.addEventListener('click',e=>{if(mv<8&&!e.target.closest('.ph,.lbx'))close()})
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')slide(1);if(e.key=='ArrowLeft')slide(-1)});
 }
 
-{const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='';const A=[176,125,92],B=[42,26,18],mix=()=>{const ap=document.querySelector('.app'),hh=Math.max(200,(ap?ap.offsetHeight:innerHeight)*.75),t=Math.min(1,Math.max(0,scrollY/hh)),e=t*t*(3-2*t);return'rgb('+A.map((a,i)=>Math.round(a+(B[i]-a)*e)).join(',')+')'};const tint=window.tint=()=>{const c=((document.getElementById('lb').classList.contains('on')||document.getElementById('rvo').classList.contains('on'))?'#1e120c':innerWidth<520?(scrollY>Math.max(200,(document.documentElement.scrollHeight-innerHeight)/2)?D:L):mix());if(c!=cur){cur=c;document.documentElement.style.background=document.body.style.background=c;m&&m.setAttribute('content',c)}};addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);tint()}
+{const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='',cb='';const A=[176,125,92],B=[42,26,18],mix=()=>{const ap=document.querySelector('.app'),hh=Math.max(200,(ap?ap.offsetHeight:innerHeight)*.75),t=Math.min(1,Math.max(0,scrollY/hh)),e=t*t*(3-2*t);return'rgb('+A.map((a,i)=>Math.round(a+(B[i]-a)*e)).join(',')+')'};const tint=window.tint=()=>{const c=((document.getElementById('lb').classList.contains('on')||document.getElementById('rvo').classList.contains('on'))?'#1e120c':innerWidth<520?(scrollY>Math.max(200,(document.documentElement.scrollHeight-innerHeight)/2)?D:L):mix());if(c!=cur){cur=c;document.body.style.background=c;m&&m.setAttribute('content',c)}const b=c==D&&window.inBg||c;if(b!=cb){cb=b;document.documentElement.style.background=b}};addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);tint()}
 
 {const vv=window.visualViewport;if(vv){let t=0,foc=0,tg='card';const fit=()=>{if(!foc)return;const el=document.getElementById(tg);let y=el.offsetHeight,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}const kb=innerHeight-vv.height>120||screen.height-vv.height>260;if(!kb)return;const d=y-(vv.pageTop+vv.height)+(tg=='card'?50:14);if(Math.abs(d)>4)scrollBy({top:d,behavior:'smooth'})};
 const later=()=>{clearTimeout(t);t=setTimeout(fit,120)};
