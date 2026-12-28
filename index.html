@@ -234,6 +234,8 @@ html,body{background:#2a1a12!important}
 #intro{--H:calc(100vh + 140px);--H:calc(100lvh + 140px);--D:var(--H);--s0:16vh;--s0:max(118px,16svh);position:absolute;left:0;right:0;top:0;height:var(--P,var(--H));touch-action:pan-y;z-index:100;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:inHide 0s 13.2s both}
 #intro .lv,#intro .fix{position:absolute;left:0;right:0;top:0;height:var(--H);will-change:transform;transform:translate3d(0,var(--s0),0)}
 /* Safari красит место под концом страницы цветом body, поэтому тёмный фон самой страницы на время заставки держит эта подложка */
+/* на айфоне при оттяжке напиток виден и ниже конца страницы, поверх цвета body, и выходит ярче. Крышка закрывает это место ровным цветом */
+#introC{position:absolute;left:0;right:0;top:calc(100% - 8px);height:900px;will-change:transform;pointer-events:none}
 #introB{position:absolute;left:0;right:0;top:0;height:0;z-index:-1;background:#2a1a12}
 #intro .fix{transform:translate3d(0,calc(0px - var(--s0)),0)}
 /* напиток налит на всю длину страницы: её можно листать, пока он убывает */
@@ -298,6 +300,7 @@ html,body{background:#2a1a12!important}
 <div class="fix"><div class="st" aria-hidden="true"></div></div>
 </div>
 </div>
+<div id="introC" aria-hidden="true"></div>
 <div class="its" aria-hidden="true">
 <span class="ice" data-x="38" data-y="31" data-w="68" data-r="-16"></span>
 <span class="ice" data-x="60" data-y="47" data-w="62" data-r="22"></span>
@@ -307,7 +310,7 @@ html,body{background:#2a1a12!important}
 <div class="tx"><p><i>Выездной</i><i>бар</i></p><p class="sub"><i>на ваше мероприятие</i></p></div>
 </div>
 <script>
-{const el=document.getElementById('intro'),base=document.getElementById('introB'),tx=el.querySelector('.tx');
+{const el=document.getElementById('intro'),base=document.getElementById('introB'),cap=document.getElementById('introC'),tx=el.querySelector('.tx');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove();base.remove()}else{
 history.scrollRestoration='manual';scrollTo(0,0);
 // длина напитка = длина страницы
@@ -319,7 +322,7 @@ tx.querySelectorAll('i').forEach((l,j)=>{l.innerHTML=[...l.textContent].map((c,i
 const lv=el.querySelector('.lv'),box=el.querySelector('.its');
 const straw=()=>{const W=el.clientWidth,H=lv.clientHeight,D=el.clientHeight,h=box.clientHeight,big=W>=900,k=big?1.35:1,x1=W*(big?.74:.865),y1=Math.max(118,h*.16)-(big?6:8),d=(big?44:40)*k,
  x0=x1-W*(big?.04:.035)*(D-y1)/(H-y1),
- path=`M${x0} ${D-18*k}L${x1} ${y1}C${x1+4*k} ${y1-34*k} ${x1+12*k} ${y1-50*k} ${x1+d} ${y1-60*k}L${W+120} ${y1-60*k-(W+120-x1-d)*(big?.04:.12)}`,
+ path=`M${x0} ${D-24*k}L${x1} ${y1}C${x1+4*k} ${y1-34*k} ${x1+12*k} ${y1-50*k} ${x1+d} ${y1-60*k}L${W+120} ${y1-60*k-(W+120-x1-d)*(big?.04:.12)}`,
  p=(w,c,more='')=>`<path d="${path}" stroke-width="${w*k}" stroke="${c}" ${more}/>`;
  el.querySelectorAll('.st').forEach((n,i)=>{
   // уже нарисована: меняем только длину, чтобы анимация не началась заново
@@ -368,7 +371,7 @@ const draw=t=>{const vs=lv.getBoundingClientRect().top-CT,w=cv.width/px,h=cv.hei
  g.globalAlpha=1};
 // под концом страницы, за кнопками Safari, виден фон сайта: красим его в цвет напитка у самого низа
 const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,al=m(4)*Math.min(1,Math.max(0,y/40));
- window.inBg=y>0?'rgb('+[42,26,18].map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
+ cap.style.background=window.inBg=y>0?'rgb('+[42,26,18].map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
 const tick=now=>{if(done)return;float(now);floor();
  // напиток ушёл за нижний край экрана: вынимаем трубочку
  if(!out&&lv.getBoundingClientRect().top>innerHeight){out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');
@@ -712,7 +715,7 @@ lb.addEventListener('click',e=>{if(mv<8&&!e.target.closest('.ph,.lbx'))close()})
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')slide(1);if(e.key=='ArrowLeft')slide(-1)});
 }
 
-{const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='';const A=[176,125,92],B=[42,26,18],mix=()=>{const ap=document.querySelector('.app'),hh=Math.max(200,(ap?ap.offsetHeight:innerHeight)*.75),t=Math.min(1,Math.max(0,scrollY/hh)),e=t*t*(3-2*t);return'rgb('+A.map((a,i)=>Math.round(a+(B[i]-a)*e)).join(',')+')'};const tint=window.tint=()=>{const c=((document.getElementById('lb').classList.contains('on')||document.getElementById('rvo').classList.contains('on'))?'#1e120c':innerWidth<520?(scrollY>Math.max(200,(document.documentElement.scrollHeight-innerHeight)/2)?D:L):mix());const b=c!='#1e120c'&&scrollY>Math.max(1,(document.documentElement.scrollHeight-innerHeight)/2)&&window.inBg||'',k=c+b;if(k!=cur){cur=k;const e=document.documentElement,B=document.getElementById('introB');const p=b?'important':'';e.style.setProperty('background',b?'none':c,p);document.body.style.setProperty('background',b||c,p);if(B)B.style.background=c;m&&m.setAttribute('content',b||c)}};addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);tint()}
+{const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='';const A=[176,125,92],B=[42,26,18],mix=()=>{const ap=document.querySelector('.app'),hh=Math.max(200,(ap?ap.offsetHeight:innerHeight)*.75),t=Math.min(1,Math.max(0,scrollY/hh)),e=t*t*(3-2*t);return'rgb('+A.map((a,i)=>Math.round(a+(B[i]-a)*e)).join(',')+')'};const wide=matchMedia('(min-width:900px) and (min-height:620px)');const tint=window.tint=()=>{const c=wide.matches?D:((document.getElementById('lb').classList.contains('on')||document.getElementById('rvo').classList.contains('on'))?'#1e120c':innerWidth<520?(scrollY>Math.max(200,(document.documentElement.scrollHeight-innerHeight)/2)?D:L):mix());const b=c!='#1e120c'&&scrollY>Math.max(1,(document.documentElement.scrollHeight-innerHeight)/2)&&window.inBg||'',k=c+b;if(k!=cur){cur=k;const e=document.documentElement,B=document.getElementById('introB');e.style.setProperty('background',b?'none':c,'important');document.body.style.setProperty('background',b||c,'important');if(B)B.style.background=c;m&&m.setAttribute('content',b||c)}};addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);tint()}
 
 {const vv=window.visualViewport;if(vv){let t=0,foc=0,tg='card';const fit=()=>{if(!foc)return;const el=document.getElementById(tg);let y=el.offsetHeight,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}const kb=innerHeight-vv.height>120||screen.height-vv.height>260;if(!kb)return;const d=y-(vv.pageTop+vv.height)+(tg=='card'?50:14);if(Math.abs(d)>4)scrollBy({top:d,behavior:'smooth'})};
 const later=()=>{clearTimeout(t);t=setTimeout(fit,120)};
