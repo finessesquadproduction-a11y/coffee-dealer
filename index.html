@@ -235,9 +235,10 @@ html,body{background:#2a1a12!important}
 #intro .wv{position:absolute;left:0;bottom:calc(100% - .6px);width:200%;height:30px;display:block}
 #intro .w1{color:rgba(255,214,150,.75);animation:inWave 3.2s linear infinite}
 #intro .w2{color:rgba(255,150,52,.7);height:22px;animation:inWave 2.3s linear infinite reverse}
-#intro .tx{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#2a0f08;text-shadow:0 0 22px rgba(255,205,130,.75);animation:inSh .4s 1.7s linear both}
+#intro .tx{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#5c2d18;text-shadow:0 0 22px rgba(255,205,130,.75);animation:inSh .4s 1.7s linear both}
 #intro p{margin:0;font:700 clamp(40px,12.4vw,92px)/1.02 Jost,system-ui,sans-serif;letter-spacing:-.02em}
-#intro p i{display:block;font-style:normal;animation:inText .55s cubic-bezier(.2,.8,.2,1) both}
+#intro p u{display:inline-block;text-decoration:none;animation:inSway 1.5s ease-in-out infinite alternate}
+#intro p i{white-space:nowrap;display:block;font-style:normal;animation:inText .55s cubic-bezier(.2,.8,.2,1) both}
 #intro p i+i{animation-delay:.08s}
 #intro .sub{margin-top:.6em;font:500 clamp(20px,5.6vw,34px)/1.25 Jost,system-ui,sans-serif;letter-spacing:0}
 #intro .sub i{animation-delay:.16s}
@@ -270,6 +271,7 @@ html,body{background:#2a1a12!important}
 @keyframes inShow{from{opacity:0}}
 @keyframes inGone{to{opacity:0}}
 @keyframes inBub{to{transform:translate3d(8px,-105vh,0)}}
+@keyframes inSway{from{transform:translate(-.012em,-.045em) rotate(-1.6deg)}to{transform:translate(.012em,.045em) rotate(1.6deg)}}
 @keyframes inSh{to{text-shadow:0 0 22px rgba(255,205,130,0)}}
 @keyframes inHide{to{visibility:hidden}}
 @media (min-width:900px){#intro .tx{padding-top:36vh}#intro .or{width:150px;height:150px}}
@@ -297,6 +299,9 @@ html,body{background:#2a1a12!important}
 {const el=document.getElementById('intro'),tx=el.querySelector('.tx');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)el.remove();else{
 history.scrollRestoration='manual';scrollTo(0,0);el.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+// каждая буква чуть покачивается, волной слева направо
+tx.setAttribute('role','img');tx.setAttribute('aria-label','Выездной бар на ваше мероприятие');
+tx.querySelectorAll('i').forEach((l,j)=>{l.innerHTML=[...l.textContent].map((c,i)=>`<u style="animation-delay:${-3+i*.17+j*.3}s">${c==' '?'&nbsp;':c}</u>`).join('')});
 // трубочка рисуется под размер экрана
 const lv=el.querySelector('.lv'),box=el.querySelector('.its');
 {const W=el.clientWidth,H=el.clientHeight,h=box.clientHeight,big=W>=900,k=big?1.35:1,x1=W*(big?.74:.865),y1=Math.max(118,h*.16)-(big?6:8),d=(big?44:40)*k,
@@ -318,10 +323,11 @@ const all=()=>el.getAnimations({subtree:true});
 const prep=()=>{const w=el.clientWidth,h=tx.offsetHeight,o=el.getBoundingClientRect();px=Math.min(2,devicePixelRatio||1);
  const mk=()=>{const c=document.createElement('canvas');c.width=w*px;c.height=h*px;const x=c.getContext('2d');x.scale(px,px);return[c,x]};
  [cv,g]=mk();[ink,ig]=mk();cv.style.width=w+'px';cv.style.height=h+'px';P=[];
- tx.querySelectorAll('i').forEach(line=>{const cs=getComputedStyle(line),n=line.firstChild,fs=parseFloat(cs.fontSize),R=document.createRange();
+ tx.querySelectorAll('i').forEach(line=>{const cs=getComputedStyle(line),fs=parseFloat(cs.fontSize);
   ig.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;ig.fillStyle=cs.color;ig.textBaseline='alphabetic';
-  for(let i=0;i<n.length;i++){R.setStart(n,i);R.setEnd(n,i+1);const b=R.getBoundingClientRect(),m=ig.measureText(n.data[i]);const t=b.top-o.top;
-   ig.fillText(n.data[i],b.left-o.left,t+(b.height-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent)}
+  line.querySelectorAll('u').forEach(u=>{const b=u.getBoundingClientRect(),m=ig.measureText(u.textContent),M=new DOMMatrix(getComputedStyle(u).transform);
+   ig.save();ig.translate(b.left-o.left+b.width/2,b.top-o.top+b.height/2);ig.rotate(Math.atan2(M.b,M.a));
+   ig.fillText(u.textContent,-u.offsetWidth/2,(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2);ig.restore()});
   const b=line.getBoundingClientRect(),x0=b.left-o.left,y0=b.top-o.top-fs*.1,W=b.width,H=b.height+fs*.35,st=Math.max(3.4,fs/9),D=ig.getImageData(x0*px,y0*px,W*px,H*px);
   for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st){const X=Math.round(x*px),Y=Math.round(y*px);if(X>=D.width||Y>=D.height||D.data[(Y*D.width+X)*4+3]<200)continue;
    const q=Math.random();P.push({x:x0+x,y:y0+y,s:st,t:SPAN*(.62*(x0+x)/w+.38*Math.random()),r:st*(.3+q*q*.75),v:.55+Math.random()*.7,a:Math.random()*6.3,w:3+Math.random()*7})}});
@@ -329,7 +335,7 @@ const prep=()=>{const w=el.clientWidth,h=tx.offsetHeight,o=el.getBoundingClientR
 const draw=t=>{const w=cv.width/px,h=cv.height/px;
  ig.globalCompositeOperation='destination-out';
  for(const p of P){const a=t-p.t;if(a>0&&!p.e){const k=Math.min(1,a/260);ig.beginPath();ig.arc(p.x,p.y,p.s*1.9*k,0,7);ig.fill();if(k==1)p.e=1}}
- g.clearRect(0,0,w,h);g.globalAlpha=Math.max(0,Math.min(1,(SPAN+250-t)/300));g.drawImage(ink,0,0,w,h);g.lineWidth=1.1;g.strokeStyle='#fff8ee';g.fillStyle='rgba(255,248,238,.3)';
+ g.clearRect(0,0,w,h);g.globalAlpha=Math.max(0,Math.min(1,(SPAN+250-t)/300));{const A=Math.min(1,t/400)*2.4,sw=6;for(let x=0;x<w;x+=sw)g.drawImage(ink,x*px,0,sw*px,h*px,x,Math.sin(x*.035-t*.0042)*A,sw,h)}g.lineWidth=1.1;g.strokeStyle='#fff8ee';g.fillStyle='rgba(255,248,238,.3)';
  for(const p of P){const a=t-p.t;if(a<=0)continue;const u=a/1000,y=p.y-(26*u+150*u*u)*p.v,al=Math.min(1,a/180)*Math.max(0,1-Math.max(0,u-1.1)/.8);if(al<=0||y<surf)continue;
   const rr=p.r*Math.min(1.25,.5+u*1.1),x=p.x+Math.sin(p.a+u*4)*p.w*Math.min(1,u);g.globalAlpha=al;g.beginPath();g.arc(x,y,rr,0,7);g.fill();g.stroke()}
  g.globalAlpha=1};
