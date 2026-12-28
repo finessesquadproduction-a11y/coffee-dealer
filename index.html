@@ -300,9 +300,12 @@ html,body{background:#2a1a12!important}
 [data-bar=coffee] #intro .snd{background:#fff0d8;color:#5c2d18}
 #intro .foam{position:absolute;left:-60px;right:-60px;top:-34px;height:132px;background-size:640px 132px;animation:inFoam 5s ease-in-out infinite alternate;will-change:transform}
 #intro .foam+.foam{top:-42px;opacity:.9;animation-duration:3.7s;animation-direction:alternate-reverse;z-index:-1;background-position:210px 0}
+/* пузырёк растёт, чуть всплывает и лопается */
+#intro .fb{position:absolute;border-radius:50%;opacity:0;background:radial-gradient(circle at 34% 30%,#fff 0 16%,rgba(255,250,238,.75) 34%,rgba(246,222,186,.55));box-shadow:0 0 0 .8px rgba(178,122,74,.5);animation:inFb 2.6s ease-out infinite;will-change:transform,opacity}
+@keyframes inFb{0%{transform:translate3d(0,5px,0) scale(.1);opacity:0}16%{opacity:.95}80%{transform:translate3d(1px,-3px,0) scale(1);opacity:.95}90%{transform:translate3d(1px,-4px,0) scale(1.28);opacity:.5}100%{transform:translate3d(1px,-4px,0) scale(1.45);opacity:0}}
 #intro .stm{position:absolute;left:0;right:0;bottom:calc(100% + 6px);height:230px;pointer-events:none}
 #intro .stm i{position:absolute;bottom:-30px;width:120px;height:220px;margin-left:-60px;background-size:100% 100%;opacity:0;animation:inSteam 3.4s linear infinite}
-@keyframes inFoam{from{transform:translate3d(-26px,-2px,0) rotate(-.35deg)}to{transform:translate3d(26px,3px,0) rotate(.35deg)}}
+@keyframes inFoam{from{transform:translate3d(-26px,-2px,0) rotate(-.35deg) scaleY(.97)}to{transform:translate3d(26px,3px,0) rotate(.35deg) scaleY(1.05)}}
 @keyframes inSteam{0%{transform:translate3d(0,50px,0) scale(.75,.6);opacity:0}25%{opacity:.85}60%{opacity:.5}100%{transform:translate3d(14px,-80px,0) scale(1.35,1.15);opacity:0}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
@@ -368,7 +371,7 @@ if(VAR==='cocktail'){
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove();base.remove()}else{
 history.scrollRestoration='manual';scrollTo(0,0);
 // длина напитка = длина страницы
-const fit=()=>{if(!el.isConnected)return;const h=Math.max(document.documentElement.offsetHeight,innerHeight);el.style.setProperty('--P',h+'px');base.style.height=h+'px';el.style.setProperty('--D',`max(var(--H),${h}px)`);straw();level()};addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);addEventListener('resize',fit);
+const fit=()=>{if(!el.isConnected)return;const h=Math.max(document.documentElement.offsetHeight,innerHeight);el.style.setProperty('--P',h+'px');base.style.height=h+'px';el.style.setProperty('--D',`max(var(--H),${h}px)`);straw();level();sink()};addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);addEventListener('resize',fit);
 tx.setAttribute('role','img');tx.setAttribute('aria-label','Выездной бар на ваше мероприятие');
 tx.querySelectorAll('i').forEach(l=>{l.innerHTML=[...l.textContent].map(c=>`<u>${c==' '?'&nbsp;':c}</u>`).join('')});
 // трубочка рисуется под размер экрана и доходит до самого низа страницы
@@ -420,6 +423,8 @@ const F=window.FOAM||2,sin=(X,n,p)=>Math.sin(X/W*6.2832*n+p),wave=(y,am,p)=>X=>y
   C.forEach(([X,Y,r],i)=>dot(X,Y,r,(X,Y,r)=>{x.lineCap='round';x.strokeStyle='#e9c696';x.lineWidth=3;x.beginPath();x.arc(X,Y+3,r*.72,.35,1.75);x.stroke();x.strokeStyle='#fff';x.lineWidth=3.4;x.beginPath();x.arc(X,Y,r*.68,3.6,4.6);x.stroke()}));
   [[40,82,6],[118,90,4],[176,78,8],[262,88,5],[330,80,7],[402,91,4],[468,79,6],[540,87,8],[604,80,4]].forEach(([X,Y,r])=>dot(X,Y,r+2,(X,Y)=>{x.fillStyle='#f3d6ab';x.strokeStyle='#b97f4c';x.lineWidth=1.6;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(X-r*.3,Y-r*.35,r*.28,0,7);x.fill()}))}
  const url=c.toDataURL();for(let i=0;i<2;i++){const d=document.createElement('div');d.className='foam';d.style.backgroundImage=`url(${url})`;lv.append(d)}
+ // мелкие пузырьки на пенке: надуваются и лопаются, каждый раз на новом месте
+ for(let n=innerWidth<900?34:84,i=0;i<n;i++){const b=document.createElement('b'),put=()=>{const s=3+R()**2*8;b.style.cssText+=`;left:${(R()*100).toFixed(1)}%;top:${(1+R()**1.5*44).toFixed(0)}px;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px`};b.className='fb';put();const d=1.7+R()*2.1;b.style.animationDuration=d+'s';b.style.animationDelay=-R()*d+'s';b.addEventListener('animationiteration',put);lv.append(b)}
  const st=document.createElement('div');st.className='stm';for(let n=0;n<7;n++){const[c,x]=mk(60,110),e=document.createElement('i'),a=R()*6;for(let k=0;k<70;k++){const u=k/70,X=30+Math.sin(a+u*5.2)*11*(.4+u),Y=104-u*98,r=6+u*9,g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(255,252,246,${.13*Math.sin(Math.PI*Math.min(1,u*1.05))})`);g.addColorStop(1,'rgba(255,252,246,0)');x.fillStyle=g;x.fillRect(X-r,Y-r,r*2,r*2)}
   e.style.cssText=`left:${7+n*14}%;background-image:url(${c.toDataURL()});animation-delay:${-n*1.27%3.4}s;animation-duration:${3+n%3*.5}s`;st.append(e)}lv.append(st)}
 // лёд и апельсин висят на своей глубине; уровень толкает верхние вниз, они упираются в нижние и дальше идут вместе
@@ -427,14 +432,24 @@ const F=window.FOAM||2,sin=(X,n,p)=>Math.sin(X/W*6.2832*n+p),wave=(y,am,p)=>X=>y
 if(window.VAR==='coffee'){box.querySelectorAll('.ice').forEach(n=>n.remove());box.firstElementChild.dataset.w=74}
 const kk=innerWidth>=900?1.4:1,its=[...box.children].map((n,i)=>{const d=n.dataset,w=(+d.w||104)*kk;if(d.w)n.style.width=n.style.height=w+'px';
  return{n,i,w,q:w*(d.w?.56:.5),hx:+d.x/100*box.clientWidth,hy:+d.y/100*box.clientHeight,r:+d.r,a:0}});its.forEach(p=>{p.x=p.hx;p.y=p.hy});
-let surf=0;const float=now=>{const W=box.clientWidth,u0=now/1000;surf=lv.getBoundingClientRect().top-el.getBoundingClientRect().top;
- for(const p of its){p.px=p.x;p.x+=(p.hx-p.x)*.02;p.y+=(p.hy-p.y)*.03}
- for(let n=0;n<6;n++){for(let i=0;i<its.length;i++)for(let j=i+1;j<its.length;j++){const a=its[i],b=its[j],m=a.q+b.q;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;if(d>=m)continue;
-   const f=(m-d)/d*.5;dx*=f;dy*=f;a.x-=dx;b.x+=dx;a.y-=dy;b.y+=dy}
-  for(const p of its){p.x=Math.min(W-p.q*.7,Math.max(p.q*.7,p.x));const top=surf+p.q*.45;if(p.y<top)p.y=top;
-   // лёд и апельсин ложатся на дно, а не уходят под край страницы
-   const low=el.clientHeight-p.q*1.02-6;if(p.y>low)p.y=low}}
- for(const p of its){p.a+=(p.x-p.px)*1.1;const u=u0+p.i*1.7;p.n.style.transform=`translate3d(${p.x-p.w/2+Math.sin(u*.9)*3}px,${p.y-p.w/2+Math.sin(u*1.7)*3}px,0) rotate(${p.r+p.a+Math.sin(u*1.2)*6}deg)`}};float(performance.now());
+// путь считаем заранее на всю заставку, сглаживаем и отдаём браузеру готовой анимацией:
+// она идёт в одном ритме с напитком и не зависит от того, успевает ли телефон считать кадры
+const bez=(x1,y1,x2,y2)=>x=>{let a=0,b=1,u=x;for(let n=0;n<22;n++){u=(a+b)/2;const v=3*u*(1-u)*(1-u)*x1+3*u*u*(1-u)*x2+u*u*u;v<x?a=u:b=u}return 3*u*(1-u)*(1-u)*y1+3*u*u*(1-u)*y2+u*u*u},e1=bez(.4,.08,.68,.74),e2=bez(.3,.24,.7,.7);
+let sinks=null;const sink=()=>{const W=box.clientWidth,H=lv.clientHeight,E=el.clientHeight,D=Math.max(H,E),s0=Math.max(118,box.clientHeight*.16),DT=1000/60,N=Math.ceil(9450/DT),TR=its.map(()=>[]);
+ for(const p of its){p.x=p.hx;p.y=p.hy;p.a=0}
+ for(let s=-60;s<=N;s++){const u=Math.max(0,(s*DT-650)/8800),y=u<.725?s0+(H+70-s0)*e1(u/.725):H+70+(D-H)*e2(Math.min(1,(u-.725)/.275));
+  for(const p of its){p.px=p.x;p.x+=(p.hx-p.x)*.02;p.y+=(p.hy-p.y)*.03}
+  for(let n=0;n<6;n++){for(let i=0;i<its.length;i++)for(let j=i+1;j<its.length;j++){const a=its[i],b=its[j],m=a.q+b.q;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;if(d>=m)continue;
+    const f=(m-d)/d*.5;dx*=f;dy*=f;a.x-=dx;b.x+=dx;a.y-=dy;b.y+=dy}
+   for(const p of its){p.x=Math.min(W-p.q*.7,Math.max(p.q*.7,p.x));const top=y+p.q*.45;if(p.y<top)p.y=top;
+    // лёд и апельсин ложатся на дно, а не уходят под край страницы
+    const low=E-p.q*1.02-6;if(p.y>low)p.y=low}}
+  its.forEach((p,i)=>{p.a+=(p.x-p.px)*1.1;if(s>=0)TR[i].push([p.x,p.y,p.a])})}
+ // скользящее среднее дважды: толчки и посадка на дно становятся мягкими
+ const soft=v=>{for(let k=0;k<2;k++){const R=11,o=[];for(let i=0;i<v.length;i++){let a=0;for(let j=-R;j<=R;j++)a+=v[Math.min(v.length-1,Math.max(0,i+j))];o.push(a/(2*R+1))}v=o}return v};
+ const K=its.map((p,i)=>{const[X,Y,A]=[0,1,2].map(c=>soft(TR[i].map(q=>q[c]))),F=[];for(let s=0;s<=N;s+=3){const u=s*DT/1000+p.i*1.7;F.push({transform:`translate3d(${(X[s]-p.w/2+Math.sin(u*.9)*3).toFixed(2)}px,${(Y[s]-p.w/2+Math.sin(u*1.7)*3).toFixed(2)}px,0) rotate(${(p.r+A[s]+Math.sin(u*1.2)*6).toFixed(2)}deg)`})}return F});
+ if(sinks)sinks.forEach((a,i)=>a.effect.setKeyframes(K[i]));else sinks=its.map((p,i)=>p.n.animate(K[i],{duration:N*DT,fill:'both'}))};sink();
+let surf=0;
 const T0=2650,SPAN=850,CT=64;let clock,cv,g,P=[],liq=null,R0=0,done=0,px=1,out=0,fast=0;
 const all=()=>el.getAnimations({subtree:true}),cl=v=>Math.max(0,Math.min(1,v)),ss=v=>{v=cl(v);return v*v*(3-2*v)};
 // Надпись из жидкого кофе: капли слетаются, сливаются в гладкие буквы, потом каждая становится пузырьком (WebGL2)
@@ -510,16 +525,16 @@ const draw=t=>{if(!liq){if(t>T0)tx.style.opacity=cl(1-(t-T0)/500);return}
 // капли собираем, когда загрузился шрифт
 let fr=0,made=0;tx.classList.add('cv');Promise.race([document.fonts?Promise.all([document.fonts.load('700 48px Jost','Выездной'),document.fonts.load('500 22px Jost','мероприятие')]):0,new Promise(r=>setTimeout(r,700))]).catch(()=>{}).then(()=>{fr=1});
 // под концом страницы, за кнопками Safari, виден фон сайта: красим его в цвет напитка у самого низа
-let dry=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=window.VAR==='coffee'?[[0,201,143,92,1],[.62,138,82,48,1],[1,90,48,26,1]]:[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,now=performance.now();
+let dry=0,fl=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=window.VAR==='coffee'?[[0,201,143,92,1],[.62,138,82,48,1],[1,90,48,26,1]]:[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,now=performance.now();
  // полоса Safari внизу бывает только одного цвета: держим в ней напиток, пока он виден на странице, и плавно гасим, когда он дошёл до дна
- if(y<=2&&!dry)dry=now;const f=dry?Math.max(0,1-(now-dry)/450):1,al=m(4)*f;box.style.opacity=f;
+ if(y<=2&&!dry)dry=now;if(!dry&&now-fl<120)return;fl=now;const f=dry?Math.max(0,1-(now-dry)/450):1,al=m(4)*f;if(f<1)box.style.opacity=f;
 
  cap.style.background=window.inBg=f>0?'rgb('+(window.VAR==='cocktail'?[232,98,147]:[42,26,18]).map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
-const tick=now=>{if(done)return;float(now);floor();
+const tick=now=>{if(done)return;surf=lv.getBoundingClientRect().top-el.getBoundingClientRect().top;floor();
  // напиток ушёл за нижний край экрана: вынимаем трубочку
  if(!out&&lv.getBoundingClientRect().top>innerHeight){if(ac&&!off&&ac.state==='running')slurp();out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');
   // остаток ниже экрана не виден, досливаем быстрее
-  flow.forEach(a=>a.playbackRate=2);rate()}
+  [...flow,...sinks].forEach(a=>a.playbackRate=2);rate()}
  clock=flow[0];const t=clock?+clock.currentTime||0:0;
  play(t);
  if(fr&&!made){made=1;R0=t;drops()}
