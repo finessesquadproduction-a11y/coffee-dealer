@@ -425,7 +425,7 @@ el.addEventListener('animationend',e=>{const n=e.animationName;if(n==='inPull'&&
 
 <div class="app" id="app">
 <div class="glow g1"></div><div class="glow g2"></div>
-<div class="hero" id="hero"><img class="ph" src="julia.jpg" alt=""><video src="julia.mp4" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
+<div class="hero" id="hero"><img class="ph" src="julia.jpg?2" alt=""><video src="julia.mp4?2" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
 <script>
 // Юля начинает двигаться сразу, ещё под заставкой. Если телефон не запускает видео без касания
 // (например, в режиме энергосбережения), кадры того же файла рисуем сами на холсте.
@@ -440,7 +440,7 @@ const parse=buf=>{const d=new DataView(buf),u=p=>d.getUint32(p),box={};
  const m=Math.min(...S.map(x=>x.ts));S.forEach(x=>x.ts-=m);
  return{S,len:T*1e6/scale,cfg,codec:'avc1.'+[...cfg.slice(1,4)].map(x=>x.toString(16).padStart(2,'0')).join('')}};
 const paint=async()=>{if(own||!window.VideoDecoder)return;own=1;let dec;try{
- const {S,len,cfg,codec}=parse(await(await fetch('julia.mp4')).arrayBuffer()),q=[],c=document.createElement('canvas');let g,fed=0,got=0,t0=0,last=0,dead=0;
+ const {S,len,cfg,codec}=parse(await(await fetch("julia.mp4?2")).arrayBuffer()),q=[],c=document.createElement('canvas');let g,fed=0,got=0,t0=0,last=0,dead=0;
  const stop=()=>{dead=1;own=c.isConnected?1:0};
  dec=new VideoDecoder({output:f=>{got++;q.push(f)},error:stop});dec.configure({codec,description:cfg});
  const step=now=>{if(dead)return;requestAnimationFrame(step);
