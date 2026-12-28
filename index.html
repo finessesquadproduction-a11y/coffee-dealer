@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#d9a582">
 <script>// две версии сайта для сравнения: ?bar=coffee и ?bar=cocktail
 {const v=new URLSearchParams(location.search).get("bar");window.VAR=v==="coffee"||v==="cocktail"?v:"";if(VAR)document.documentElement.dataset.bar=VAR}</script>
+<script>// проверка на телефоне: адрес с &check показывает на экране, почему не работает опыт с пальцем. Временно
+if(/check/.test(location.search)){const E=[];addEventListener('error',e=>E.push((e.message||'не загрузился файл')+(e.lineno?' строка '+e.lineno:'')),true);addEventListener('unhandledrejection',e=>E.push('обещание: '+(e.reason&&e.reason.message||e.reason)));
+ addEventListener('load',()=>{const d=document.createElement('pre'),q=m=>matchMedia(m).matches?'да':'нет';d.style.cssText='position:fixed;left:8px;right:8px;top:64px;z-index:999;margin:0;padding:12px;border-radius:14px;background:#fff;color:#111;font:14px/1.4 system-ui;white-space:pre-wrap;word-break:break-word;pointer-events:none';document.body.append(d);
+  setInterval(()=>{const g=window.__dbg,i=document.getElementById('intro');d.textContent='Проверка, проведи пальцем 2 раза\nАдрес: '+location.search+'\nЗаставка: '+(i?'есть '+i.className:'нет')+', режим пальца: '+(g?'да':'нет')+'\nКасаний: '+(g?g.down:'-')+', движений: '+(g?g.move:'-')+', ход: '+(g?g.to:'-')+', уровень: '+(g?g.y:'-')+'\nПрокрутка страницы: '+Math.round(scrollY)+'\nУменьшение движения: '+q('(prefers-reduced-motion:reduce)')+', горизонтально: '+q('(orientation:landscape)')+', мышь: '+q('(hover:hover) and (pointer:fine)')+'\nОшибки: '+([...E,g&&g.err].filter(Boolean).join('; ')||'нет')+'\n'+navigator.userAgent.replace(/^.*?\(/,'(')},300)})}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Выездной бар в Москве — кофе, коктейли, лимонады | Кофе Дилер</title>
@@ -148,7 +152,7 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 .done p{color:var(--mute);margin:6px 0 14px}
 .done .go{width:100%;margin-bottom:8px}
 .note{position:absolute;top:56px;right:12px;z-index:3;font-size:11px;color:rgba(29,20,16,.7);background:rgba(255,248,240,.5);padding:2px 8px;border-radius:8px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(#intro,#intro *){animation:none!important;transition:none!important}}
 /* окно средней ширины: снизу под блоком такой же воздух, как сверху над картинкой */
 @media(min-width:520px){html,body{background:#2a1a12}.app{border-radius:36px;margin-top:20px;min-height:calc(100svh - 40px);padding-top:clamp(150px,calc(100svh - 390px),307px);box-shadow:0 8px 22px -8px rgba(0,0,0,.28)}}
 .gal{position:relative;background:#2a1a12;max-width:none;margin:0 auto;padding:24px 0 calc(6px + env(safe-area-inset-bottom));color:#fbefe2}
@@ -377,7 +381,8 @@ if(VAR==='cocktail'){
 <script>
 {const el=document.getElementById('intro'),base=document.getElementById('introB'),cap=document.getElementById('introC'),tx=el.querySelector('.tx');
 // «Уменьшение движения» в настройках телефона: напиток с надписью стоит неподвижно и плавно растворяется
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;{
+// в опыте с пальцем человек двигает напиток сам, поэтому там эта настройка не мешает
+const byHand=/scroll/.test(location.search+location.hash),calm=matchMedia('(prefers-reduced-motion:reduce)').matches&&!byHand;{
 history.scrollRestoration='manual';scrollTo(0,0);
 // длина напитка = длина страницы
 const fit=()=>{if(!el.isConnected)return;const h=Math.max(document.documentElement.offsetHeight,innerHeight);el.style.setProperty('--P',h+'px');base.style.height=h+'px';el.style.setProperty('--D',`max(var(--H),${h}px)`);straw();level();sink()};addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);addEventListener('resize',fit);
@@ -465,7 +470,7 @@ let sinks=null;const sink=()=>{const W=box.clientWidth,H=lv.clientHeight,E=el.cl
 let surf=0;
 // опыт, адрес с &scroll, только телефон в руках вертикально: напиток не убывает сам, его выпивают пальцем.
 // палец вверх: пьём, палец вниз: наливается обратно. Страница под напитком в это время не листается
-const SC=new URLSearchParams(location.search).has('scroll')&&!wq.matches&&!calm;let scr=null;
+const SC=byHand&&!wq.matches;let scr=null;
 const T0=2650,SPAN=850,CT=64;let clock,cv,g,P=[],liq=null,R0=0,done=0,px=1,out=0,fast=0;
 const all=()=>el.getAnimations({subtree:true}),cl=v=>Math.max(0,Math.min(1,v)),ss=v=>{v=cl(v);return v*v*(3-2*v)};
 // Надпись из жидкого кофе: капли слетаются, сливаются в гладкие буквы, потом каждая становится пузырьком (WebGL2)
@@ -558,12 +563,13 @@ const tick=now=>{if(done)return;surf=lv.getBoundingClientRect().top-el.getBoundi
  requestAnimationFrame(tick)};
 if(SC){el.style.animation='none';el.style.pointerEvents='auto';el.style.touchAction='none';
  const mv=[...flow,...sinks],css=n=>all().filter(a=>a.animationName&&a.animationName.startsWith(n)),dots=css('inFlow'),first=[...css('inFill'),...css('inShow')];
- mv.forEach(a=>a.pause());first.forEach(a=>a.pause());dots.forEach(a=>{a.currentTime=1e6;a.playbackRate=0});
+ const soft=f=>{try{f()}catch(e){dbg.err=e.message}},dbg=window.__dbg={down:0,move:0,err:''}; // украшения не должны мешать самому напитку
+ mv.forEach(a=>a.pause());soft(()=>{first.forEach(a=>a.pause());dots.forEach(a=>{a.currentTime=1e6;a.playbackRate=0})});
  // лёд, апельсин и зерно покачиваются, пока напиток стоит
- its.forEach((p,i)=>p.n.animate([{translate:'-3px -4px'},{translate:'3px 4px'}],{duration:1700+i*260,iterations:Infinity,direction:'alternate',easing:'ease-in-out'}));
+ soft(()=>its.forEach((p,i)=>p.n.animate([{translate:'-3px -4px'},{translate:'3px 4px'}],{duration:1700+i*260,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})));
  let to=0,cur=0,v=0,y0=null,last=0,t0=0,begun=0;const L=innerHeight*1.2,cap01=(x,m)=>Math.max(0,Math.min(m,x)),
   inv=q=>{let a=0,b=1;for(let n=0;n<20;n++){const m=(a+b)/2;e1(m)<q?a=m:b=m}return(a+b)/2};
- const down=e=>{y0=e.touches[0].clientY;v=0;last=e.timeStamp},move=e=>{if(!scr)return;e.preventDefault();if(y0===null)return;const y=e.touches[0].clientY,d=y0-y,dt=Math.max(1,e.timeStamp-last);y0=y;last=e.timeStamp;to=cap01(to+d,L);v=v*.6+d/dt*.4},
+ const down=e=>{dbg.down++;y0=e.touches[0].clientY;v=0;last=e.timeStamp},move=e=>{if(!scr)return;dbg.move++;e.preventDefault();if(y0===null)return;const y=e.touches[0].clientY,d=y0-y,dt=Math.max(1,e.timeStamp-last);y0=y;last=e.timeStamp;to=cap01(to+d,L);v=v*.6+d/dt*.4},
   up=e=>{y0=null;if(e.timeStamp-last>80)v=0};
  addEventListener('touchstart',down,{passive:true});addEventListener('touchmove',move,{passive:false});addEventListener('touchend',up,{passive:true});addEventListener('touchcancel',up,{passive:true});
  let pt=0;scr=now=>{const dt=Math.min(50,now-(pt||now));pt=now;t0=t0||now;
@@ -572,12 +578,13 @@ if(SC){el.style.animation='none';el.style.pointerEvents='auto';el.style.touchAct
   const was=cur;cur+=(to-cur)*(1-Math.exp(-dt/65));if(to>=L&&L-cur<1.5)cur=L;
   const H=lv.clientHeight,s0=start(),y=s0+cur/L*(innerHeight+34-s0),tm=LD+inv((y-s0)/(H+70-s0))*.725*8800;mv.forEach(a=>{a.currentTime=tm});
   // точки в трубочке бегут туда, куда течёт напиток
-  const sp=dt?(cur-was)/dt:0,k=Math.abs(sp)<.02?0:Math.max(-3,Math.min(3,sp*3));dots.forEach(a=>{a.playbackRate=k});if(!begun&&sp>.02){begun=1;first.forEach(a=>a.play())}
+  const sp=dt?(cur-was)/dt:0,k=Math.abs(sp)<.02?0:Math.max(-3,Math.min(3,sp*3));soft(()=>dots.forEach(a=>{a.playbackRate=k}));if(!begun&&sp>.02){begun=1;soft(()=>first.forEach(a=>a.play()))}
+  dbg.y=Math.round(y);dbg.to=Math.round(to);
   if(fr&&!made){made=1;R0=0;t0=now;drops();if(tcv)tcv.top=parseFloat(tcv.style.top)}
   if(made&&liq){const f=Math.min(1.4,(now-t0)/1000),a=(y-tcv.top+130)/470;draw((a<=0?f:T0/1000-.28+Math.min(1,a)*3.05)*1000,now/1000);tcv.style.clipPath=`inset(${Math.max(0,y-tcv.top)}px 0 0)`}
   else if(made)tx.style.opacity=cl(1-(y-innerHeight*.45)/120);
   if(cur>=L){ // допили: дальше всё идёт само, страница снова листается
-   scr=null;el.style.pointerEvents='none';dots.forEach(a=>{a.playbackRate=1});if(tcv){tcv.remove();cv.remove()}made=1;P=[];mv.forEach(a=>a.play());for(const[n,h]of[['touchstart',down],['touchmove',move],['touchend',up],['touchcancel',up]])removeEventListener(n,h)}}}
+   scr=null;el.style.pointerEvents='none';soft(()=>dots.forEach(a=>{a.playbackRate=1}));if(tcv){tcv.remove();cv.remove()}made=1;P=[];setTimeout(bye,4500);mv.forEach(a=>a.play());for(const[n,h]of[['touchstart',down],['touchmove',move],['touchend',up],['touchcancel',up]])removeEventListener(n,h)}}}
 if(calm){el.classList.add('calm');all().forEach(a=>{a.pause();a.currentTime=[...flow,...sinks].includes(a)?0:1500});
  const show=()=>{if(done)return;if(!fr){requestAnimationFrame(show);return}surf=lv.getBoundingClientRect().top-el.getBoundingClientRect().top;floor();R0=700;drops();if(liq)liq.draw(1.4);
   const o={duration:900,delay:2300,fill:'both',easing:'ease-in-out'};[el,cap].forEach(n=>n.animate([{opacity:1},{opacity:0}],o).onfinish=bye)};requestAnimationFrame(show)}
