@@ -37,7 +37,7 @@ body{margin:0;font:16px/1.45 Jost,system-ui,sans-serif;color:var(--ink);overflow
 .hero{position:absolute;top:env(safe-area-inset-top);left:-4%;width:108%;margin-top:-3%;will-change:transform;transition:transform .25s ease-out}
 :is(.hero video,.hero canvas){position:absolute;inset:0;opacity:0;transition:opacity .3s}:is(.hero video,.hero canvas).on{opacity:1}.hero img.ph{transition:opacity .3s .3s}.hero.vid img.ph{opacity:0}
 .hero img,:is(.hero video,.hero canvas){display:block;aspect-ratio:720/960;object-fit:cover;pointer-events:none;width:100%;height:auto;-webkit-mask:linear-gradient(#000 58%,rgba(0,0,0,.6) 72%,transparent 90%);mask:linear-gradient(#000 58%,rgba(0,0,0,.6) 72%,transparent 90%)}
-.steam{position:absolute;left:16%;top:calc(67% - 58px);width:40px;height:60px;pointer-events:none}
+.steam{position:absolute;left:12%;top:calc(74% - 60px);width:40px;height:60px;pointer-events:none}
 .steam i{position:absolute;bottom:0;width:8px;height:30px;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(4px);animation:st 2.6s ease-in infinite;opacity:0}
 .steam i:nth-child(2){left:14px;animation-delay:.9s}.steam i:nth-child(3){left:26px;animation-delay:1.7s}
 .anim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -195,7 +195,7 @@ button,.go,.chip,.bar{touch-action:manipulation}.go:focus-visible{outline:2px so
 @media (min-width:900px) and (min-height:620px){
 html,body{background:#2a1a12!important}
 .app{max-width:1214px;margin:24px auto 0;height:820px;min-height:0;padding:28px 48px;justify-content:center;border-radius:36px;box-shadow:0 8px 22px -8px rgba(0,0,0,.28);background:linear-gradient(135deg,#4a3224,#2e1e15)}
-.hero{left:48px;top:48px;width:543px;height:724px;margin:0;transform:none!important;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(20,10,5,.45)}.hero img,:is(.hero video,.hero canvas){width:114%!important;height:100%!important;max-width:none;left:-7%!important;right:auto!important;object-fit:cover;object-position:50% 40%;position:absolute!important;top:0!important}.glow{display:none}.hero .steam{display:none}
+.hero{left:48px;top:48px;width:543px;height:724px;margin:0;transform:none!important;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(20,10,5,.45)}.hero img,:is(.hero video,.hero canvas){width:100%!important;height:100%!important;max-width:none;left:0!important;right:auto!important;object-fit:cover;object-position:50% 40%;position:absolute!important;top:0!important}.glow{display:none}.hero .steam{display:none}
 .hero img,:is(.hero video,.hero canvas){-webkit-mask:none;mask:none}
 .card{width:543px;min-height:724px;margin-left:auto;transform:none!important;overflow:visible;display:flex;flex-direction:column;justify-content:center;border-radius:28px;padding:22px 28px}.card{background:linear-gradient(165deg,#fbe7c8 0%,#f2cfa2 50%,#e6b47f 100%);border-color:rgba(255,240,220,.9);box-shadow:0 30px 70px rgba(20,8,2,.55),inset 0 1px 0 rgba(255,255,255,.8)}
 .vp{height:auto!important;overflow:visible}
@@ -298,10 +298,10 @@ html:not([data-bar=coffee]) #intro .in{-webkit-mask:linear-gradient(transparent,
 #intro.calm .in{background:linear-gradient(#ffb469,#fc9150 calc(var(--H)*.62),#dd5140 var(--H));-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (orientation:landscape),(hover:hover) and (pointer:fine){#intro{--s0:0px}#intro .tx{top:0;height:100vh;height:100svh;padding:24px}}
 @media (orientation:landscape) and (max-height:500px){#intro p{font-size:58px}#intro .sub{font-size:22px}}
-[data-bar=coffee] #intro .in{background:linear-gradient(#c98f5c,#a4683c calc(var(--H)*.3),#8a5230 calc(var(--H)*.62),#5a301a var(--H));-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-bar=coffee] #intro .in{background:linear-gradient(#d9ab7c,#bb8651 calc(var(--H)*.3),#a26c40 calc(var(--H)*.62),#77482a var(--H));-webkit-backdrop-filter:none;backdrop-filter:none}
 [data-bar=coffee] #intro :is(.wv,.ice,.cit),#intro .bean{display:none}
 [data-bar=coffee] #intro .bean{display:inline}
-[data-bar=coffee] #intro .fix .st{opacity:.24}
+[data-bar=coffee] #intro .fix .st{opacity:.34}
 [data-bar=coffee] #intro .bb{background:rgba(255,236,208,.12);box-shadow:inset 0 0 0 1.2px rgba(255,236,208,.4)}
 [data-bar=coffee] #intro .snd{background:#fff0d8;color:#5c2d18}
 #intro .foam{position:absolute;left:-60px;right:-60px;top:-34px;height:132px;background-size:640px 132px;animation:inFoam 5s ease-in-out infinite alternate;will-change:transform}
@@ -315,10 +315,10 @@ html:not([data-bar=coffee]) #intro .in{-webkit-mask:linear-gradient(transparent,
 /* пена упирается в потолок: её неровный верх выше экрана, и она не пружинит */
 #intro.pour .foam{animation:none;top:-46px}#intro.pour .foam+.foam{top:-54px}[data-bar=coffee] #intro.pour .veil{height:86px}
 #intro.pour .in{background:linear-gradient(rgba(255,150,52,.7),rgba(253,134,60,.86) calc(var(--H)*.32),#f27544 calc(var(--H)*.56),#d9472f var(--H))}
-[data-bar=coffee] #intro.pour .in{background:linear-gradient(#c98f5c,#a4683c calc(var(--H)*.3),#8a5230 calc(var(--H)*.62),#5a301a var(--H))}
+[data-bar=coffee] #intro.pour .in{background:linear-gradient(#d9ab7c,#bb8651 calc(var(--H)*.3),#a26c40 calc(var(--H)*.62),#77482a var(--H))}
 /* у самого верха ровный цвет, как у полосы айфона над страницей */
 #intro.pour .lv::after{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(#ffa65c,rgba(255,166,92,0))}
-[data-bar=coffee] #intro.pour .lv::after{height:46px;background:linear-gradient(#fbecd3,rgba(251,236,211,0))}
+[data-bar=coffee] #intro.pour .lv::after{height:46px;background:linear-gradient(#fff7e9,rgba(255,247,233,0))}
 @media (min-width:900px){#intro.pour .lv::after{display:none}}
 .top{transition:opacity .4s}.poured .top{z-index:0;pointer-events:none}
 @media (min-width:520px){.poured .card{box-shadow:0 8px 22px -6px rgba(60,20,8,.4)}}
@@ -433,7 +433,7 @@ const straw=()=>{const W=el.clientWidth,H=lv.clientHeight,D=deep(),h=box.clientH
  p=(w,c,more='')=>`<path d="${path}" stroke-width="${w*k}" stroke="${c}" ${more}/>`,
  // мягкие волны света: один плавный переход цвета, который повторяется каждые 150 точек и едет вверх.
  // на телефоне он идёт наискосок, чтобы волны так же бежали и по изгибу
- C=window.VAR==='coffee'?[[98,53,28],[172,121,78]]:[[222,93,43],[252,167,96]],
+ C=window.VAR==='coffee'?[[110,64,35],[186,137,92]]:[[222,93,43],[252,167,96]],
  grad=`<linearGradient id="inG" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="${wq.matches?0:75}" y2="${wq.matches?-150:-75}">`+Array.from({length:25},(_,i)=>`<stop offset="${(i/24).toFixed(4)}" stop-color="rgb(${C[0].map((a,n)=>Math.round(a+(C[1][n]-a)*(.5-.5*Math.cos(i/12*Math.PI)))).join()})"/>`).join('')+'</linearGradient>';
  el.querySelectorAll('.st').forEach((n,i)=>{
   // уже нарисована: меняем только длину, чтобы анимация не началась заново
@@ -455,7 +455,7 @@ if(window.VAR==='coffee'){const W=640,H=132,q=2,mk=(w,h)=>{const c=document.crea
  // круг у края повторяем с другой стороны, чтобы узор шёл без шва
  dot=(X,Y,r,f)=>{for(const k of[-W,0,W])if(X+k>-r&&X+k<W+r)f(X+k,Y,r)},ball=(X,Y,r)=>{const g=x.createRadialGradient(X-r*.3,Y-r*.4,r*.1,X,Y,r);g.addColorStop(0,'#fffaf0');g.addColorStop(.6,'#fbecd2');g.addColorStop(1,'#eccfa6');x.fillStyle=g;x.beginPath();x.arc(X,Y,r,0,7);x.fill()};
 const F=window.FOAM||2,sin=(X,n,p)=>Math.sin(X/W*6.2832*n+p),wave=(y,am,p)=>X=>y+sin(X,2,p)*am+sin(X,5,p*2.3)*am*.45,
-  band=(f0,f1,col)=>{x.beginPath();for(let X=0;X<=W;X+=4)x.lineTo(X,f0(X));for(let X=W;X>=0;X-=4)x.lineTo(X,f1(X));x.closePath();x.fillStyle=col;x.fill()};
+  band=(f0,f1,col)=>{x.beginPath();for(let X=-40;X<=W+40;X+=4)x.lineTo(X,f0(X));for(let X=W+40;X>=-40;X-=4)x.lineTo(X,f1(X));x.closePath();x.fillStyle=col;x.fill()};
  if(F===1){
  // пышный верх и неровный низ
  for(let i=0;i<30;i++)dot(i*W/30+R()*8,34+R()*7,15+R()*10,ball);
@@ -465,9 +465,11 @@ const F=window.FOAM||2,sin=(X,n,p)=>Math.sin(X/W*6.2832*n+p),wave=(y,am,p)=>X=>y
  x.globalAlpha=1;for(let i=0;i<150;i++)dot(R()*W,20+R()**1.6*34,.5+R()*.9,(X,Y,r)=>{x.fillStyle='rgba(125,68,34,.6)';x.beginPath();x.arc(X,Y,r,0,7);x.fill()});
  }
  if(F===2){ // гладкая микропена: ровный глянцевый слой, снизу кофе расходится мраморными разводами
-  const top=wave(30,2.6,.4),g=x.createLinearGradient(0,26,0,H);g.addColorStop(0,'#fff8ea');g.addColorStop(.3,'#fbecd3');g.addColorStop(.6,'#f0d3a9');g.addColorStop(.82,'rgba(222,176,124,.8)');g.addColorStop(1,'rgba(201,143,92,0)');band(top,()=>H,g);
-  if('filter'in x)x.filter='blur(1.6px)';[[66,5,1,10,'rgba(214,160,106,.55)'],[78,7,2.6,7,'rgba(255,243,222,.75)'],[88,8,4.1,12,'rgba(190,128,78,.5)'],[100,8,5.2,6,'rgba(250,226,190,.6)'],[110,7,.7,8,'rgba(232,192,142,.45)']].forEach(([y,am,p,th,col])=>{const f=wave(y,am,p);band(f,X=>f(X)+th*(.55+.45*sin(X,3,p*1.7)),col)});if('filter'in x)x.filter='none';
-  for(let i=0;i<260;i++)dot(R()*W,31+R()**2*50,.4+R()**4*1.7,(X,Y,r)=>{x.strokeStyle='rgba(196,146,96,.35)';x.lineWidth=.6;x.beginPath();x.arc(X,Y,r,0,7);x.stroke()});
+  const top=wave(30,2.6,.4),g=x.createLinearGradient(0,26,0,H);g.addColorStop(0,'#fffefa');g.addColorStop(.4,'#fff9ee');g.addColorStop(.72,'#fbeed8');g.addColorStop(1,'#f3dcba');
+  // низ пенки неровный: сначала мягкая тень молока, потом сама пенка с читаемым краем
+  const low=wave(103,5,2.2);if('filter'in x)x.filter='blur(5px)';band(top,X=>low(X)+11,'rgba(244,221,188,.8)');if('filter'in x)x.filter='blur(.8px)';band(top,low,g);
+  if('filter'in x)x.filter='blur(1.6px)';[[70,5,1,7,'rgba(226,184,136,.5)'],[80,6,2.6,7,'rgba(255,255,250,.9)'],[89,6,4.1,6,'rgba(218,172,122,.45)'],[96,5,2.2,5,'rgba(255,252,242,.85)']].forEach(([y,am,p,th,col])=>{const f=wave(y,am,p);band(f,X=>f(X)+th*(.55+.45*sin(X,3,p*1.7)),col)});if('filter'in x)x.filter='none';
+  for(let i=0;i<420;i++)dot(R()*W,32+R()**1.5*62,.5+R()**4*2.6,(X,Y,r)=>{x.strokeStyle='rgba(190,138,88,.5)';x.lineWidth=.6;x.beginPath();x.arc(X,Y,r,0,7);x.stroke()});
   band(X=>top(X)+1.6,X=>top(X)+4.2+sin(X,4,1)*1,'rgba(255,255,255,.85)');x.lineWidth=1;x.strokeStyle='rgba(176,118,70,.5)';x.beginPath();for(let X=0;X<=W;X+=4)x.lineTo(X,top(X));x.stroke()}
  if(F===3){ // рисованная: облачка с контуром, как на картинке с Юлей
   const C=[];for(let X=0,i=0;X<W-12;i++){const r=[25,18,30,21,27,16][i%6];C.push([X+r*.6,46-r*.12,r]);X+=r*1.13}
@@ -587,7 +589,7 @@ const draw=(t,w)=>{if(!liq){if(t>T0)tx.style.opacity=cl(1-(t-T0)/500);return}
 // капли собираем, когда загрузился шрифт
 let fr=0,made=0;tx.classList.add('cv');Promise.race([document.fonts?Promise.all([document.fonts.load('700 48px Jost','Выездной'),document.fonts.load('500 22px Jost','мероприятие')]):0,new Promise(r=>setTimeout(r,700))]).catch(()=>{}).then(()=>{fr=1});
 // под концом страницы, за кнопками Safari, виден фон сайта: красим его в цвет напитка у самого низа
-let dry=0,fl=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=window.VAR==='coffee'?[[0,201,143,92,1],[.62,138,82,48,1],[1,90,48,26,1]]:[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,now=performance.now();
+let dry=0,fl=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=window.VAR==='coffee'?[[0,217,171,124,1],[.62,162,108,64,1],[1,119,72,42,1]]:[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,now=performance.now();
  // полоса Safari внизу бывает только одного цвета: держим в ней напиток, пока он виден на странице, и плавно гасим, когда он дошёл до дна
  if(y<=2&&!dry)dry=now;if(!dry&&now-fl<120)return;fl=now;const f=dry?Math.max(0,1-(now-dry)/450):1,al=m(4)*f;if(f<1)box.style.opacity=f;
 
@@ -708,7 +710,7 @@ let pour=null,poured=0;window.__pour=on=>{on=!!on;if(on===!!poured)return;poured
 
 <div class="app" id="app">
 <div class="glow g1"></div><div class="glow g2"></div>
-<div class="hero" id="hero"><img class="ph" src="julia.jpg?2" alt=""><script>if(VAR==="cocktail")document.querySelector("#hero .ph").src="cocktail.jpg?2"</script><video src="julia.mp4?2" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><script>if(VAR==="cocktail")document.querySelector("#hero video").src="cocktail.mp4?2"</script><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
+<div class="hero" id="hero"><img class="ph" src="julia.jpg?3" alt=""><script>if(VAR==="cocktail")document.querySelector("#hero .ph").src="cocktail.jpg?2"</script><video src="julia.mp4?3" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><script>if(VAR==="cocktail")document.querySelector("#hero video").src="cocktail.mp4?2"</script><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
 <script>
 // Юля начинает двигаться сразу, ещё под заставкой. Если телефон не запускает видео без касания
 // (например, в режиме энергосбережения), кадры того же файла рисуем сами на холсте.
@@ -723,7 +725,7 @@ const parse=buf=>{const d=new DataView(buf),u=p=>d.getUint32(p),box={};
  const m=Math.min(...S.map(x=>x.ts));S.forEach(x=>x.ts-=m);
  return{S,len:T*1e6/scale,cfg,codec:'avc1.'+[...cfg.slice(1,4)].map(x=>x.toString(16).padStart(2,'0')).join('')}};
 let loading=0,kill=null;const paint=async()=>{if(own||!window.VideoDecoder)return;own=1;loading=1;let dec;try{
- const {S,len,cfg,codec}=parse(await(await fetch(window.VAR==="cocktail"?"cocktail.mp4?2":"julia.mp4?2")).arrayBuffer()),q=[],c=document.createElement('canvas');let g,fed=0,got=0,t0=0,last=0,dead=0;
+ const {S,len,cfg,codec}=parse(await(await fetch(window.VAR==="cocktail"?"cocktail.mp4?2":"julia.mp4?3")).arrayBuffer()),q=[],c=document.createElement('canvas');let g,fed=0,got=0,t0=0,last=0,dead=0;
  const stop=()=>{if(dead)return;dead=1;loading=0;own=c.isConnected?1:0;try{dec.close()}catch(e){}};kill=stop;
  dec=new VideoDecoder({output:f=>{got++;q.push(f)},error:stop});dec.configure({codec,description:cfg});
  const step=now=>{if(dead)return;requestAnimationFrame(step);
