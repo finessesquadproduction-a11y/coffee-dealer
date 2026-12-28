@@ -442,7 +442,7 @@ $('#f').addEventListener('submit',e=>{
  if(er.length)return;
  const b=$('#send');if(b.disabled)return;b.disabled=true;b.textContent='Отправляем…';
  const fd=$('#nodate').checked?'':$('#date').value;
- fetch('send.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#name').value.trim(),way:document.querySelector('[name=way]:checked').value,contact:$('#phone').value.trim(),date:fd,comment:$('#cmt').value.trim(),counts:cnt.map(Number),website:$('#website').value})})
+ fetch('/api/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#name').value.trim(),way:document.querySelector('[name=way]:checked').value,contact:$('#phone').value.trim(),date:fd,comment:$('#cmt').value.trim(),counts:cnt.map(Number),website:$('#website').value})})
  .then(r=>r.json()).then(r=>{if(!r.ok)throw 0;go(2)})
  .catch(()=>{$('#err').innerHTML='Не отправилось. Попробуйте ещё раз или напишите в <a href="https://instagram.com/coffeedealer.bar" style="color:inherit">Instagram</a>';$('#vp').style.height=document.querySelectorAll('.step')[1].offsetHeight+'px'})
  .finally(()=>{b.disabled=false;b.textContent='Отправить'});

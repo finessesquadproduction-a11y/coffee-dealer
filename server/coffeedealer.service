@@ -1,0 +1,19 @@
+[Unit]
+Description=Coffee Dealer requests
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=coffeedealer
+StateDirectoryMode=0700
+UMask=0077
+EnvironmentFile=-/etc/coffeedealer.env
+ExecStart=/usr/bin/python3 /opt/coffeedealer/app.py
+Restart=on-failure
+MemoryMax=80M
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
