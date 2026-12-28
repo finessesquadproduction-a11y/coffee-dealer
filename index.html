@@ -230,7 +230,7 @@ html,body{background:#2a1a12!important}
 <body>
 <!-- Заставка: сайт виден сквозь коктейль, коктейль выпивают через трубочку, трубочку вынимают -->
 <style>
-#intro{--H:calc(100vh + 140px);--H:calc(100lvh + 140px);--D:var(--H);--t1:7.4s;--s0:16vh;--s0:max(118px,16svh);position:absolute;left:0;right:0;top:0;height:var(--D);touch-action:pan-y;z-index:100;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:inHide 0s 9.5s both}
+#intro{--H:calc(100vh + 140px);--H:calc(100lvh + 140px);--D:var(--H);--t1:8.8s;--s0:16vh;--s0:max(118px,16svh);position:absolute;left:0;right:0;top:0;height:var(--P,var(--H));touch-action:pan-y;z-index:100;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:inHide 0s 12.5s both}
 #intro .lv,#intro .fix{position:absolute;left:0;right:0;top:0;height:var(--H);will-change:transform;animation:inDown var(--t1) both}
 #intro .fix{animation-name:inUp}
 /* напиток налит на всю длину страницы: её можно листать, пока он убывает */
@@ -267,8 +267,8 @@ html,body{background:#2a1a12!important}
 #intro .ice{position:absolute;left:0;top:0;border-radius:24%;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.14) 55%,rgba(255,255,255,.4));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);will-change:transform}
 #intro .or{position:absolute;left:0;top:0;width:104px;height:104px;will-change:transform}
 #intro .bb{position:absolute;top:var(--H);border-radius:50%;box-shadow:inset 0 0 0 1.3px rgba(255,255,255,.65);background:rgba(255,255,255,.18);animation:inBub 2.6s linear infinite}
-@keyframes inDown{0%{transform:translate3d(0,var(--s0),0);animation-timing-function:cubic-bezier(.4,.05,.65,.95)}89.2%{transform:translate3d(0,calc(var(--H) + 70px),0);animation-timing-function:ease-in}100%{transform:translate3d(0,calc(var(--D) + 70px),0)}}
-@keyframes inUp{0%{transform:translate3d(0,calc(0px - var(--s0)),0);animation-timing-function:cubic-bezier(.4,.05,.65,.95)}89.2%{transform:translate3d(0,calc(-70px - var(--H)),0);animation-timing-function:ease-in}100%{transform:translate3d(0,calc(-70px - var(--D)),0)}}
+@keyframes inDown{0%{transform:translate3d(0,var(--s0),0);animation-timing-function:cubic-bezier(.4,.08,.68,.74)}72.5%{transform:translate3d(0,calc(var(--H) + 70px),0);animation-timing-function:cubic-bezier(.3,.24,.7,.7)}100%{transform:translate3d(0,calc(var(--D) + 70px),0)}}
+@keyframes inUp{0%{transform:translate3d(0,calc(0px - var(--s0)),0);animation-timing-function:cubic-bezier(.4,.08,.68,.74)}72.5%{transform:translate3d(0,calc(-70px - var(--H)),0);animation-timing-function:cubic-bezier(.3,.24,.7,.7)}100%{transform:translate3d(0,calc(-70px - var(--D)),0)}}
 @keyframes inWave{to{transform:translate3d(-50%,0,0)}}
 @keyframes inText{from{transform:translateY(40px);opacity:0}}
 @keyframes inWig{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}
@@ -308,7 +308,7 @@ html,body{background:#2a1a12!important}
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)el.remove();else{
 history.scrollRestoration='manual';scrollTo(0,0);
 // длина напитка = длина страницы
-const fit=()=>{if(el.isConnected)el.style.setProperty('--D',`max(var(--H),${document.body.offsetHeight}px)`);straw()};addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);addEventListener('resize',fit);
+const fit=()=>{if(!el.isConnected)return;const h=Math.max(document.documentElement.offsetHeight,innerHeight);el.style.setProperty('--P',h+'px');el.style.setProperty('--D',`max(var(--H),${h}px)`);straw()};addEventListener('DOMContentLoaded',fit);addEventListener('load',fit);addEventListener('resize',fit);
 // каждая буква чуть покачивается, волной слева направо
 tx.setAttribute('role','img');tx.setAttribute('aria-label','Выездной бар на ваше мероприятие');
 tx.querySelectorAll('i').forEach((l,j)=>{l.innerHTML=[...l.textContent].map((c,i)=>`<u style="animation-delay:${-3+i*.17+j*.3}s">${c==' '?'&nbsp;':c}</u>`).join('')});
@@ -358,12 +358,14 @@ const draw=t=>{const vs=lv.getBoundingClientRect().top-CT,w=cv.width/px,h=cv.hei
 const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,al=m(4)*Math.min(1,Math.max(0,y/40));
  window.inBg=y>0?'rgb('+[42,26,18].map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
 // ниже калькулятора сайт тёмный: граница едет по надписи вместе с ним, под ней буквы светлые, над ней кофейные
-const lines=[...tx.querySelectorAll('i')];let edge=0;const shade=()=>{const c=document.getElementById('card');if(!c||innerWidth>=900)return;const e=c.getBoundingClientRect().bottom+8;if(e===edge&&clock&&clock.currentTime>900)return;edge=e;
+const lines=[...tx.querySelectorAll('i')];let edge=0;const shade=()=>{const c=document.getElementById('card');if(!c)return;const e=c.getBoundingClientRect().bottom+8;if(e===edge&&clock&&clock.currentTime>900)return;edge=e;
  for(const l of lines)l.style.setProperty('--b',e-l.getBoundingClientRect().top+'px')};
 const tick=now=>{if(done)return;float(now);floor();
  if(!P)shade();
  // напиток ушёл за нижний край экрана: вынимаем трубочку
- if(!out&&lv.getBoundingClientRect().top>innerHeight){out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');rate()}
+ if(!out&&lv.getBoundingClientRect().top>innerHeight){out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');
+  // остаток ниже экрана не виден, досливаем быстрее
+  all().forEach(a=>{if(a.animationName==='inDown'||a.animationName==='inUp')a.playbackRate=2});rate()}
  clock=clock||all().find(a=>a.animationName==='inDown');const t=clock?+clock.currentTime||0:0;
  if(t>=T0){if(!P){prep();tx.style.visibility='hidden'}if(t<T0+SPAN+2100)draw(t-T0);else if(cv.isConnected)cv.remove()}
  requestAnimationFrame(tick)};requestAnimationFrame(tick);
@@ -702,7 +704,7 @@ lb.addEventListener('click',e=>{if(mv<8&&!e.target.closest('.ph,.lbx'))close()})
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')slide(1);if(e.key=='ArrowLeft')slide(-1)});
 }
 
-{const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='',cb='';const A=[176,125,92],B=[42,26,18],mix=()=>{const ap=document.querySelector('.app'),hh=Math.max(200,(ap?ap.offsetHeight:innerHeight)*.75),t=Math.min(1,Math.max(0,scrollY/hh)),e=t*t*(3-2*t);return'rgb('+A.map((a,i)=>Math.round(a+(B[i]-a)*e)).join(',')+')'};const tint=window.tint=()=>{const c=((document.getElementById('lb').classList.contains('on')||document.getElementById('rvo').classList.contains('on'))?'#1e120c':innerWidth<520?(scrollY>Math.max(200,(document.documentElement.scrollHeight-innerHeight)/2)?D:L):mix());if(c!=cur){cur=c;document.body.style.background=c;m&&m.setAttribute('content',c)}const b=c==D&&window.inBg||c;if(b!=cb){cb=b;document.documentElement.style.background=b}};addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);tint()}
+{const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='',cb='';const A=[176,125,92],B=[42,26,18],mix=()=>{const ap=document.querySelector('.app'),hh=Math.max(200,(ap?ap.offsetHeight:innerHeight)*.75),t=Math.min(1,Math.max(0,scrollY/hh)),e=t*t*(3-2*t);return'rgb('+A.map((a,i)=>Math.round(a+(B[i]-a)*e)).join(',')+')'};const tint=window.tint=()=>{const c=((document.getElementById('lb').classList.contains('on')||document.getElementById('rvo').classList.contains('on'))?'#1e120c':innerWidth<520?(scrollY>Math.max(200,(document.documentElement.scrollHeight-innerHeight)/2)?D:L):mix());if(c!=cur){cur=c;document.body.style.background=c;m&&m.setAttribute('content',c)}const b=c!='#1e120c'&&scrollY>Math.max(1,(document.documentElement.scrollHeight-innerHeight)/2)&&window.inBg||c;if(b!=cb){cb=b;document.documentElement.style.background=b}};addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);tint()}
 
 {const vv=window.visualViewport;if(vv){let t=0,foc=0,tg='card';const fit=()=>{if(!foc)return;const el=document.getElementById(tg);let y=el.offsetHeight,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}const kb=innerHeight-vv.height>120||screen.height-vv.height>260;if(!kb)return;const d=y-(vv.pageTop+vv.height)+(tg=='card'?50:14);if(Math.abs(d)>4)scrollBy({top:d,behavior:'smooth'})};
 const later=()=>{clearTimeout(t);t=setTimeout(fit,120)};
