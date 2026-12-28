@@ -51,7 +51,7 @@ def button(way, contact):
 def parse(data):
     """Текст сообщения и кнопка или None, если заявка заполнена неверно."""
     name, contact = text(data, "name", 100), text(data, "contact", 100)
-    way, date, comment = text(data, "way", 20), text(data, "date", 10), text(data, "comment", 200)
+    way, date, comment = text(data, "way", 20), text(data, "date", 10), text(data, "comment", 300)
     counts = data.get("counts")
     if not isinstance(counts, list) or len(counts) != len(BARS) or any(type(n) is not int for n in counts):
         return None
