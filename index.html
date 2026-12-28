@@ -322,12 +322,10 @@ html,body{background:#2a1a12!important}
 [data-bar=cocktail] .g1{background:#f9e78a}[data-bar=cocktail] .g2{background:#ff7fae}
 [data-bar=cocktail] .card{background:linear-gradient(180deg,rgba(255,240,246,.4) 0,rgba(255,232,240,.9) 18%,#fde0ea 50%,#fac4d6 100%)}
 [data-bar=cocktail] .total{background:linear-gradient(135deg,#bf3f78,#962b5b)}
-[data-bar=cocktail] .total::before{background:linear-gradient(135deg,#d43d7e,#a32860)}
+[data-bar=cocktail] .total.huge{background:linear-gradient(135deg,#d43d7e,#a32860)}
 [data-bar=cocktail] .go{background:linear-gradient(180deg,#fdf0a0,#f5d649);color:#3d0f24;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px rgba(60,10,35,.35)}
 [data-bar=cocktail]{--mute:#7d4a62!important}
-[data-bar=cocktail] .go{position:relative;isolation:isolate;transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .4s ease,filter .4s ease,color .4s ease,box-shadow .4s ease}
-[data-bar=cocktail] .go::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#cf6f98;opacity:0;transition:opacity .4s ease}[data-bar=cocktail] .go.dim::before{opacity:1}
-[data-bar=cocktail] .go.dim{opacity:1;color:#ffe6ef;box-shadow:none}
+[data-bar=cocktail] .go.dim{opacity:1;background:#cf6f98;color:#ffe6ef;box-shadow:none}
 [data-bar=cocktail] .bpill,[data-bar=cocktail] .bpill.sg{background:#b83a72!important}
 [data-bar=cocktail] input[type=range]{background:linear-gradient(90deg,#c23a74 var(--p,0%),rgba(163,47,98,.2) var(--p,0%))}
 [data-bar=cocktail] input[type=range]::-webkit-slider-thumb{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f9e78a 48%,#e9bf2c)}
@@ -391,7 +389,9 @@ if(window.VAR==='cocktail'){const n=innerWidth<900?70:150,h=document.createDocum
 // на телефоне сверху чёлка, поэтому там трубочка изогнута и над напитком есть просвет
 const wq=matchMedia('(orientation:landscape),(hover:hover) and (pointer:fine)'),LD=wq.matches?1000:650,start=()=>wq.matches?0:Math.max(118,box.clientHeight*.16);
 if(wq.matches)box.lastElementChild.dataset.y=12;
-const straw=()=>{const W=el.clientWidth,H=lv.clientHeight,D=el.clientHeight,h=box.clientHeight,big=W>=900,k=big?1.35:1,x1=W*(big?.74:.865),y1=Math.max(118,h*.16)-(big?6:8),d=(big?44:40)*k,
+// SC: на телефоне напиток пьют пальцем. Страница при этом стоит, дно стакана это низ первого экрана, трубочка доходит до него
+const SC=!wq.matches&&!calm&&!/auto/.test(location.search),deep=()=>SC?innerHeight:el.clientHeight;
+const straw=()=>{const W=el.clientWidth,H=lv.clientHeight,D=deep(),h=box.clientHeight,big=W>=900,k=big?1.35:1,x1=W*(big?.74:.865),y1=Math.max(118,h*.16)-(big?6:8),d=(big?44:40)*k,
  x0=x1-W*(big?.04:.035)*(D-y1)/(H-y1),
  path=wq.matches?`M${W*.8-W*.03*D/H} ${D-24*k}L${W*.8+W*.004} -90`:`M${x0} ${D-24*k}L${x1} ${y1}C${x1+4*k} ${y1-34*k} ${x1+12*k} ${y1-50*k} ${x1+d} ${y1-60*k}L${W+120} ${y1-60*k-(W+120-x1-d)*(big?.04:.12)}`,
  p=(w,c,more='')=>`<path d="${path}" stroke-width="${w*k}" stroke="${c}" ${more}/>`;
@@ -465,7 +465,7 @@ let sinks=null;const sink=()=>{const W=box.clientWidth,H=lv.clientHeight,E=el.cl
 let surf=0;
 // телефон в руках вертикально: напиток не убывает сам, его выпивают пальцем. Прежний вариант открывается с &auto.
 // палец вверх: пьём, палец вниз: наливается обратно. Страница под напитком в это время не листается
-const SC=!wq.matches&&!calm&&!/auto/.test(location.search);let scr=null;
+let scr=null;
 // надпись никуда не уходит, поэтому стоит по центру экрана, а кубик льда ложится справа от слова «бар», под буквой «й»
 const seat=()=>{const b=tx.querySelectorAll('i'),y=b[0].lastElementChild.getBoundingClientRect(),m=b[1].getBoundingClientRect(),p=its[1];if(!p||!b[0].lastElementChild)return;p.hx=y.left+y.width/2-6;p.hy=m.top+m.height*.56;sink()};
 if(SC){el.classList.add('hand');const p=its[1];if(p){p.w=50;p.q=28;p.n.style.width=p.n.style.height='50px';seat()}}
@@ -550,8 +550,8 @@ let dry=0,fl=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S
 
  cap.style.background=window.inBg=f>0?'rgb('+(window.VAR==='cocktail'?[232,98,147]:[42,26,18]).map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
 // трубочка трогается с места медленно и уходит всё быстрее, наклон меняется вместе с движением
-const pullOut=()=>{const len=el.clientHeight+scrollY+innerHeight*.12,w=wq.matches,F=[];for(let i=0;i<=48;i++){const u=i/48,k=u*u*(3-2*u);F.push({transform:w?`translateY(${-len*u**2.7}px)`:`translateX(${56*k}px) rotate(${33*k}deg) translateY(${-len*u**3}px)`})}
- el.querySelectorAll('.pull').forEach((n,i)=>{const a=n.animate(F,{duration:1350,delay:150,fill:'both'});if(!i)a.onfinish=()=>{ends|=1;if(ends===3)bye()}})};
+const pullOut=()=>{const len=deep()+scrollY+innerHeight*.12,w=wq.matches,p=SC?2.3:3,F=[];for(let i=0;i<=48;i++){const u=i/48,k=u*u*(3-2*u);F.push({transform:w?`translateY(${-len*u**2.7}px)`:`translateX(${56*k}px) rotate(${33*k}deg) translateY(${-len*u**p}px)`})}
+ el.querySelectorAll('.pull').forEach((n,i)=>{const a=n.animate(F,{duration:SC?1200:1350,delay:150,fill:'both'});if(!i)a.onfinish=()=>{ends|=1;if(ends===3)bye()}})};
 const tick=now=>{if(done)return;surf=lv.getBoundingClientRect().top-el.getBoundingClientRect().top;floor();if(scr){scr(now);requestAnimationFrame(tick);return}
  // напиток ушёл за нижний край экрана: вынимаем трубочку
  if(!out&&surf-scrollY>lv.clientHeight-60){if(ac&&!off&&ac.state==='running')slurp();out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');pullOut();
