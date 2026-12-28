@@ -355,6 +355,8 @@ html,body{background:#2a1a12!important}
 [data-bar=cocktail] .rvs .rc{background:conic-gradient(from 200deg,#fff3b0,#f9e78a,#fff,#fff3b0)}
 @media (min-width:900px) and (min-height:620px){[data-bar=cocktail] .app{background:linear-gradient(135deg,#ffd9e5,#fbb3cb)}[data-bar=cocktail] .card{background:linear-gradient(165deg,#fff7fa 0%,#fde0ea 50%,#fac4d6 100%)}}
 [data-bar=cocktail] #intro .tx{color:#fff4e2}
+/* у коктейльного видео нет размытых полей по бокам, поэтому на компьютере показываем его целиком, вместе со стаканчиком */
+@media (min-width:900px) and (min-height:620px){[data-bar=cocktail] .hero :is(img,video,canvas){width:100%!important;left:0!important}}
 </style>
 <script>
 if(VAR==='cocktail'){
