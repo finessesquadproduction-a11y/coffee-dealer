@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#d9a582">
 <script>// две версии сайта для сравнения: ?bar=coffee и ?bar=cocktail
 {const v=new URLSearchParams(location.search).get("bar");window.VAR=v==="coffee"||v==="cocktail"?v:"";if(VAR)document.documentElement.dataset.bar=VAR}</script>
+<script>// проверка на телефоне: адрес с ?check показывает на экране, что мешает заставке. Обычным посетителям не видно. Временно
+if(new URLSearchParams(location.search).has('check')){const E=[];addEventListener('error',e=>E.push((e.message||'не загрузился файл '+(e.target.src||e.target.href||''))+(e.lineno?' строка '+e.lineno:'')),true);addEventListener('unhandledrejection',e=>E.push('обещание: '+(e.reason&&e.reason.message||e.reason)));
+ addEventListener('load',()=>setTimeout(()=>{const i=document.getElementById('intro'),a=i&&i.querySelector('.lv').getAnimations?i.querySelector('.lv').getAnimations()[0]:0,v=document.querySelector('#hero video'),d=document.createElement('pre'),m=matchMedia('(prefers-reduced-motion:reduce)').matches;let g=0;try{g=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+  d.style.cssText='position:fixed;left:8px;right:8px;top:70px;z-index:999;margin:0;padding:14px;border-radius:14px;background:#fff;color:#111;font:15px/1.45 system-ui;white-space:pre-wrap;word-break:break-word;box-shadow:0 4px 24px rgba(0,0,0,.4)';
+  d.textContent='Проверка заставки\n«Уменьшение движения»: '+(m?'ВКЛЮЧЕНО':'выключено')+'\nЗаставка на странице: '+(i?'есть':'нет')+(a?', время '+Math.round(a.currentTime)+', '+a.playState:', не запущена')+'\nГрафика для букв: '+(g?'есть':'нет')+'\nВидео: '+(v&&!v.paused?'идёт':'стоит')+'\nОшибки: '+(E.join('; ')||'нет')+'\n'+navigator.userAgent;document.body.append(d)},2500))}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Выездной бар в Москве — кофе, коктейли, лимонады | Кофе Дилер</title>
@@ -568,7 +573,7 @@ el.addEventListener('animationend',e=>{const n=e.animationName;if(n==='inPull'&&
 
 <div class="app" id="app">
 <div class="glow g1"></div><div class="glow g2"></div>
-<div class="hero" id="hero"><img class="ph" src="julia.jpg?2" alt=""><script>if(VAR==="cocktail")document.querySelector("#hero .ph").src="cocktail.jpg"</script><video src="julia.mp4?2" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><script>if(VAR==="cocktail")document.querySelector("#hero video").src="cocktail.mp4"</script><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
+<div class="hero" id="hero"><img class="ph" src="julia.jpg?2" alt=""><script>if(VAR==="cocktail")document.querySelector("#hero .ph").src="cocktail.jpg?2"</script><video src="julia.mp4?2" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><script>if(VAR==="cocktail")document.querySelector("#hero video").src="cocktail.mp4?2"</script><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
 <script>
 // Юля начинает двигаться сразу, ещё под заставкой. Если телефон не запускает видео без касания
 // (например, в режиме энергосбережения), кадры того же файла рисуем сами на холсте.
@@ -583,7 +588,7 @@ const parse=buf=>{const d=new DataView(buf),u=p=>d.getUint32(p),box={};
  const m=Math.min(...S.map(x=>x.ts));S.forEach(x=>x.ts-=m);
  return{S,len:T*1e6/scale,cfg,codec:'avc1.'+[...cfg.slice(1,4)].map(x=>x.toString(16).padStart(2,'0')).join('')}};
 const paint=async()=>{if(own||!window.VideoDecoder)return;own=1;let dec;try{
- const {S,len,cfg,codec}=parse(await(await fetch(window.VAR==="cocktail"?"cocktail.mp4":"julia.mp4?2")).arrayBuffer()),q=[],c=document.createElement('canvas');let g,fed=0,got=0,t0=0,last=0,dead=0;
+ const {S,len,cfg,codec}=parse(await(await fetch(window.VAR==="cocktail"?"cocktail.mp4?2":"julia.mp4?2")).arrayBuffer()),q=[],c=document.createElement('canvas');let g,fed=0,got=0,t0=0,last=0,dead=0;
  const stop=()=>{dead=1;own=c.isConnected?1:0};
  dec=new VideoDecoder({output:f=>{got++;q.push(f)},error:stop});dec.configure({codec,description:cfg});
  const step=now=>{if(dead)return;requestAnimationFrame(step);
