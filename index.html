@@ -466,9 +466,9 @@ let sinks=null;const sink=()=>{const W=box.clientWidth,H=lv.clientHeight,E=el.cl
  const K=its.map((p,i)=>{const[X,Y,A]=[0,1,2].map(c=>soft(TR[i].map(q=>q[c]))),F=[];for(let s=0;s<=N;s+=3){const u=s*DT/1000+p.i*1.7;F.push({transform:`translate3d(${(X[s]-p.w/2+Math.sin(u*.9)*3).toFixed(2)}px,${(Y[s]-p.w/2+Math.sin(u*1.7)*3).toFixed(2)}px,0) rotate(${(p.r+A[s]+Math.sin(u*1.2)*6).toFixed(2)}deg)`})}return F});
  if(sinks)sinks.forEach((a,i)=>a.effect.setKeyframes(K[i]));else sinks=its.map((p,i)=>p.n.animate(K[i],{duration:N*DT,fill:'both'}))};sink();
 let surf=0;
-// опыт, адрес с &scroll, только телефон в руках вертикально: напиток не убывает сам, его выпивают пальцем.
+// телефон в руках вертикально: напиток не убывает сам, его выпивают пальцем. Прежний вариант открывается с &auto.
 // палец вверх: пьём, палец вниз: наливается обратно. Страница под напитком в это время не листается
-const SC=byHand&&!wq.matches;let scr=null;
+const SC=!wq.matches&&!calm&&!/auto/.test(location.search);let scr=null;
 const T0=2650,SPAN=850,CT=64;let clock,cv,g,P=[],liq=null,R0=0,done=0,px=1,out=0,fast=0;
 const all=()=>el.getAnimations({subtree:true}),cl=v=>Math.max(0,Math.min(1,v)),ss=v=>{v=cl(v);return v*v*(3-2*v)};
 // Надпись из жидкого кофе: капли слетаются, сливаются в гладкие буквы, потом каждая становится пузырьком (WebGL2)
