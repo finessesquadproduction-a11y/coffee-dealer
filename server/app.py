@@ -27,8 +27,29 @@ def text(data, key, limit):
     return re.sub(r"[\x00-\x1f\x7f]", " ", value)[:limit].strip()
 
 
+def button(way, contact):
+    """Кнопка, которая открывает чат с клиентом, или None. Для Max ссылки по номеру нет."""
+    nick = re.sub(r"^(https?://)?(www\.)?(instagram\.com|t\.me)/|^@", "", contact).split("?")[0].strip("/@ ")
+    digits = re.sub(r"\D", "", contact)
+    if len(digits) == 10:
+        digits = "7" + digits
+    elif len(digits) == 11 and digits[0] == "8":
+        digits = "7" + digits[1:]
+    phone = digits if 11 <= len(digits) <= 15 and not re.search(r"[A-Za-zА-Яа-я_]", contact) else ""
+    url = None
+    if way == "WhatsApp" and phone:
+        url = f"https://wa.me/{phone}"
+    elif way == "Telegram" and phone:
+        url = f"https://t.me/+{phone}"
+    elif way == "Telegram" and re.fullmatch(r"[A-Za-z]\w{3,31}", nick, re.ASCII):
+        url = f"https://t.me/{nick}"
+    elif way == "Instagram" and re.fullmatch(r"[\w.]{2,30}", nick, re.ASCII):
+        url = f"https://www.instagram.com/{nick}/"
+    return url and {"text": f"Открыть {way}", "url": url}
+
+
 def parse(data):
-    """Текст сообщения или None, если заявка заполнена неверно."""
+    """Текст сообщения и кнопка или None, если заявка заполнена неверно."""
     name, contact = text(data, "name", 100), text(data, "contact", 100)
     way, date, comment = text(data, "way", 20), text(data, "date", 10), text(data, "comment", 200)
     counts = data.get("counts")
@@ -49,7 +70,7 @@ def parse(data):
              f"Дата: {date or 'пока неизвестна'}", "", *drinks, f"Сумма: {price}"]
     if comment:
         lines += ["", f"Комментарий: {comment}"]
-    return "\n".join(lines)
+    return "\n".join(lines), button(way, contact)
 
 
 def save(message):
@@ -58,12 +79,15 @@ def save(message):
         f.write(row + "\n")
 
 
-def notify(message):
+def notify(message, link=None):
     token, chat = os.environ.get("TG_TOKEN"), os.environ.get("TG_CHAT")
     if not token or not chat:
         print("Telegram не настроен, заявка только в файле", file=sys.stderr)
         return
-    body = urllib.parse.urlencode({"chat_id": chat, "text": message}).encode()
+    fields = {"chat_id": chat, "text": message, "disable_web_page_preview": "true"}
+    if link:
+        fields["reply_markup"] = json.dumps({"inline_keyboard": [[link]]}, ensure_ascii=False)
+    body = urllib.parse.urlencode(fields).encode()
     try:
         urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", body, timeout=10).close()
     except Exception as e:  # адрес с токеном в журнал не пишем
@@ -91,15 +115,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.answer(400, False)
         if data.get("website"):  # скрытое поле заполняют только боты
             return self.answer(200, True)
-        message = parse(data)
-        if message is None:
+        parsed = parse(data)
+        if parsed is None:
             return self.answer(422, False)
+        message, link = parsed
         try:
             save(message)
         except OSError as e:
             print("Не записал заявку:", e, file=sys.stderr)
             return self.answer(500, False)
-        threading.Thread(target=notify, args=(message,)).start()
+        threading.Thread(target=notify, args=(message, link)).start()
         self.answer(200, True)
 
     def log_message(self, *args):
