@@ -45,7 +45,7 @@ def button(way, contact):
         url = f"https://t.me/{nick}"
     elif way == "Instagram" and re.fullmatch(r"[\w.]{2,30}", nick, re.ASCII):
         url = f"https://www.instagram.com/{nick}/"
-    return url and {"text": f"Открыть {way}", "url": url}
+    return url and {"text": f"Написать в {way}", "url": url}
 
 
 def parse(data):
