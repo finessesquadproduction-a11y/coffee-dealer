@@ -604,7 +604,7 @@ if(SC){el.style.animation='none';el.style.pointerEvents='auto';el.style.touchAct
  mv.forEach(a=>a.pause());soft(()=>{[...fill,...show].forEach(a=>a.pause());dots.forEach(a=>{a.currentTime=1e6;a.playbackRate=0})});
  // лёд, апельсин и зерно покачиваются, пока напиток стоит
  soft(()=>its.forEach((p,i)=>p.n.animate([{translate:'-3px -4px'},{translate:'3px 4px'}],{duration:1700+i*260,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})));
- let so=0,tip=0,far=0,to=0,cur=0,v=0,y0=null,last=0,t0=0;const cof=window.VAR==='coffee',TU=innerHeight*(cof?.11:.16),L=innerHeight*1.15+TU,cap01=(x,m)=>Math.max(0,Math.min(m,x)),
+ let so=0,tip=0,far=0,to=0,cur=0,v=0,y0=null,last=0,t0=0;const cof=window.VAR==='coffee',TU=innerHeight*.16,L=innerHeight*1.15+TU,cap01=(x,m)=>Math.max(0,Math.min(m,x)),
   inv=q=>{let a=0,b=1;for(let n=0;n<20;n++){const m=(a+b)/2;e1(m)<q?a=m:b=m}return(a+b)/2};
  const down=e=>{dbg.down++;tip=0;far=0;y0=e.touches[0].clientY;v=0;last=e.timeStamp},move=e=>{if(!scr)return;dbg.move++;e.preventDefault();if(y0===null)return;const y=e.touches[0].clientY,d=y0-y,dt=Math.max(1,e.timeStamp-last);y0=y;last=e.timeStamp;to=cap01(to+d,L);far+=Math.abs(d);v=v*.6+d/dt*.4},
   up=e=>{y0=null;if(far<10&&to<TU)tip=performance.now();if(e.timeStamp-last>80)v=0};
@@ -613,13 +613,15 @@ if(SC){el.style.animation='none';el.style.pointerEvents='auto';el.style.touchAct
   // палец отпустили: движение затухает само, как у обычной прокрутки
   if(y0===null){to=cap01(to+v*dt,L);v*=Math.exp(-dt/230)}
   const was=cur;// просто нажали: показываем маленький глоток и возвращаем
-  const h=tip?(now-tip)/1500:1,goal=h<1?Math.max(to,(TU+L*.09)*Math.sin(Math.PI*Math.max(0,h))**2):to;cur+=(goal-cur)*(1-Math.exp(-dt/65));if(to>=L&&L-cur<1.5)cur=L;
+  const h=tip?(now-tip)/1800:1,goal=h<1?Math.max(to,(TU+L*.09)*Math.sin(Math.PI*Math.max(0,h))**2):to;let go=(goal-cur)*(1-Math.exp(-dt/65));
+  // как бы быстро ни вели пальцем, напиток поднимается по трубочке не быстрее чем за полсекунды
+  if(cur<TU){const m=TU*dt/500;go=Math.max(-m,Math.min(m,go))}cur+=go;if(to>=L&&L-cur<1.5)cur=L;
   const H=lv.clientHeight,s0=start(),y=s0+Math.max(0,cur-TU)/(L-TU)*(skY+6-s0),tm=LD+inv((y-s0)/(H+70-s0))*.725*8800;mv.forEach(a=>{a.currentTime=tm});
   // точки в трубочке бегут туда, куда течёт напиток
   const sp=dt?(cur-was)/dt:0,k=kd+=((Math.abs(sp)<.02?0:Math.max(-3,Math.min(3,sp*3)))-kd)*(1-Math.exp(-dt/90));soft(()=>{dots.forEach(a=>{a.playbackRate=k});if(sk){so+=(Math.min(1,Math.abs(k)*3)-so)*(1-Math.exp(-dt/220));sk.style.opacity=so*Math.max(0,Math.min(1,(skY-start()-Math.max(0,cur-TU)/(L-TU)*(skY+6-start())-14)/40))}});
   // первая часть движения наполняет трубочку, и только потом убывает напиток. Обратно: напиток вернулся, потом из трубочки всё вытекло
   // в непрозрачном кофе трубочку внизу почти не видно, поэтому там она начинает наполняться сразу от пенки
-  const tu=cur<.5?0:Math.min(1,cur/TU);soft(()=>{fill.forEach(a=>{a.currentTime=649*(cof&&tu>0?.62+.38*tu:tu)});show.forEach(a=>{a.currentTime=tu<1?Math.max(0,tu-.86)/.14*300+550:850})});
+  const tu=cur<.5?0:Math.min(1,cur/TU);soft(()=>{fill.forEach(a=>{a.currentTime=649*tu});show.forEach(a=>{a.currentTime=tu<1?Math.max(0,tu-.86)/.14*300+550:850})});
   dbg.y=Math.round(y);dbg.to=Math.round(to);
   if(fr&&!made){made=1;R0=0;t0=now;seat();drops();if(tcv)tcv.top=parseFloat(tcv.style.top)}
   if(made&&liq){const f=Math.min(1.4,(now-t0)/1000),a=(y-tcv.top+130)/470;draw((a<=0?f:T0/1000-.28+Math.min(1,a)*3.05)*1000,now/1000);tcv.style.clipPath=`inset(${Math.max(0,y-tcv.top)}px 0 0)`}
