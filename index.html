@@ -298,6 +298,46 @@ html,body{background:#2a1a12!important}
 [data-bar=coffee] #intro .bean{display:inline}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
+<!-- Версия «коктейль»: все кофейные цвета стилей пересчитываются в цвета видео Peach Fizz (розовый, вишнёвый, лимонный) -->
+<style>
+[data-bar=cocktail] .app{background:radial-gradient(120% 70% at 60% 8%,#faf0bb 0%,#f7b0c7 40%,#b34a76 74%,#33101f 100%)}
+[data-bar=cocktail] .steam{display:none}
+[data-bar=cocktail] .g1{background:#f9e78a}[data-bar=cocktail] .g2{background:#ff7fae}
+[data-bar=cocktail] .card{background:linear-gradient(180deg,rgba(255,240,246,.4) 0,rgba(253,222,233,.88) 18%,#fbd0df 50%,#f5a9c3 100%)}
+[data-bar=cocktail] .total{background:linear-gradient(135deg,#8c2653,#571433)}
+[data-bar=cocktail] .total.huge{background:linear-gradient(135deg,#c02c6c,#7a1a45)}
+[data-bar=cocktail] .go{background:linear-gradient(180deg,#fdf0a0,#f5d649);color:#3d0f24;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px rgba(60,10,35,.35)}
+[data-bar=cocktail]{--mute:#7d4a62!important}
+[data-bar=cocktail] .go.dim{opacity:1;background:#a2517a;color:#f8cfde;box-shadow:none}
+[data-bar=cocktail] .bpill,[data-bar=cocktail] .bpill.sg{background:#a32f62!important}
+[data-bar=cocktail] input[type=range]{background:linear-gradient(90deg,#c23a74 var(--p,0%),rgba(163,47,98,.2) var(--p,0%))}
+[data-bar=cocktail] input[type=range]::-webkit-slider-thumb{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f9e78a 48%,#e9bf2c)}
+[data-bar=cocktail] input[type=range]::-moz-range-thumb{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f9e78a 48%,#e9bf2c)}
+[data-bar=cocktail] .rvs .rc{background:conic-gradient(from 200deg,#f7b0c7,#f9e78a,#d2487f,#f7b0c7)}
+[data-bar=cocktail] .rvs .seen .rc{background:#6d2a49}
+@media (min-width:900px) and (min-height:620px){[data-bar=cocktail] .app{background:linear-gradient(135deg,#8c2f5b,#571b39)}[data-bar=cocktail] .card{background:linear-gradient(165deg,#fff3f7 0%,#fbd0df 50%,#f5a9c3 100%)}}
+[data-bar=cocktail] #intro .in{background:linear-gradient(rgba(255,150,186,.7),rgba(243,96,148,.82) calc(var(--H)*.62),rgba(190,34,96,.9) var(--H))}
+[data-bar=cocktail] #intro .w1{color:rgba(255,232,160,.8)}
+[data-bar=cocktail] #intro .w2{color:rgba(255,150,186,.75)}
+[data-bar=cocktail] #intro .core{stroke:#e2437f}
+[data-bar=cocktail] #intro .cit>circle:first-child{fill:#f2cf2e}[data-bar=cocktail] #intro .cit>circle+circle{fill:#fffbe0}[data-bar=cocktail] #intro .cit>g{fill:#f9e36a}
+[data-bar=cocktail] #intro .tx{color:#5a0f30}
+[data-bar=cocktail] #intro .snd{background:#5a0f30}
+</style>
+<script>
+if(VAR==='cocktail'){
+ // точные пары для больших поверхностей, остальное коричневое идёт по шкале яркости
+ const own={'42,26,18':[51,16,31],'30,18,12':[36,10,22],'217,165,130':[247,176,199],'251,239,226':[255,240,246],'95,107,69':[63,125,52]};
+ const ramp=[[0,20,5,12],[25,44,14,27],[60,98,28,58],[95,163,47,98],[140,214,88,136],[185,245,164,192],[225,253,218,230],[255,255,255,255]];
+ const pink=(r,g,b)=>{const k=own[[r,g,b]];if(k)return k;
+  if(!(r>g&&g>=b&&r-b>6))return[r,g,b];
+  const y=.3*r+.59*g+.11*b;let i=1;while(ramp[i][0]<y)i++;const a=ramp[i-1],c=ramp[i],t=(y-a[0])/(c[0]-a[0]);return[1,2,3].map(n=>Math.round(a[n]+(c[n]-a[n])*t))};
+ const all=[...document.querySelectorAll('style')];all.slice(0,-1).forEach(e=>e.textContent=e.textContent
+  .replace(/#([0-9a-f]{6})\b/gi,(m,h)=>'rgb('+pink(...h.match(/../g).map(x=>parseInt(x,16)))+')')
+  .replace(/rgba\((\d+),(\d+),(\d+),/g,(m,r,g,b)=>'rgba('+pink(+r,+g,+b)+','));
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content','#f7b0c7');
+}
+</script>
 <div id="introB"></div>
 <div id="intro">
 <div class="st" aria-hidden="true"></div>
@@ -371,6 +411,7 @@ precision highp float;in vec2 uv;out vec4 o;uniform sampler2D M,G;uniform vec2 S
 vec2 sw(vec2 p){return vec2(cos(p.y*.03+t*1.7)*.5,sin(p.x*.028-t*2.1)*1.5);}
 float f(vec2 p){vec2 u=vec2(p.x/S.x,1.-p.y/S.y);vec4 a=texture(M,u);vec2 g=(p-sw(p))/S;return mix(a.r,texture(G,g).r,m)+a.g;}
 float e(vec2 p){return clamp((f(p)-.5625)/.4375,0.,1.);}
+${window.VAR==='cocktail'?'const vec3 C0=vec3(.36,.03,.15),C1=vec3(.52,.06,.24),C2=vec3(1.,.42,.62);':'const vec3 C0=vec3(.30,.125,.055),C1=vec3(.41,.185,.08),C2=vec3(.93,.52,.22);'}
 void main(){vec2 p=vec2(uv.x,1.-uv.y)*S;float F=f(p);if(F<.3){o=vec4(0);return;}
  float big=step(p.y,cut),h=big>.5?1.:.45;
  vec2 g=vec2(sqrt(e(p+vec2(h,0)))-sqrt(e(p-vec2(h,0))),sqrt(e(p+vec2(0,h)))-sqrt(e(p-vec2(0,h))))/(2.*h);
@@ -379,7 +420,7 @@ void main(){vec2 p=vec2(uv.x,1.-uv.y)*S;float F=f(p);if(F<.3){o=vec4(0);return;}
  float A=clamp((F-.5625)/gr*px+.5,0.,1.),z=e(p);vec3 c;
  float low=max(0.,dot(n.xy,vec2(.45,.86)));
  vec3 L=normalize(vec3(-.42,-.62,.72));float sp=pow(max(0.,dot(n,L)),70.),s2=pow(max(0.,dot(n,normalize(vec3(-.1,-.9,.42)))),14.);
- c=mix(vec3(.30,.125,.055),vec3(.41,.185,.08),z);c=mix(c,vec3(.93,.52,.22),smoothstep(.25,.95,low)*.85);
+ c=mix(C0,C1,z);c=mix(c,C2,smoothstep(.25,.95,low)*.85);
  c*=1.-.35*(1.-n.z)*(1.-low);c+=vec3(1.,.93,.82)*(sp*1.15+s2*.22);
  float al=A*.96;
  o=vec4(min(c,1.)*al,al);}`;
@@ -432,11 +473,11 @@ const draw=t=>{if(!liq){if(t>T0)tx.style.opacity=cl(1-(t-T0)/500);return}
 // капли собираем, когда загрузился шрифт
 let fr=0,made=0;tx.classList.add('cv');Promise.race([document.fonts?Promise.all([document.fonts.load('700 48px Jost','Выездной'),document.fonts.load('500 22px Jost','мероприятие')]):0,new Promise(r=>setTimeout(r,700))]).catch(()=>{}).then(()=>{fr=1});
 // под концом страницы, за кнопками Safari, виден фон сайта: красим его в цвет напитка у самого низа
-let dry=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=window.VAR==='coffee'?[[0,238,188,130,.7],[.62,212,148,88,.84],[1,112,62,34,.92]]:[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,now=performance.now();
+let dry=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=window.VAR==='coffee'?[[0,238,188,130,.7],[.62,212,148,88,.84],[1,112,62,34,.92]]:window.VAR==='cocktail'?[[0,255,150,186,.7],[.62,243,96,148,.82],[1,190,34,96,.9]]:[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,now=performance.now();
  // полоса Safari внизу бывает только одного цвета: держим в ней напиток, пока он виден на странице, и плавно гасим, когда он дошёл до дна
  if(y<=2&&!dry)dry=now;const f=dry?Math.max(0,1-(now-dry)/450):1,al=m(4)*f;box.style.opacity=f;
 
- cap.style.background=window.inBg=f>0?'rgb('+[42,26,18].map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
+ cap.style.background=window.inBg=f>0?'rgb('+(window.VAR==='cocktail'?[51,16,31]:[42,26,18]).map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
 const tick=now=>{if(done)return;float(now);floor();
  // напиток ушёл за нижний край экрана: вынимаем трубочку
  if(!out&&lv.getBoundingClientRect().top>innerHeight){if(ac&&!off&&ac.state==='running')slurp(ac.currentTime+.02);out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');
@@ -479,7 +520,7 @@ el.addEventListener('animationend',e=>{const n=e.animationName;if(n==='inPull'&&
 
 <div class="app" id="app">
 <div class="glow g1"></div><div class="glow g2"></div>
-<div class="hero" id="hero"><img class="ph" src="julia.jpg?2" alt=""><video src="julia.mp4?2" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
+<div class="hero" id="hero"><img class="ph" src="julia.jpg?2" alt=""><script>if(VAR==="cocktail")document.querySelector("#hero .ph").src="cocktail.jpg"</script><video src="julia.mp4?2" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><script>if(VAR==="cocktail")document.querySelector("#hero video").src="cocktail.mp4"</script><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
 <script>
 // Юля начинает двигаться сразу, ещё под заставкой. Если телефон не запускает видео без касания
 // (например, в режиме энергосбережения), кадры того же файла рисуем сами на холсте.
@@ -494,7 +535,7 @@ const parse=buf=>{const d=new DataView(buf),u=p=>d.getUint32(p),box={};
  const m=Math.min(...S.map(x=>x.ts));S.forEach(x=>x.ts-=m);
  return{S,len:T*1e6/scale,cfg,codec:'avc1.'+[...cfg.slice(1,4)].map(x=>x.toString(16).padStart(2,'0')).join('')}};
 const paint=async()=>{if(own||!window.VideoDecoder)return;own=1;let dec;try{
- const {S,len,cfg,codec}=parse(await(await fetch("julia.mp4?2")).arrayBuffer()),q=[],c=document.createElement('canvas');let g,fed=0,got=0,t0=0,last=0,dead=0;
+ const {S,len,cfg,codec}=parse(await(await fetch(window.VAR==="cocktail"?"cocktail.mp4":"julia.mp4?2")).arrayBuffer()),q=[],c=document.createElement('canvas');let g,fed=0,got=0,t0=0,last=0,dead=0;
  const stop=()=>{dead=1;own=c.isConnected?1:0};
  dec=new VideoDecoder({output:f=>{got++;q.push(f)},error:stop});dec.configure({codec,description:cfg});
  const step=now=>{if(dead)return;requestAnimationFrame(step);
@@ -805,7 +846,7 @@ lb.addEventListener('click',e=>{if(mv<8&&!e.target.closest('.ph,.lbx'))close()})
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')slide(1);if(e.key=='ArrowLeft')slide(-1)});
 }
 
-{const D='#2a1a12',L='#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='';const A=[176,125,92],B=[42,26,18],mix=()=>{const ap=document.querySelector('.app'),hh=Math.max(200,(ap?ap.offsetHeight:innerHeight)*.75),t=Math.min(1,Math.max(0,scrollY/hh)),e=t*t*(3-2*t);return'rgb('+A.map((a,i)=>Math.round(a+(B[i]-a)*e)).join(',')+')'};const wide=matchMedia('(min-width:900px) and (min-height:620px)');const tint=window.tint=()=>{const c=wide.matches?D:((document.getElementById('lb').classList.contains('on')||document.getElementById('rvo').classList.contains('on'))?'#1e120c':innerWidth<520?(scrollY>Math.max(200,(document.documentElement.scrollHeight-innerHeight)/2)?D:L):mix());const b=c!='#1e120c'&&scrollY>Math.max(1,(document.documentElement.scrollHeight-innerHeight)/2)&&window.inBg||'',k=c+b;if(k!=cur){cur=k;const e=document.documentElement,B=document.getElementById('introB');e.style.setProperty('background',b?'none':c,'important');document.body.style.setProperty('background',b||c,'important');if(B)B.style.background=c;m&&m.setAttribute('content',b||c)}};addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);tint()}
+{const pk=window.VAR==='cocktail',D=pk?'#33101f':'#2a1a12',L=pk?'#f7b0c7':'#d9a582',m=document.querySelector('meta[name=theme-color]');let cur='';const A=pk?[179,74,118]:[176,125,92],B=pk?[51,16,31]:[42,26,18],mix=()=>{const ap=document.querySelector('.app'),hh=Math.max(200,(ap?ap.offsetHeight:innerHeight)*.75),t=Math.min(1,Math.max(0,scrollY/hh)),e=t*t*(3-2*t);return'rgb('+A.map((a,i)=>Math.round(a+(B[i]-a)*e)).join(',')+')'};const wide=matchMedia('(min-width:900px) and (min-height:620px)');const tint=window.tint=()=>{const c=wide.matches?D:((document.getElementById('lb').classList.contains('on')||document.getElementById('rvo').classList.contains('on'))?(pk?'#240a16':'#1e120c'):innerWidth<520?(scrollY>Math.max(200,(document.documentElement.scrollHeight-innerHeight)/2)?D:L):mix());const b=c!='#1e120c'&&c!='#240a16'&&scrollY>Math.max(1,(document.documentElement.scrollHeight-innerHeight)/2)&&window.inBg||'',k=c+b;if(k!=cur){cur=k;const e=document.documentElement,B=document.getElementById('introB');e.style.setProperty('background',b?'none':c,'important');document.body.style.setProperty('background',b||c,'important');if(B)B.style.background=c;m&&m.setAttribute('content',b||c)}};addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);tint()}
 
 {const vv=window.visualViewport;if(vv){let t=0,foc=0,tg='card';const fit=()=>{if(!foc)return;const el=document.getElementById(tg);let y=el.offsetHeight,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}const kb=innerHeight-vv.height>120||screen.height-vv.height>260;if(!kb)return;const d=y-(vv.pageTop+vv.height)+(tg=='card'?50:14);if(Math.abs(d)>4)scrollBy({top:d,behavior:'smooth'})};
 const later=()=>{clearTimeout(t);t=setTimeout(fit,120)};
