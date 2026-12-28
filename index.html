@@ -249,6 +249,9 @@ html,body{background:#2a1a12!important}
 #intro p u{display:inline-block;text-decoration:none;}
 #intro p i{white-space:nowrap;display:block;font-style:normal;}
 #intro .tx.cv{opacity:0}
+#intro .snd{position:fixed;left:50%;top:calc(100vh - 118px);top:calc(100svh - 118px);transform:translateX(-50%);pointer-events:auto;cursor:pointer;border:0;border-radius:99px;padding:13px 22px;background:#5c2d18;color:#fff3e2;font:500 17px/1 Jost,system-ui,sans-serif;white-space:nowrap;transition:opacity .4s}
+#intro.out .snd{opacity:0;pointer-events:none}
+@media (min-width:520px){#intro .snd{top:calc(100vh - 68px);top:calc(100svh - 68px)}}
 #intro .sub{margin-top:.6em;font:500 clamp(20px,5.6vw,34px)/1.25 Jost,system-ui,sans-serif;letter-spacing:0}
 #intro canvas{position:fixed;left:0;top:64px;pointer-events:none}
 /* на телефоне надпись стоит на высоте «Рассчитайте бар за минуту» */
@@ -305,6 +308,7 @@ html,body{background:#2a1a12!important}
 <svg class="or" data-x="18" data-y="4" data-r="-14" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ff8a1f"/><circle cx="50" cy="50" r="43" fill="#ffe9c4"/><g fill="#ffae3d"><path id="inS" d="M50 46 38 15Q50 7 62 15Z"/><use href="#inS" transform="rotate(45 50 50)"/><use href="#inS" transform="rotate(90 50 50)"/><use href="#inS" transform="rotate(135 50 50)"/><use href="#inS" transform="rotate(180 50 50)"/><use href="#inS" transform="rotate(225 50 50)"/><use href="#inS" transform="rotate(270 50 50)"/><use href="#inS" transform="rotate(315 50 50)"/></g></svg>
 </div>
 <div class="tx"><p><i>Выездной</i><i>бар</i></p><p class="sub"><i>на ваше мероприятие</i></p></div>
+<button class="snd" type="button">Включить звук</button>
 </div>
 <script>
 {const el=document.getElementById('intro'),base=document.getElementById('introB'),cap=document.getElementById('introC'),tx=el.querySelector('.tx');
@@ -408,26 +412,47 @@ let dry=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=[[0,
  cap.style.background=window.inBg=f>0?'rgb('+[42,26,18].map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
 const tick=now=>{if(done)return;float(now);floor();
  // напиток ушёл за нижний край экрана: вынимаем трубочку
- if(!out&&lv.getBoundingClientRect().top>innerHeight){out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');
+ if(!out&&lv.getBoundingClientRect().top>innerHeight){if(ac&&!off&&ac.state==='running')slurp(ac.currentTime+.02);out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');
   // остаток ниже экрана не виден, досливаем быстрее
   flow.forEach(a=>a.playbackRate=2);rate()}
  clock=flow[0];const t=clock?+clock.currentTime||0:0;
+ play(t);
  if(fr&&!L){try{drops();R0=t}catch(e){L=[];tx.classList.remove('cv')}}
  if(cv&&L.length){if(t<T0+SPAN+2100)draw(t);else if(cv.isConnected)cv.remove()}
  requestAnimationFrame(tick)};requestAnimationFrame(tick);
 // касание: допиваем в четыре раза быстрее
 const rate=()=>{if(fast)all().forEach(a=>{if(a.effect.getTiming().iterations!==Infinity)a.playbackRate=4})};
+// звук: бульканье, пока напиток пьют, и шипение пузырьков. Собирается на лету, без файлов.
+// Браузер разрешает звук только после касания или клика, поэтому включаем его с первого
+let ac,bus,noise,off=0,nb=0,fz=0;const sb=el.querySelector('.snd'),AC=window.AudioContext||window.webkitAudioContext;
+const env=(t,a,v,d)=>{const e=ac.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v,t+a);e.gain.exponentialRampToValueAtTime(.0001,t+a+d);e.connect(bus);return e};
+// один «бульк»: тон быстро уходит вверх
+const blip=(t,f,v,d)=>{const o=ac.createOscillator();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(1.7+Math.random()*.9),t+d);o.connect(env(t,.006,v,d));o.start(t);o.stop(t+d+.03)};
+const hiss=(t,type,f,q,v,a,d,f2)=>{const n=ac.createBufferSource(),b=ac.createBiquadFilter();n.buffer=noise;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+a+d);n.connect(b);b.connect(env(t,a,v,d));n.start(t,Math.random());n.stop(t+a+d+.05)};
+const sound=c=>{ac=c;const g=ac.createGain(),k=ac.createDynamicsCompressor();g.gain.value=.55;g.connect(k);k.connect(ac.destination);bus=g;const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noise=b};
+const label=()=>{sb.textContent=ac&&ac.state==='running'&&!off?'Выключить звук':'Включить звук'};
+const wake=()=>{if(!AC||off||done)return;if(!ac)try{sound(new AC());ac.onstatechange=label;label()}catch(e){return}if(ac.state!=='running')ac.resume().then(label,()=>{})};
+// k: сколько уже выпито, от 0 до 1. Чем меньше осталось, тем выше булькает
+const gulp=(at,k)=>{blip(at,190+230*k+Math.random()*170,.3+Math.random()*.22,.05+Math.random()*.06);if(Math.random()<.45)blip(at+.03+Math.random()*.03,420+300*k+Math.random()*320,.13,.035);if(Math.random()<.3)hiss(at,'bandpass',700+500*k,1.2,.07,.05,.16)};
+const fizz=at=>{hiss(at,'highpass',3800,.5,.2,.09,2.1,7500);for(let i=0;i<70;i++){const u=Math.random();hiss(at+u*u*2.1,'bandpass',4500+Math.random()*5000,7,.3*(1-u*.7),.002,.014)}};
+const slurp=at=>{hiss(at,'bandpass',900,2.2,.34,.06,.5,2300);for(let i=0;i<9;i++)blip(at+i*.05+Math.random()*.03,430+i*45+Math.random()*160,.2,.035)};
+const play=t=>{if(!ac||off||ac.state!=='running')return;const at=ac.currentTime+.02;
+ if(t>=T0&&!fz){fz=1;if(t<T0+900)fizz(at)}
+ // между глотками короткие паузы, как когда правда пьют
+ if(!out&&t>500&&at>nb){gulp(at,Math.min(1,t/7000));nb=at+(Math.sin(t/1000*5.2)<-.72?.2:.05+Math.random()*.075)/(fast?1.6:1)}};
+sb.addEventListener('click',e=>{e.stopPropagation();if(ac&&ac.state==='running'&&!off){off=1;ac.suspend().then(label)}else{off=0;wake()}});
+wake();addEventListener('click',e=>{if(!done&&!(e.target.closest&&e.target.closest('.snd')))wake()},{passive:true});
 // заставка не перехватывает нажатия: калькулятор под ней работает. Касание мимо калькулятора ускоряет
 let pd=null;addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY,e.timeStamp]},{passive:true});
-addEventListener('pointerup',e=>{if(done||!pd||Math.hypot(e.clientX-pd[0],e.clientY-pd[1])>8||e.timeStamp-pd[2]>500||e.target.closest&&e.target.closest('#card'))return;fast=1;rate()},{passive:true});
-const bye=()=>{if(done)return;done=1;el.remove();window.inBg='';window.tint&&tint();base.remove();history.scrollRestoration='auto'};
+addEventListener('pointerup',e=>{if(done||!pd||Math.hypot(e.clientX-pd[0],e.clientY-pd[1])>8||e.timeStamp-pd[2]>500||e.target.closest&&e.target.closest('.snd'))return;if(AC&&!off&&(!ac||ac.state!=='running')){wake();return}if(e.target.closest&&e.target.closest('#card'))return;fast=1;rate()},{passive:true});
+const bye=()=>{if(done)return;done=1;if(ac)setTimeout(()=>ac.close(),900);el.remove();window.inBg='';window.tint&&tint();base.remove();history.scrollRestoration='auto'};
 el.addEventListener('animationend',e=>{const n=e.animationName;if(n==='inPull'&&!e.target.closest('.fix'))ends|=1;if(ends===3||n==='inHide')bye()});
 }}
 </script>
 
 <div class="app" id="app">
 <div class="glow g1"></div><div class="glow g2"></div>
-<div class="hero" id="hero"><img class="ph" src="julia.jpg" alt=""><video src="julia.mp4" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
+<div class="hero" id="hero"><img class="ph" src="julia.jpg?2" alt=""><video src="julia.mp4?2" autoplay muted loop playsinline disablepictureinpicture preload="auto" aria-label="Юля за стойкой кофе-бара"></video><div class="steam" id="steam"><i></i><i></i><i></i></div></div>
 <script>
 // Юля начинает двигаться сразу, ещё под заставкой. Если телефон не запускает видео без касания
 // (например, в режиме энергосбережения), кадры того же файла рисуем сами на холсте.
@@ -442,7 +467,7 @@ const parse=buf=>{const d=new DataView(buf),u=p=>d.getUint32(p),box={};
  const m=Math.min(...S.map(x=>x.ts));S.forEach(x=>x.ts-=m);
  return{S,len:T*1e6/scale,cfg,codec:'avc1.'+[...cfg.slice(1,4)].map(x=>x.toString(16).padStart(2,'0')).join('')}};
 const paint=async()=>{if(own||!window.VideoDecoder)return;own=1;let dec;try{
- const {S,len,cfg,codec}=parse(await(await fetch('julia.mp4')).arrayBuffer()),q=[],c=document.createElement('canvas');let g,fed=0,got=0,t0=0,last=0,dead=0;
+ const {S,len,cfg,codec}=parse(await(await fetch("julia.mp4?2")).arrayBuffer()),q=[],c=document.createElement('canvas');let g,fed=0,got=0,t0=0,last=0,dead=0;
  const stop=()=>{dead=1;own=c.isConnected?1:0};
  dec=new VideoDecoder({output:f=>{got++;q.push(f)},error:stop});dec.configure({codec,description:cfg});
  const step=now=>{if(dead)return;requestAnimationFrame(step);
