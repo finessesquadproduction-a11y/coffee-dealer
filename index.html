@@ -120,7 +120,8 @@ input[type=range]:disabled{opacity:.35}input[type=range]:focus-visible{outline:2
 .total .f{font:10px/1.25 Jost,sans-serif;letter-spacing:0;color:#c9a888;margin-top:2px;max-width:170px}
 .go{flex:none;height:48px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(180deg,#9a6a49,#6e4a34);color:#fff;font:600 16px Jost,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(110,74,52,.45);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .go:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.total.huge{background:linear-gradient(135deg,#9a5a2e,#5a2f14);animation:wob .45s ease 2}.total.huge .f{white-space:nowrap;max-width:none}
+.total{isolation:isolate}.total::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#9a5a2e,#5a2f14);opacity:0;transition:opacity .45s ease}.total.huge::before{opacity:1}.total.huge{animation:wob .5s ease-in-out 2}
+.total .f:not(:empty),.more:not([hidden]),.qv .pl,.pl{animation:soft .4s ease both}@keyframes soft{from{opacity:0}}.total.huge .f{white-space:nowrap;max-width:none}
 @keyframes wob{25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg)}}
 .go.dim{opacity:.45}.total.nudge .s{animation:nudge .4s ease}@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .total{flex-wrap:wrap;row-gap:0}.more{border:0;background:none;padding:2px 0 0;margin:0;font:10px/1.25 Jost,sans-serif;letter-spacing:0;color:#c9a888;display:flex;align-items:center;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}.more[hidden]{display:none}.total .f,.more{height:13px;line-height:13px;margin-top:2px;padding:0;box-sizing:border-box}.total .f{overflow:visible;padding-left:1.5px}.more svg{width:7px;height:7px;flex:none;transition:transform .45s cubic-bezier(.4,0,.2,1)}.total.open .more svg{transform:rotate(180deg)}
@@ -264,8 +265,6 @@ html,body{background:#2a1a12!important}
 /* трубочка: снизу вверх, у верха изгиб и уход за правый край */
 #intro .st{position:absolute;left:0;right:0;top:0;height:var(--H);transform-origin:84% 100%;animation:inWig 1.1s ease-in-out infinite alternate}
 #intro .pull{position:absolute;inset:0;transform-origin:100% calc(var(--sy,0px) + 150px)}
-/* .out: напиток на экране допит, трубочка пустеет и её вынимают */
-#intro.out .pull{animation:inPull 1.15s linear .2s both}
 #intro .st svg{position:absolute;left:0;top:0;overflow:visible;fill:none;stroke-linecap:round}
 #intro .core{stroke-dasharray:1 2;animation:inFill .65s cubic-bezier(.3,.1,.6,1) both}
 #intro.out .core{animation:inFill .65s cubic-bezier(.3,.1,.6,1) both,inEmpty .45s ease-in forwards}
@@ -280,23 +279,20 @@ html,body{background:#2a1a12!important}
 #intro .bb{position:absolute;top:var(--H);border-radius:50%;box-shadow:inset 0 0 0 1.3px rgba(255,255,255,.65);background:rgba(255,255,255,.18);animation:inBub 2.6s linear infinite}
 @keyframes inWave{to{transform:translate3d(-50%,0,0)}}
 @keyframes inWig{from{transform:rotate(-.7deg)}to{transform:rotate(.9deg)}}
-/* трубочку наклоняют и вытягивают вверх и вправо вдоль неё самой: верхней полосы айфона не касается */
-@keyframes inPull{0%{transform:rotate(0) translateY(0);animation-timing-function:cubic-bezier(.45,0,.75,.65)}38%{transform:translateX(26px) rotate(17deg) translateY(-24px);animation-timing-function:cubic-bezier(.3,.25,.75,.8)}100%{transform:translateX(56px) rotate(33deg) translateY(calc(var(--sy,0px) - var(--D) - 12vh))}}
 @keyframes inFill{from{stroke-dashoffset:var(--f,1)}to{stroke-dashoffset:0}}
 @keyframes inEmpty{to{stroke-dashoffset:-1}}
 @keyframes inFlow{to{stroke-dashoffset:-34.1}}
 @keyframes inFlow2{to{stroke-dashoffset:-102}}
 @keyframes inShow{from{opacity:0}}
-@keyframes inBub{to{transform:translate3d(8px,-105vh,0)}}
+@keyframes inBub{0%{opacity:0}8%,86%{opacity:1}100%{transform:translate3d(8px,-105vh,0);opacity:0}}
 @keyframes inHide{to{visibility:hidden}}
 @media (min-width:900px) and (min-height:620px){#introB{background:#2a1a12!important}}
 @media (min-width:900px){#intro .tx{padding-top:36vh}#intro .or{width:150px;height:150px}}
 /* версия «кофе»: непрозрачный капучино, сверху пена и пар, надпись молочная, льда и апельсина нет */
 /* при растворении размытие под напитком не работает, поэтому здесь он непрозрачный */
 #intro.calm .in{background:linear-gradient(#ffb469,#fc9150 calc(var(--H)*.62),#dd5140 var(--H));-webkit-backdrop-filter:none;backdrop-filter:none}
-@media (orientation:landscape),(hover:hover) and (pointer:fine){#intro{--s0:0px}#intro .tx{top:0;height:100vh;height:100svh;padding:24px}#intro.out .pull{animation-name:inPullUp}}
+@media (orientation:landscape),(hover:hover) and (pointer:fine){#intro{--s0:0px}#intro .tx{top:0;height:100vh;height:100svh;padding:24px}}
 @media (orientation:landscape) and (max-height:500px){#intro p{font-size:58px}#intro .sub{font-size:22px}}
-@keyframes inPullUp{0%{transform:none;animation-timing-function:cubic-bezier(.5,0,.8,.6)}100%{transform:translateY(calc(0px - var(--sy,0px) - var(--D) - 12vh))}}
 [data-bar=coffee] #intro .in{background:linear-gradient(#c98f5c,#a4683c calc(var(--H)*.3),#8a5230 calc(var(--H)*.62),#5a301a var(--H));-webkit-backdrop-filter:none;backdrop-filter:none}
 [data-bar=coffee] #intro :is(.wv,.ice,.cit),#intro .bean{display:none}
 [data-bar=coffee] #intro .bean{display:inline}
@@ -326,10 +322,12 @@ html,body{background:#2a1a12!important}
 [data-bar=cocktail] .g1{background:#f9e78a}[data-bar=cocktail] .g2{background:#ff7fae}
 [data-bar=cocktail] .card{background:linear-gradient(180deg,rgba(255,240,246,.4) 0,rgba(255,232,240,.9) 18%,#fde0ea 50%,#fac4d6 100%)}
 [data-bar=cocktail] .total{background:linear-gradient(135deg,#bf3f78,#962b5b)}
-[data-bar=cocktail] .total.huge{background:linear-gradient(135deg,#d43d7e,#a32860)}
+[data-bar=cocktail] .total::before{background:linear-gradient(135deg,#d43d7e,#a32860)}
 [data-bar=cocktail] .go{background:linear-gradient(180deg,#fdf0a0,#f5d649);color:#3d0f24;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px rgba(60,10,35,.35)}
 [data-bar=cocktail]{--mute:#7d4a62!important}
-[data-bar=cocktail] .go.dim{opacity:1;background:#cf6f98;color:#ffe6ef;box-shadow:none}
+[data-bar=cocktail] .go{position:relative;isolation:isolate;transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .4s ease,filter .4s ease,color .4s ease,box-shadow .4s ease}
+[data-bar=cocktail] .go::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#cf6f98;opacity:0;transition:opacity .4s ease}[data-bar=cocktail] .go.dim::before{opacity:1}
+[data-bar=cocktail] .go.dim{opacity:1;color:#ffe6ef;box-shadow:none}
 [data-bar=cocktail] .bpill,[data-bar=cocktail] .bpill.sg{background:#b83a72!important}
 [data-bar=cocktail] input[type=range]{background:linear-gradient(90deg,#c23a74 var(--p,0%),rgba(163,47,98,.2) var(--p,0%))}
 [data-bar=cocktail] input[type=range]::-webkit-slider-thumb{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f9e78a 48%,#e9bf2c)}
@@ -407,10 +405,10 @@ const straw=()=>{const W=el.clientWidth,H=lv.clientHeight,D=el.clientHeight,h=bo
 // уровень: ровно вниз до самого конца страницы. Длина страницы уточняется на ходу, поэтому кадры задаём числами
 // и передаём браузеру заново: переменные CSS внутри уже идущей анимации он на экране не обновляет
 let flow=null,ends=0;const level=()=>{const H=lv.clientHeight,D=Math.max(H,el.clientHeight),s0=start(),
- kf=k=>[{transform:`translate3d(0,${s0*k}px,0)`,easing:'cubic-bezier(.4,.08,.68,.74)'},{transform:`translate3d(0,${(H+70)*k}px,0)`,offset:.725,easing:'cubic-bezier(.3,.24,.7,.7)'},{transform:`translate3d(0,${(D+70)*k}px,0)`}],
+ kf=k=>[{transform:`translate3d(0,${s0*k}px,0)`,easing:'cubic-bezier(.4,0,.68,.74)'},{transform:`translate3d(0,${(H+70)*k}px,0)`,offset:.725,easing:'cubic-bezier(.3,.24,.7,.7)'},{transform:`translate3d(0,${(D+70)*k}px,0)`}],
  n=[[lv,1],[lv.querySelector('.fix'),-1],[el.querySelector('.stl'),1]];
  if(flow)flow.forEach((a,i)=>a.effect.setKeyframes(kf(n[i][1])));
- else{flow=n.map(([e,k])=>e.animate(kf(k),{delay:LD,duration:8800,fill:'both'}));flow[0].onfinish=()=>{ends|=2;if(ends===3)bye()}}};level();
+ else{flow=n.map(([e,k])=>e.animate(kf(k),{delay:LD,duration:8800,fill:'both'}));flow[0].onfinish=()=>setTimeout(()=>{ends|=2;if(ends===3)bye()},500)}};level();
 // пена и пар капучино: рисуем один раз на холсте, дальше их только двигает браузер
 if(window.VAR==='coffee'){const W=640,H=132,q=2,mk=(w,h)=>{const c=document.createElement('canvas');c.width=w*q;c.height=h*q;const x=c.getContext('2d');x.scale(q,q);return[c,x]},[c,x]=mk(W,H),R=Math.random,
  // круг у края повторяем с другой стороны, чтобы узор шёл без шва
@@ -449,7 +447,7 @@ const kk=innerWidth>=900?1.4:1,its=[...box.children].map((n,i)=>{const d=n.datas
  return{n,i,w,q:w*(d.w?.56:.5),hx:+d.x/100*box.clientWidth,hy:+d.y/100*box.clientHeight,r:+d.r,a:0}});its.forEach(p=>{p.x=p.hx;p.y=p.hy});
 // путь считаем заранее на всю заставку, сглаживаем и отдаём браузеру готовой анимацией:
 // она идёт в одном ритме с напитком и не зависит от того, успевает ли телефон считать кадры
-const bez=(x1,y1,x2,y2)=>x=>{let a=0,b=1,u=x;for(let n=0;n<22;n++){u=(a+b)/2;const v=3*u*(1-u)*(1-u)*x1+3*u*u*(1-u)*x2+u*u*u;v<x?a=u:b=u}return 3*u*(1-u)*(1-u)*y1+3*u*u*(1-u)*y2+u*u*u},e1=bez(.4,.08,.68,.74),e2=bez(.3,.24,.7,.7);
+const bez=(x1,y1,x2,y2)=>x=>{let a=0,b=1,u=x;for(let n=0;n<22;n++){u=(a+b)/2;const v=3*u*(1-u)*(1-u)*x1+3*u*u*(1-u)*x2+u*u*u;v<x?a=u:b=u}return 3*u*(1-u)*(1-u)*y1+3*u*u*(1-u)*y2+u*u*u},e1=bez(.4,0,.68,.74),e2=bez(.3,.24,.7,.7);
 let sinks=null;const sink=()=>{const W=box.clientWidth,H=lv.clientHeight,E=el.clientHeight,D=Math.max(H,E),s0=start(),DT=1000/60,N=Math.ceil((LD+8800)/DT),TR=its.map(()=>[]);
  for(const p of its){p.x=p.hx;p.y=p.hy;p.a=0}
  for(let s=-60;s<=N;s++){const u=Math.max(0,(s*DT-LD)/8800),y=u<.725?s0+(H+70-s0)*e1(u/.725):H+70+(D-H)*e2(Math.min(1,(u-.725)/.275));
@@ -551,9 +549,12 @@ let dry=0,fl=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S
  if(y<=2&&!dry)dry=now;if(!dry&&now-fl<120)return;fl=now;const f=dry?Math.max(0,1-(now-dry)/450):1,al=m(4)*f;if(f<1)box.style.opacity=f;
 
  cap.style.background=window.inBg=f>0?'rgb('+(window.VAR==='cocktail'?[232,98,147]:[42,26,18]).map((c,n)=>Math.round(m(n+1)*al+c*(1-al)))+')':'';window.tint&&tint()};
+// трубочка трогается с места медленно и уходит всё быстрее, наклон меняется вместе с движением
+const pullOut=()=>{const len=el.clientHeight+scrollY+innerHeight*.12,w=wq.matches,F=[];for(let i=0;i<=48;i++){const u=i/48,k=u*u*(3-2*u);F.push({transform:w?`translateY(${-len*u**2.7}px)`:`translateX(${56*k}px) rotate(${33*k}deg) translateY(${-len*u**3}px)`})}
+ el.querySelectorAll('.pull').forEach((n,i)=>{const a=n.animate(F,{duration:1350,delay:150,fill:'both'});if(!i)a.onfinish=()=>{ends|=1;if(ends===3)bye()}})};
 const tick=now=>{if(done)return;surf=lv.getBoundingClientRect().top-el.getBoundingClientRect().top;floor();if(scr){scr(now);requestAnimationFrame(tick);return}
  // напиток ушёл за нижний край экрана: вынимаем трубочку
- if(!out&&lv.getBoundingClientRect().top>innerHeight){if(ac&&!off&&ac.state==='running')slurp();out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');
+ if(!out&&surf-scrollY>lv.clientHeight-60){if(ac&&!off&&ac.state==='running')slurp();out=1;el.style.setProperty('--sy',scrollY+'px');el.classList.add('out');pullOut();
   // остаток ниже экрана не виден, досливаем быстрее
   [...flow,...sinks].forEach(a=>a.playbackRate=2);rate()}
  clock=flow[0];const t=clock?+clock.currentTime||0:0;
@@ -567,18 +568,19 @@ if(SC){el.style.animation='none';el.style.pointerEvents='auto';el.style.touchAct
  mv.forEach(a=>a.pause());soft(()=>{[...fill,...show].forEach(a=>a.pause());dots.forEach(a=>{a.currentTime=1e6;a.playbackRate=0})});
  // лёд, апельсин и зерно покачиваются, пока напиток стоит
  soft(()=>its.forEach((p,i)=>p.n.animate([{translate:'-3px -4px'},{translate:'3px 4px'}],{duration:1700+i*260,iterations:Infinity,direction:'alternate',easing:'ease-in-out'})));
- let to=0,cur=0,v=0,y0=null,last=0,t0=0;const cof=window.VAR==='coffee',TU=innerHeight*(cof?.18:.26),L=innerHeight*1.15+TU,cap01=(x,m)=>Math.max(0,Math.min(m,x)),
+ let tip=0,far=0,to=0,cur=0,v=0,y0=null,last=0,t0=0;const cof=window.VAR==='coffee',TU=innerHeight*(cof?.11:.16),L=innerHeight*1.15+TU,cap01=(x,m)=>Math.max(0,Math.min(m,x)),
   inv=q=>{let a=0,b=1;for(let n=0;n<20;n++){const m=(a+b)/2;e1(m)<q?a=m:b=m}return(a+b)/2};
- const down=e=>{dbg.down++;y0=e.touches[0].clientY;v=0;last=e.timeStamp},move=e=>{if(!scr)return;dbg.move++;e.preventDefault();if(y0===null)return;const y=e.touches[0].clientY,d=y0-y,dt=Math.max(1,e.timeStamp-last);y0=y;last=e.timeStamp;to=cap01(to+d,L);v=v*.6+d/dt*.4},
-  up=e=>{y0=null;if(e.timeStamp-last>80)v=0};
+ const down=e=>{dbg.down++;tip=0;far=0;y0=e.touches[0].clientY;v=0;last=e.timeStamp},move=e=>{if(!scr)return;dbg.move++;e.preventDefault();if(y0===null)return;const y=e.touches[0].clientY,d=y0-y,dt=Math.max(1,e.timeStamp-last);y0=y;last=e.timeStamp;to=cap01(to+d,L);far+=Math.abs(d);v=v*.6+d/dt*.4},
+  up=e=>{y0=null;if(far<10&&to<TU)tip=performance.now();if(e.timeStamp-last>80)v=0};
  addEventListener('touchstart',down,{passive:true});addEventListener('touchmove',move,{passive:false});addEventListener('touchend',up,{passive:true});addEventListener('touchcancel',up,{passive:true});
- let pt=0;scr=now=>{const dt=Math.min(50,now-(pt||now));pt=now;t0=t0||now;
+ let pt=0,kd=0;scr=now=>{const dt=Math.min(50,now-(pt||now));pt=now;t0=t0||now;
   // палец отпустили: движение затухает само, как у обычной прокрутки
   if(y0===null){to=cap01(to+v*dt,L);v*=Math.exp(-dt/230)}
-  const was=cur;cur+=(to-cur)*(1-Math.exp(-dt/65));if(to>=L&&L-cur<1.5)cur=L;
-  const H=lv.clientHeight,s0=start(),y=s0+Math.max(0,cur-TU)/(L-TU)*(innerHeight+34-s0),tm=LD+inv((y-s0)/(H+70-s0))*.725*8800;mv.forEach(a=>{a.currentTime=tm});
+  const was=cur;// просто нажали: показываем маленький глоток и возвращаем
+  const h=tip?(now-tip)/1500:1,goal=h<1?Math.max(to,(TU+L*.09)*Math.sin(Math.PI*Math.max(0,h))**2):to;cur+=(goal-cur)*(1-Math.exp(-dt/65));if(to>=L&&L-cur<1.5)cur=L;
+  const H=lv.clientHeight,s0=start(),y=s0+Math.max(0,cur-TU)/(L-TU)*(H-50-s0),tm=LD+inv((y-s0)/(H+70-s0))*.725*8800;mv.forEach(a=>{a.currentTime=tm});
   // точки в трубочке бегут туда, куда течёт напиток
-  const sp=dt?(cur-was)/dt:0,k=Math.abs(sp)<.02?0:Math.max(-3,Math.min(3,sp*3));soft(()=>dots.forEach(a=>{a.playbackRate=k}));
+  const sp=dt?(cur-was)/dt:0,k=kd+=((Math.abs(sp)<.02?0:Math.max(-3,Math.min(3,sp*3)))-kd)*(1-Math.exp(-dt/90));soft(()=>dots.forEach(a=>{a.playbackRate=k}));
   // первая часть движения наполняет трубочку, и только потом убывает напиток. Обратно: напиток вернулся, потом из трубочки всё вытекло
   // в непрозрачном кофе трубочку внизу почти не видно, поэтому там она начинает наполняться сразу от пенки
   const tu=cur<.5?0:Math.min(1,cur/TU);soft(()=>{fill.forEach(a=>{a.currentTime=649*(cof&&tu>0?.62+.38*tu:tu)});show.forEach(a=>{a.currentTime=tu<1?Math.max(0,tu-.86)/.14*300+550:850})});
@@ -614,7 +616,7 @@ wake();addEventListener('click',()=>{if(!done)wake()},{passive:true});
 let pd=null;addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY,e.timeStamp]},{passive:true});
 addEventListener('pointerup',e=>{if(done||!pd||Math.hypot(e.clientX-pd[0],e.clientY-pd[1])>8||e.timeStamp-pd[2]>500)return;if(AC&&!off&&(!ac||ac.state!=='running')){wake();return}if(e.target.closest&&e.target.closest('#card'))return;if(calm||SC)return;fast=1;rate()},{passive:true});
 const bye=()=>{if(done)return;done=1;if(ac&&!window.__ac)setTimeout(()=>ac.close(),2500);el.remove();window.inBg='';window.tint&&tint();base.remove();history.scrollRestoration='auto'};
-el.addEventListener('animationend',e=>{const n=e.animationName;if(n==='inPull'&&!e.target.closest('.fix'))ends|=1;if(ends===3||n==='inHide')bye()});
+el.addEventListener('animationend',e=>{const n=e.animationName;if(n==='inHide')bye()});
 }}
 </script>
 
@@ -769,7 +771,7 @@ $('#ways').innerHTML=ways.map((w,i)=>`<label class="chip"><input type="radio" na
 setWay();
 
 let shown=0,target=0,raf;
-const anim=()=>{shown+=(target-shown)*.18;if(Math.abs(target-shown)<5)shown=target;$('#sum').textContent=rub(shown);if(shown!=target)raf=requestAnimationFrame(anim)};
+let at0=0;const anim=now=>{const dt=Math.min(200,Math.max(1,(now||0)-at0));at0=now||0;shown+=(target-shown)*(1-Math.exp(-dt/84));if(Math.abs(target-shown)<5)shown=target;$('#sum').textContent=rub(shown);if(shown!=target)raf=requestAnimationFrame(anim)};
 let cur={sum:MINSUM,n:100,huge:false};
 function calc(){
  const q=$('#q');if(act>=0){q.min=minFor(act);cnt[act]=window.__glTo!=null?window.__glTo:+q.value}else{q.min=0;q.value=0}q.disabled=act<0;for(let i=0;i<5;i++)conf[i]=cnt[i]>0?1:0;
@@ -779,7 +781,7 @@ function calc(){
  q.style.setProperty('--p',(q.value-q.min)/(1100-q.min)*100+'%');
  q.setAttribute('aria-label',act<0?'Выберите бар':'Напитков: '+bars[act].t);
  $('#ql').textContent=act<0?(n?'Всего':'Выберите бар'):bars[act].t;
- setVes(Math.max(0,act));{let dc=0,dt=0,run=0;const P=[[.11,.07,0,1.3],[.085,.13,2.1,.9],[.095,.06,4.2,1.7]];const st=ts=>{dc+=(dt-dc)*.06;const I=document.querySelectorAll('#vbub .ice');if(!I.length){run=0;return}const t=ts/1000;I.forEach((e,i)=>{const [a,b,ph,c]=P[i%3];const f=.5+.32*Math.sin(t*a*6.283+ph)+.18*Math.sin(t*b*6.283+ph*1.7);const y=dc*Math.min(1,Math.max(0,f)),x=1.6*Math.sin(t*.13*6.283+ph*c),r=22*Math.sin(t*.07*6.283+ph);e.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(1)} ${[20.5,30.5,37.5][i%3]} ${[5.5,7.5,4.5][i%3]})`)});requestAnimationFrame(st)};window.__depTo=v=>{dt=v;if(!run){run=1;requestAnimationFrame(st)}}}window.__vesLevel=()=>{const V=VES[vesK],C=document.querySelector('.cup');C.classList.toggle('e',!v);C.classList.toggle('l1',v>0&&v<=300);C.classList.toggle('l2',v>300&&v<=MAX);{const L=v>MAX?V.ov:v?V.lo-Math.min(1,v/1000)*(V.lo-V.hi):V.e;$('#liq').setAttribute('transform',`translate(0 ${L})`);window.__depTo(Math.max(0,V.lo-L-8))}};if(!document.querySelector('.cup').classList.contains('sw'))__vesLevel();
+ setVes(Math.max(0,act));{let dc=0,dt=0,run=0;const P=[[.11,.07,0,1.3],[.085,.13,2.1,.9],[.095,.06,4.2,1.7]];let lt=0;const st=ts=>{dc+=(dt-dc)*(1-Math.exp(-Math.min(50,ts-lt||16)/270));lt=ts;const I=document.querySelectorAll('#vbub .ice');if(!I.length){run=0;return}const t=ts/1000;I.forEach((e,i)=>{const [a,b,ph,c]=P[i%3];const f=.5+.32*Math.sin(t*a*6.283+ph)+.18*Math.sin(t*b*6.283+ph*1.7);const y=dc*Math.min(1,Math.max(0,f)),x=1.6*Math.sin(t*.13*6.283+ph*c),r=22*Math.sin(t*.07*6.283+ph);e.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(1)} ${[20.5,30.5,37.5][i%3]} ${[5.5,7.5,4.5][i%3]})`)});requestAnimationFrame(st)};window.__depTo=v=>{dt=v;if(!run){run=1;requestAnimationFrame(st)}}}window.__vesLevel=()=>{const V=VES[vesK],C=document.querySelector('.cup');C.classList.toggle('e',!v);C.classList.toggle('l1',v>0&&v<=300);C.classList.toggle('l2',v>300&&v<=MAX);{const L=v>MAX?V.ov:v?V.lo-Math.min(1,v/1000)*(V.lo-V.hi):V.e;$('#liq').setAttribute('transform',`translate(0 ${L})`);window.__depTo(Math.max(0,V.lo-L-8))}};if(!document.querySelector('.cup').classList.contains('sw'))__vesLevel();
  const t=$('#total');
  $('#more').hidden=true;
  if((v>MAX||n<MINQ)&&$('#total').classList.contains('open'))collapse();
@@ -878,7 +880,7 @@ const move=(x,y)=>{const r=app.getBoundingClientRect(),dx=(x-r.left)/r.width-.5,
  card.style.setProperty('--mx',(dx+.5)*100+'%');card.style.setProperty('--my',(dy+.5)*100+'%')};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  app.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!e.target.closest('input'))move(e.clientX,e.clientY)});
- let w=0,vis=1;new IntersectionObserver(e=>{const was=vis;vis=e[0].isIntersecting;if(vis&&!was)requestAnimationFrame(wave)}).observe(card);const wave=()=>{if(!vis)return;w=(w+.6)%29;$('#wave').setAttribute('transform',`translate(${w} 0)`);requestAnimationFrame(wave)};wave();
+ let w=0,vis=1;new IntersectionObserver(e=>{const was=vis;vis=e[0].isIntersecting;if(vis&&!was)requestAnimationFrame(wave)}).observe(card);let wt=0;const wave=ts=>{if(!vis)return;w=(w+Math.min(50,(ts||0)-wt)*.036)%29;wt=ts||0;$('#wave').setAttribute('transform',`translate(${w} 0)`);requestAnimationFrame(wave)};wave();
 }
 calc();go(0);addEventListener("resize",()=>go(curStep));document.fonts&&document.fonts.ready.then(()=>go(curStep));addEventListener("load",()=>go(curStep));
 
