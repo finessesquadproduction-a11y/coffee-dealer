@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d9a582">
+<script>// две версии сайта для сравнения: ?bar=coffee и ?bar=cocktail
+{const v=new URLSearchParams(location.search).get("bar");window.VAR=v==="coffee"||v==="cocktail"?v:"";if(VAR)document.documentElement.dataset.bar=VAR}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Выездной бар в Москве — кофе, коктейли, лимонады | Кофе Дилер</title>
@@ -285,6 +287,13 @@ html,body{background:#2a1a12!important}
 @keyframes inHide{to{visibility:hidden}}
 @media (min-width:900px) and (min-height:620px){#introB{background:#2a1a12!important}}
 @media (min-width:900px){#intro .tx{padding-top:36vh}#intro .or{width:150px;height:150px}}
+/* версия «кофе» (?bar=coffee): вместо коктейля айс-латте, вместо апельсина кофейное зерно */
+[data-bar=coffee] #intro .in{background:linear-gradient(rgba(238,188,130,.7),rgba(212,148,88,.84) calc(var(--H)*.62),rgba(112,62,34,.92) var(--H))}
+[data-bar=coffee] #intro .w1{color:rgba(255,241,218,.88)}
+[data-bar=coffee] #intro .w2{color:rgba(238,188,130,.75)}
+[data-bar=coffee] #intro .core{stroke:#8a4f2b}
+#intro .bean,[data-bar=coffee] #intro .cit{display:none}
+[data-bar=coffee] #intro .bean{display:inline}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 <div id="introB"></div>
@@ -303,7 +312,7 @@ html,body{background:#2a1a12!important}
 <span class="ice" data-x="38" data-y="31" data-w="68" data-r="-16"></span>
 <span class="ice" data-x="60" data-y="47" data-w="62" data-r="22"></span>
 <span class="ice" data-x="22" data-y="92" data-w="70" data-r="-10"></span>
-<svg class="or" data-x="18" data-y="4" data-r="-14" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ff8a1f"/><circle cx="50" cy="50" r="43" fill="#ffe9c4"/><g fill="#ffae3d"><path id="inS" d="M50 46 38 15Q50 7 62 15Z"/><use href="#inS" transform="rotate(45 50 50)"/><use href="#inS" transform="rotate(90 50 50)"/><use href="#inS" transform="rotate(135 50 50)"/><use href="#inS" transform="rotate(180 50 50)"/><use href="#inS" transform="rotate(225 50 50)"/><use href="#inS" transform="rotate(270 50 50)"/><use href="#inS" transform="rotate(315 50 50)"/></g></svg>
+<svg class="or" data-x="18" data-y="4" data-r="-14" viewBox="0 0 100 100" aria-hidden="true"><g class="cit"><circle cx="50" cy="50" r="48" fill="#ff8a1f"/><circle cx="50" cy="50" r="43" fill="#ffe9c4"/><g fill="#ffae3d"><path id="inS" d="M50 46 38 15Q50 7 62 15Z"/><use href="#inS" transform="rotate(45 50 50)"/><use href="#inS" transform="rotate(90 50 50)"/><use href="#inS" transform="rotate(135 50 50)"/><use href="#inS" transform="rotate(180 50 50)"/><use href="#inS" transform="rotate(225 50 50)"/><use href="#inS" transform="rotate(270 50 50)"/><use href="#inS" transform="rotate(315 50 50)"/></g></g><g class="bean" transform="rotate(28 50 50)"><ellipse cx="50" cy="50" rx="35" ry="47" fill="#3a1a0e"/><ellipse cx="50" cy="50" rx="31.5" ry="43.5" fill="#7a4223"/><path d="M24 40Q27 15 46 9Q31 22 30 44Q28 50 24 40Z" fill="#b8733f"/><path d="M52 6Q36 30 50 50T48 94" fill="none" stroke="#3a1a0e" stroke-width="6.5" stroke-linecap="round"/></g></svg>
 </div>
 <div class="tx"><p><i>Выездной</i><i>бар</i></p><p class="sub"><i>на ваше мероприятие</i></p></div>
 <button class="snd" type="button">Включить звук</button>
@@ -421,7 +430,7 @@ const draw=t=>{if(!liq){if(t>T0)tx.style.opacity=cl(1-(t-T0)/500);return}
 // капли собираем, когда загрузился шрифт
 let fr=0,made=0;tx.classList.add('cv');Promise.race([document.fonts?Promise.all([document.fonts.load('700 48px Jost','Выездной'),document.fonts.load('500 22px Jost','мероприятие')]):0,new Promise(r=>setTimeout(r,700))]).catch(()=>{}).then(()=>{fr=1});
 // под концом страницы, за кнопками Safari, виден фон сайта: красим его в цвет напитка у самого низа
-let dry=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,now=performance.now();
+let dry=0;const floor=()=>{const H=lv.clientHeight,y=el.clientHeight-surf,S=window.VAR==='coffee'?[[0,238,188,130,.7],[.62,212,148,88,.84],[1,112,62,34,.92]]:[[0,255,150,52,.66],[.62,250,118,48,.8],[1,206,48,44,.88]],u=Math.min(1,Math.max(0,y/H)),i=u<.62?0:1,a=S[i],b=S[i+1],k=(u-a[0])/(b[0]-a[0]),m=n=>a[n]+(b[n]-a[n])*k,now=performance.now();
  // полоса Safari внизу бывает только одного цвета: держим в ней напиток, пока он виден на странице, и плавно гасим, когда он дошёл до дна
  if(y<=2&&!dry)dry=now;const f=dry?Math.max(0,1-(now-dry)/450):1,al=m(4)*f;box.style.opacity=f;
 
@@ -602,11 +611,12 @@ const JK=[['Это уже не кофе-брейк, а фестиваль','Ст
 ['Коровы уже нервно пересчитывают молоко','Это уже не праздник, а молочная река','Тут нужна не стойка, а молочная ферма','Такое обсуждаем лично, за милкшейком']],jk=[-1,-1,-1,-1,-1];
 const $=s=>document.querySelector(s);
 const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
-const cnt=[0,0,0,0,0],conf=[0,0,0,0,0];let act=0;
+const cnt=[0,0,0,0,0],conf=[0,0,0,0,0];// порядок кнопок: в версии «коктейль» первыми идут коктейли
+const ord=window.VAR==='cocktail'?[1,0,2,3,4]:[0,1,2,3,4];let act=ord[0];
 const minFor=i=>0;
 const movePill=now=>{const B=$('#bars'),a=B.querySelector('.bar.act'),P=$('#pill');if(!a||!P)return;if(now){P.style.transition='none'}P.style.width=a.offsetWidth+'px';P.style.height=a.offsetHeight+'px';P.style.transform=`translate3d(${a.offsetLeft}px,${a.offsetTop}px,0)`;if(now){P.offsetWidth;P.style.transition=''}};
-const drawBars=()=>{const B=$('#bars');let first=0;if(!B.querySelector('.bar')){first=1;B.innerHTML='<span class="bpill" id="pill" aria-hidden="true"></span>'+bars.map((b,i)=>`<button type="button" class="bar" data-i="${i}">${b.t}</button>`).join('')}
- B.querySelectorAll('.bar').forEach((b,i)=>{let bn=b.querySelector('.bn');if(!bn){bn=document.createElement('i');bn.className='bn';b.appendChild(bn)}if(cnt[i]>0)bn.textContent=cnt[i]>1000?'1000+':cnt[i];bn.classList.toggle('on',cnt[i]>0);b.classList.toggle('sel',!!conf[i]);b.classList.toggle('act',i==act);b.setAttribute('aria-pressed',i==act)});{const P=document.getElementById('pill');P&&P.classList.toggle('sg',act>=0&&!!conf[act])}movePill(first);fade()};
+const drawBars=()=>{const B=$('#bars');let first=0;if(!B.querySelector('.bar')){first=1;B.innerHTML='<span class="bpill" id="pill" aria-hidden="true"></span>'+ord.map(i=>`<button type="button" class="bar" data-i="${i}">${bars[i].t}</button>`).join('')}
+ B.querySelectorAll('.bar').forEach(b=>{const i=+b.dataset.i;let bn=b.querySelector('.bn');if(!bn){bn=document.createElement('i');bn.className='bn';b.appendChild(bn)}if(cnt[i]>0)bn.textContent=cnt[i]>1000?'1000+':cnt[i];bn.classList.toggle('on',cnt[i]>0);b.classList.toggle('sel',!!conf[i]);b.classList.toggle('act',i==act);b.setAttribute('aria-pressed',i==act)});{const P=document.getElementById('pill');P&&P.classList.toggle('sg',act>=0&&!!conf[act])}movePill(first);fade()};
 addEventListener('resize',()=>movePill(1));document.fonts&&document.fonts.ready.then(()=>movePill(1));
 const fade=()=>{const B=$('#bars'),m=B.scrollWidth-B.clientWidth;B.style.setProperty('--fl',Math.min(56,B.scrollLeft*1.2)+'px');B.style.setProperty('--fr',Math.min(56,(m-B.scrollLeft)*1.2)+'px')};
 $('#bars').addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);
